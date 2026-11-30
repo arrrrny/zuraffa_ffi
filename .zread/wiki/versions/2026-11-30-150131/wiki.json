@@ -1,0 +1,208 @@
+{
+  "id": "2026-11-30-150131",
+  "generated_at": "2026-11-30T12:01:31.015845Z",
+  "language": "en",
+  "pages": [
+    {
+      "slug": "1-overview-typed-ffi-for-the-zuraffa-ecosystem",
+      "title": "Overview: Typed FFI for the Zuraffa Ecosystem",
+      "file": "1-overview-typed-ffi-for-the-zuraffa-ecosystem.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "2-quick-start-install-wire-compile-call",
+      "title": "Quick Start: Install, Wire, Compile, Call",
+      "file": "2-quick-start-install-wire-compile-call.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "3-choosing-a-package-umbrella-shared-core-or-platform-adapter",
+      "title": "Choosing a Package: Umbrella, Shared Core, or Platform Adapter",
+      "file": "3-choosing-a-package-umbrella-shared-core-or-platform-adapter.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "4-the-module-lifecycle-in-practice-compile-invoke-unload",
+      "title": "The Module Lifecycle in Practice: Compile, Invoke, Unload",
+      "file": "4-the-module-lifecycle-in-practice-compile-invoke-unload.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "5-repository-and-pub-workspace-map",
+      "title": "Repository and Pub Workspace Map",
+      "file": "5-repository-and-pub-workspace-map.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "6-running-the-test-suite-locally",
+      "title": "Running the Test Suite Locally",
+      "file": "6-running-the-test-suite-locally.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "7-examples-and-known-documentation-gaps",
+      "title": "Examples and Known Documentation Gaps",
+      "file": "7-examples-and-known-documentation-gaps.md",
+      "section": "Get Started",
+      "level": "Beginner"
+    },
+    {
+      "slug": "8-federated-package-topology-and-the-acyclic-dependency-rule",
+      "title": "Federated Package Topology and the Acyclic Dependency Rule",
+      "file": "8-federated-package-topology-and-the-acyclic-dependency-rule.md",
+      "section": "Deep Dive",
+      "group": "Federated Architecture",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "9-the-ffiport-contract-a-pure-dart-platform-seam",
+      "title": "The FfiPort Contract: A Pure-Dart Platform Seam",
+      "file": "9-the-ffiport-contract-a-pure-dart-platform-seam.md",
+      "section": "Deep Dive",
+      "group": "Federated Architecture",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "10-ffiservice-module-registry-and-lifecycle-guard",
+      "title": "FfiService: Module Registry and Lifecycle Guard",
+      "file": "10-ffiservice-module-registry-and-lifecycle-guard.md",
+      "section": "Deep Dive",
+      "group": "Federated Architecture",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "11-the-platform-envelope-timeouts-payload-decoding-error-funneling",
+      "title": "The Platform Envelope: Timeouts, Payload Decoding, Error Funneling",
+      "file": "11-the-platform-envelope-timeouts-payload-decoding-error-funneling.md",
+      "section": "Deep Dive",
+      "group": "Federated Architecture",
+      "level": "Advanced"
+    },
+    {
+      "slug": "12-adapter-anatomy-channel-port-and-registration-helper",
+      "title": "Adapter Anatomy: Channel, Port, and Registration Helper",
+      "file": "12-adapter-anatomy-channel-port-and-registration-helper.md",
+      "section": "Deep Dive",
+      "group": "Federated Architecture",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "13-ffivalue-scalar-model-and-channel-encoding",
+      "title": "FfiValue Scalar Model and Channel Encoding",
+      "file": "13-ffivalue-scalar-model-and-channel-encoding.md",
+      "section": "Deep Dive",
+      "group": "Values, Failures, and Wiring",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "14-typed-failure-taxonomy-mapping-hooks-and-recoverability",
+      "title": "Typed Failure Taxonomy, Mapping Hooks, and Recoverability",
+      "file": "14-typed-failure-taxonomy-mapping-hooks-and-recoverability.md",
+      "section": "Deep Dive",
+      "group": "Values, Failures, and Wiring",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "15-dependency-injection-and-unwired-placeholder-failures",
+      "title": "Dependency Injection and Unwired Placeholder Failures",
+      "file": "15-dependency-injection-and-unwired-placeholder-failures.md",
+      "section": "Deep Dive",
+      "group": "Values, Failures, and Wiring",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "16-spec-records-and-acceptance-scenarios",
+      "title": "Spec Records and Acceptance Scenarios",
+      "file": "16-spec-records-and-acceptance-scenarios.md",
+      "section": "Deep Dive",
+      "group": "Spec-Driven TDD Workflow",
+      "level": "Beginner"
+    },
+    {
+      "slug": "17-generated-tests-paired-subjects-and-honest-red",
+      "title": "Generated Tests, Paired Subjects, and Honest Red",
+      "file": "17-generated-tests-paired-subjects-and-honest-red.md",
+      "section": "Deep Dive",
+      "group": "Spec-Driven TDD Workflow",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "18-engine-skin-contract-ledgers-and-traceability",
+      "title": "Engine/Skin Contract, Ledgers, and Traceability",
+      "file": "18-engine-skin-contract-ledgers-and-traceability.md",
+      "section": "Deep Dive",
+      "group": "Spec-Driven TDD Workflow",
+      "level": "Advanced"
+    },
+    {
+      "slug": "19-receipts-and-provenance-tracking",
+      "title": "Receipts and Provenance Tracking",
+      "file": "19-receipts-and-provenance-tracking.md",
+      "section": "Deep Dive",
+      "group": "Spec-Driven TDD Workflow",
+      "level": "Advanced"
+    },
+    {
+      "slug": "20-test-layout-and-the-concurrency-guard",
+      "title": "Test Layout and the Concurrency Guard",
+      "file": "20-test-layout-and-the-concurrency-guard.md",
+      "section": "Deep Dive",
+      "group": "Quality and Delivery",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "21-static-analysis-and-coverage-gates",
+      "title": "Static Analysis and Coverage Gates",
+      "file": "21-static-analysis-and-coverage-gates.md",
+      "section": "Deep Dive",
+      "group": "Quality and Delivery",
+      "level": "Beginner"
+    },
+    {
+      "slug": "22-publish-pipeline-and-mono-version-policy",
+      "title": "Publish Pipeline and Mono-Version Policy",
+      "file": "22-publish-pipeline-and-mono-version-policy.md",
+      "section": "Deep Dive",
+      "group": "Quality and Delivery",
+      "level": "Advanced"
+    },
+    {
+      "slug": "23-agent-governance-and-fleet-wide-rules",
+      "title": "Agent Governance and Fleet-Wide Rules",
+      "file": "23-agent-governance-and-fleet-wide-rules.md",
+      "section": "Deep Dive",
+      "group": "Quality and Delivery",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "24-public-api-surface-reference",
+      "title": "Public API Surface Reference",
+      "file": "24-public-api-surface-reference.md",
+      "section": "Deep Dive",
+      "group": "Reference and Extension",
+      "level": "Intermediate"
+    },
+    {
+      "slug": "25-adding-a-new-platform-adapter",
+      "title": "Adding a New Platform Adapter",
+      "file": "25-adding-a-new-platform-adapter.md",
+      "section": "Deep Dive",
+      "group": "Reference and Extension",
+      "level": "Advanced"
+    },
+    {
+      "slug": "26-extending-the-value-model-without-breaking-the-contract",
+      "title": "Extending the Value Model Without Breaking the Contract",
+      "file": "26-extending-the-value-model-without-breaking-the-contract.md",
+      "section": "Deep Dive",
+      "group": "Reference and Extension",
+      "level": "Advanced"
+    }
+  ]
+}
