@@ -1,6 +1,6 @@
 An adapter in this repository is not a Flutter plugin. It is a **pure-Dart binding layer**: a typed exception class, a channel that delegates all transport mechanics to the shared envelope, a port that translates the platform-neutral `FfiPort` contract into channel calls, and a registration helper that wires the port into `GetIt`. Native code, Podfiles, and Gradle files do not live here — the host application supplies the transport through an injected `ChannelInvoke` seam. This page is the complete, verifiable procedure for adding a fourth (or fifth) adapter — call it `zuraffa_ffi_windows` — without breaking the acyclic family graph or the mono-version publish pipeline.
 
-Sources: [zuraffa_ffi_macos.dart](packages/zuraffa_ffi_macos/lib/zuraffa_ffi_macos.dart#L1-L9), [README.md](packages/zuraffa_ffi_macos/README.md#L1-L27)
+Sources: [zuraffa_ffi_macos.dart](packages/zuraffa_ffi_macos/lib/zuraffa_ffi_macos.dart#L1-L8), [README.md](packages/zuraffa_ffi_macos/README.md#L1-L27)
 
 ## The Contract You Are Implementing
 
@@ -60,7 +60,7 @@ class WindowsFfiException implements Exception {
 }
 ```
 
-Sources: [macos_ffi_exception.dart](packages/zuraffa_ffi_macos/lib/src/macos_ffi_exception.dart#L1-L17), [platform_ffi_envelope.dart](packages/zuraffa_ffi_platform/lib/src/platform_ffi_envelope.dart#L10-L16)
+Sources: [macos_ffi_exception.dart](packages/zuraffa_ffi_macos/lib/src/macos_ffi_exception.dart#L1-L16), [platform_ffi_envelope.dart](packages/zuraffa_ffi_platform/lib/src/platform_ffi_envelope.dart#L10-L16)
 
 ## Step 3 — Write the Channel as Pure Data
 

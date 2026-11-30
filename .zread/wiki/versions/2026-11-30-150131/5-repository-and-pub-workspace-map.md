@@ -54,7 +54,7 @@ Sources: [pubspec.yaml](packages/zuraffa_ffi/pubspec.yaml#L12-L20), [zuraffa_ffi
 
 Every member follows the same internal file contract, which is worth memorising because it tells you where to look without searching: a `lib/<package>.dart` barrel that only re-exports, a `lib/src/` folder with the implementation, a `test/` folder with one adapter or envelope test, an `example/README.md` for the pub.dev score, and the standard `CHANGELOG.md`, `LICENSE`, `README.md`, `analysis_options.yaml`, `pubspec.yaml` set. There are **no** `android/`, `ios/`, or `macos/` platform folders and no native sources anywhere in the family — the adapters wrap a transport the host supplies, so nothing in this repository needs a Podfile or a Gradle change.
 
-Sources: [zuraffa_ffi_android.dart](packages/zuraffa_ffi_android/lib/zuraffa_ffi_android.dart#L1-L9), [README.md](README.md#L41-L43)
+Sources: [zuraffa_ffi_android.dart](packages/zuraffa_ffi_android/lib/zuraffa_ffi_android.dart#L1-L8), [README.md](README.md#L41-L43)
 
 ## What Lives at the Root
 
@@ -72,7 +72,7 @@ The root is where the cross-cutting material lives, and each item has a single o
 | `dart_test.yaml` | Root test run | Runner config: tags `slow`/`integration`, `exclude_tags: slow` |
 | `PUBLISH.md`, `CHANGELOG.md`, `AGENTS.md`, `.zfa.json` | Governance | Publish contract, fleet changelog, agent rules, `zfa` tool config |
 
-Sources: [pubspec.yaml](pubspec.yaml#L11-L16), [dart_test.yaml](dart_test.yaml#L1-L25), [README.md](specs/README.md#L1-L5)
+Sources: [pubspec.yaml](pubspec.yaml#L11-L16), [dart_test.yaml](dart_test.yaml#L1-L24), [README.md](specs/README.md#L1-L4)
 
 Two entries deserve a beginner's caution. First, `lib/tdd/` and `test/tdd/` are **generated** — the smoke test even says "Do not edit; re-run `zfa tdd init` to refresh" — so treat them as build output that happens to be committed, not as a place to hand-write logic. Second, `dart_test.yaml` exists only at the root; the member packages have no runner config of their own, so their test runs use defaults plus the `--concurrency=2` flag that `scripts/test_all.sh` passes explicitly.
 

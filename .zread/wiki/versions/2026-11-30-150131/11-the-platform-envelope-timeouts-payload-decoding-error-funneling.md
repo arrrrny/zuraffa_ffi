@@ -21,7 +21,7 @@ graph TD
 
 The diagram above traces the sequential control flow inside `PlatformFfiEnvelope.call`. Every outbound invocation passes through timeout enforcement first, branches into payload shape validation upon returning a raw value, checks whether thrown transport errors are already adapter-typed before wrapping them as `channel_error`, and evaluates native error maps through `mapNativeError` before falling back to `onTyped`. This separation of concerns ensures that platform adapters only supply pure data tables (such as recoverable error code sets) and constructor tear-offs rather than duplicating control flow logic.
 
-Sources: [platform_ffi_envelope.dart](packages/zuraffa_ffi_platform/lib/src/platform_ffi_envelope.dart#L34-L103), [zuraffa_ffi_platform.dart](packages/zuraffa_ffi_platform/lib/zuraffa_ffi_platform.dart#L1-L11), [spec.md](specs/001-zuraffa-7-family-alignment/spec.md#L13-L14)
+Sources: [platform_ffi_envelope.dart](packages/zuraffa_ffi_platform/lib/src/platform_ffi_envelope.dart#L34-L103), [zuraffa_ffi_platform.dart](packages/zuraffa_ffi_platform/lib/zuraffa_ffi_platform.dart#L1-L10), [spec.md](specs/001-zuraffa-7-family-alignment/spec.md#L13-L14)
 
 ## Contract Surface and Configuration Parameters
 `PlatformFfiEnvelope` is a `const`-constructible class that accepts five compile-time configuration parameters. **Timeout enforcement** defaults to 30 seconds (`const Duration(seconds: 30)`), preventing indefinite hangs when a native WebAssembly runtime stalls or deadlocks. The remaining four parameters—`invoke`, `onTyped`, `mapNativeError`, and `isTypedError`—define the transport seam, the mandatory exception constructor, the native error code translator, and the pass-through predicate for pre-typed exceptions.

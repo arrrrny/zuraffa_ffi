@@ -132,7 +132,7 @@ Sources: [cycle-log.md](specs/001-zuraffa-7-family-alignment/tdd/cycle-log.md#L1
 
 The generator's refusals are as load-bearing as its outputs. A behavior whose lane is CORE may not reference Flutter at all — the `noFlutter` guard rejects it at plan time, which is why the engine plan for this feature contains only pure-Dart rows and the skin plan is empty. The acceptance subject intentionally references no entity, use case, or repository: it stands alone, because its job is to prove reachability, not to exercise the domain. And a scenario without a declared `**Type**` marker is refused by `--strict-routing` rather than guessed from prose.
 
-Sources: [04-ENGINE.md](specs/001-zuraffa-7-family-alignment/tdd/04-ENGINE.md#L1-L3), [04-SKIN.md](specs/001-zuraffa-7-family-alignment/tdd/04-SKIN.md#L1-L6), [spec-template.md](.specify/templates/spec-template.md#L38-L52)
+Sources: [04-ENGINE.md](specs/001-zuraffa-7-family-alignment/tdd/04-ENGINE.md#L1-L3), [04-SKIN.md](specs/001-zuraffa-7-family-alignment/tdd/04-SKIN.md#L1-L5), [spec-template.md](.specify/templates/spec-template.md#L38-L52)
 
 The practical rule for a human in the loop: **never edit a generated test to make it pass.** The red is the specification; the subject is the implementation surface. If a test looks wrong, the fix belongs in the subject or in the spec, and the change is re-certified rather than patched away.
 

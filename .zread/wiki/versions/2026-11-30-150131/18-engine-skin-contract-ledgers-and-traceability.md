@@ -16,7 +16,7 @@ flowchart LR
     C --> J[journal.json + receipts]
 ```
 
-Sources: [spec-template.md](.specify/templates/spec-template.md#L198-L224), [04-ENGINE.md](specs/001-zuraffa-7-family-alignment/tdd/04-ENGINE.md#L1-L4), [test-list.md](specs/001-zuraffa-7-family-alignment/tdd/test-list.md#L1-L16)
+Sources: [spec-template.md](.specify/templates/spec-template.md#L198-L224), [04-ENGINE.md](specs/001-zuraffa-7-family-alignment/tdd/04-ENGINE.md#L1-L4), [test-list.md](specs/001-zuraffa-7-family-alignment/tdd/test-list.md#L1-L15)
 
 The lane semantics are deliberately narrow. **CORE** is pure Dart with Flutter forbidden, **SKIN** permits Flutter, and **BOTH** is the conditional seam whose behavior is asserted on both sides. The contract file records the boundary, the adaptive view slots, and the shared BOTH behaviors; it is not a runtime interface definition.
 
@@ -30,7 +30,7 @@ Sources: [spec-template.md](.specify/templates/spec-template.md#L211-L224), [04-
 
 In the current repository both features are **all-CORE**. The split receipts classify every behavior as CORE with `classification_source: heuristic`, and the skin plans contain no behavior rows. The contract files therefore show `(none declared)` for adaptive slots and `(none)` for shared seam behaviors. This is a valid degenerate split, not a missing contract: the contract file exists, but there is no BOTH behavior to referee.
 
-Sources: [split-receipt.json](specs/001-zuraffa-7-family-alignment/tdd/split-receipt.json#L1-L32), [split-receipt.json](specs/002-one-dependency-umbrella/tdd/split-receipt.json#L1-L25), [04-SKIN.md](specs/001-zuraffa-7-family-alignment/tdd/04-SKIN.md#L1-L6), [04-CONTRACT.md](specs/002-one-dependency-umbrella/tdd/04-CONTRACT.md#L11-L24)
+Sources: [split-receipt.json](specs/001-zuraffa-7-family-alignment/tdd/split-receipt.json#L1-L32), [split-receipt.json](specs/002-one-dependency-umbrella/tdd/split-receipt.json#L1-L25), [04-SKIN.md](specs/001-zuraffa-7-family-alignment/tdd/04-SKIN.md#L1-L5), [04-CONTRACT.md](specs/002-one-dependency-umbrella/tdd/04-CONTRACT.md#L11-L24)
 
 ## What the Contract Record Actually Contains
 
@@ -43,7 +43,7 @@ Sources: [split-receipt.json](specs/001-zuraffa-7-family-alignment/tdd/split-rec
 | Shared seam behaviors | `id`, `behavior`, `traces` | `(none)` |
 | Skin Contract declaration | Slots, overrides, states, routes | Not used by either current spec |
 
-Sources: [spec-template.md](.specify/templates/spec-template.md#L226-L251), [04-CONTRACT.md](specs/001-zuraffa-7-family-alignment/tdd/04-CONTRACT.md#L5-L24), [spec.md](specs/001-zuraffa-7-family-alignment/spec.md#L1-L15), [spec.md](specs/002-one-dependency-umbrella/spec.md#L1-L11)
+Sources: [spec-template.md](.specify/templates/spec-template.md#L226-L251), [04-CONTRACT.md](specs/001-zuraffa-7-family-alignment/tdd/04-CONTRACT.md#L5-L24), [spec.md](specs/001-zuraffa-7-family-alignment/spec.md#L1-L14), [spec.md](specs/002-one-dependency-umbrella/spec.md#L1-L10)
 
 The journal’s `contract_schema` reference is `null` in both features even though `04-CONTRACT.md` exists. The schema explicitly permits either a string or `null`, so this field must not be read as a boolean indicating whether a contract file exists. It is a nullable reference slot, and the current records leave it unpopulated.
 
@@ -64,7 +64,7 @@ The TDD directory contains several record types that answer different questions.
 | `cycle-log.md` | What was the red/green transcript? | `behavior`, `kind`, `subject-hash`, `criterion`, `command`, `exit`, `output`, `prev-hash`, `hash` | Append-only history |
 | `traceability.md` | Which requirement maps to which behavior? | `spec-hash`, `statements`, `automated`, `manual`, `open-gaps`, requirement rows | 001: 4/4 automated; 002: summary 2/2 automated |
 
-Sources: [artifacts.json](specs/001-zuraffa-7-family-alignment/tdd/artifacts.json#L1-L1), [provenance-ledger.json](specs/001-zuraffa-7-family-alignment/tdd/provenance-ledger.json#L1-L87), [typed-ledger.md](specs/001-zuraffa-7-family-alignment/tdd/typed-ledger.md#L1-L5), [ui-ledger.md](specs/001-zuraffa-7-family-alignment/tdd/ui-ledger.md#L1-L5), [run-state.json](specs/001-zuraffa-7-family-alignment/tdd/run-state.json#L1-L10), [journal.schema.json](specs/001-zuraffa-7-family-alignment/tdd/journal.schema.json#L1-L80), [cycle-log.md](specs/001-zuraffa-7-family-alignment/tdd/cycle-log.md#L1-L15), [traceability.md](specs/001-zuraffa-7-family-alignment/tdd/traceability.md#L1-L21)
+Sources: [artifacts.json](specs/001-zuraffa-7-family-alignment/tdd/artifacts.json#L1-L1), [provenance-ledger.json](specs/001-zuraffa-7-family-alignment/tdd/provenance-ledger.json#L1-L86), [typed-ledger.md](specs/001-zuraffa-7-family-alignment/tdd/typed-ledger.md#L1-L4), [ui-ledger.md](specs/001-zuraffa-7-family-alignment/tdd/ui-ledger.md#L1-L4), [run-state.json](specs/001-zuraffa-7-family-alignment/tdd/run-state.json#L1-L10), [journal.schema.json](specs/001-zuraffa-7-family-alignment/tdd/journal.schema.json#L1-L80), [cycle-log.md](specs/001-zuraffa-7-family-alignment/tdd/cycle-log.md#L1-L15), [traceability.md](specs/001-zuraffa-7-family-alignment/tdd/traceability.md#L1-L20)
 
 `artifacts.json` binds a behavior to its **runnable identity**, not merely to a test file. The `runnable_test_name` includes the file, the behavior id, and the behavior text, while `gen_fingerprint` provides a generated-artifact fingerprint. `provenance-ledger.json` operates one level lower: it records each realized file with a `diffHash`, the adapter that wrote it, and the realization timestamp. In 001 the A1 test and subject appear twice with different diff hashes, which makes the ledger a history of file realization rather than a single snapshot.
 
@@ -72,7 +72,7 @@ Sources: [artifacts.json](specs/001-zuraffa-7-family-alignment/tdd/artifacts.jso
 
 The typed and UI ledgers are empty in both features. Their JSON files are `[]`, and their Markdown tables contain only headers. That is the recorded state: no typed or UI surface rows are present. It should not be silently converted into a claim that such surfaces exist or that coverage is complete.
 
-Sources: [typed-ledger.json](specs/001-zuraffa-7-family-alignment/tdd/typed-ledger.json#L1-L1), [ui-ledger.json](specs/001-zuraffa-7-family-alignment/tdd/ui-ledger.json#L1-L1), [typed-ledger.md](specs/002-one-dependency-umbrella/tdd/typed-ledger.md#L1-L5), [ui-ledger.md](specs/002-one-dependency-umbrella/tdd/ui-ledger.md#L1-L5)
+Sources: [typed-ledger.json](specs/001-zuraffa-7-family-alignment/tdd/typed-ledger.json#L1-L1), [ui-ledger.json](specs/001-zuraffa-7-family-alignment/tdd/ui-ledger.json#L1-L1), [typed-ledger.md](specs/002-one-dependency-umbrella/tdd/typed-ledger.md#L1-L4), [ui-ledger.md](specs/002-one-dependency-umbrella/tdd/ui-ledger.md#L1-L4)
 
 The journal schema defines the cycle vocabulary: `cycle` is `engine`, `skin`, or `meta`; `phase` is `gate`, `drive`, `aggregate`, `prove`, or `reset`; and `gate_state` is `green`, `red`, `preflight_red`, or `not_assessed`. The schema description states that every cycle appends one entry and that `cycle-log.md` carries the same content as prose. The 001 journal shows a meta `reset` entry before the engine and skin drives; 002 begins directly with the engine drive.
 
@@ -96,11 +96,11 @@ Sources: [spec.md](specs/001-zuraffa-7-family-alignment/spec.md#L5-L14), [tracea
 
 The traceability file is explicitly hash-bound. It records `spec-hash`, statement counts, automated/manual counts, and open gaps, and it states that `verify` re-checks the hash: a spec edited after planning is drift and requires re-planning with exit 3. The 001 record has four statements, four automated behaviors, zero manual declarations, and zero open gaps. The 002 summary reports two statements and two automated behaviors, but its two requirement rows have empty `status` cells; an auditor should read both the summary and the rows rather than treating either as the whole record.
 
-Sources: [traceability.md](specs/001-zuraffa-7-family-alignment/tdd/traceability.md#L1-L21), [traceability.md](specs/002-one-dependency-umbrella/tdd/traceability.md#L5-L19)
+Sources: [traceability.md](specs/001-zuraffa-7-family-alignment/tdd/traceability.md#L1-L20), [traceability.md](specs/002-one-dependency-umbrella/tdd/traceability.md#L5-L18)
 
 Multiple `spec-hash` fields exist across the record set: the split receipt, the traceability file, and the verification report each carry a hash. They are not interchangeable aliases. The documented enforcement point is the traceability hash checked by `verify`; the other fields should be read as hashes bound to their own records and stages.
 
-Sources: [split-receipt.json](specs/001-zuraffa-7-family-alignment/tdd/split-receipt.json#L6-L7), [traceability.md](specs/001-zuraffa-7-family-alignment/tdd/traceability.md#L5-L12), [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L62-L69)
+Sources: [split-receipt.json](specs/001-zuraffa-7-family-alignment/tdd/split-receipt.json#L6-L7), [traceability.md](specs/001-zuraffa-7-family-alignment/tdd/traceability.md#L5-L12), [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L62-L68)
 
 ## Current Repository State
 
@@ -111,7 +111,7 @@ The two features provide a clean comparison because both are all-CORE but have d
 | 001 | CORE: A1–A4; SKIN: none | `green`, `complete`, behaviors A1–A4, `done: 4` | `green`, `complete`, behaviors `[]`, `done: 0` | 4 statements, 4 automated, 0 open gaps |
 | 002 | CORE: A1–A2; SKIN: none | `green`, `complete`, behaviors A1–A2, `done: 2` | `green`, `complete`, behaviors `[]`, `done: 0` | Summary: 2 statements, 2 automated; row status cells blank |
 
-Sources: [04-engine-receipt.json](specs/001-zuraffa-7-family-alignment/tdd/04-engine-receipt.json#L1-L22), [04-skin-receipt.json](specs/001-zuraffa-7-family-alignment/tdd/04-skin-receipt.json#L1-L17), [04-engine-receipt.json](specs/002-one-dependency-umbrella/tdd/04-engine-receipt.json#L1-L20), [04-skin-receipt.json](specs/002-one-dependency-umbrella/tdd/04-skin-receipt.json#L1-L17), [traceability.md](specs/002-one-dependency-umbrella/tdd/traceability.md#L5-L19)
+Sources: [04-engine-receipt.json](specs/001-zuraffa-7-family-alignment/tdd/04-engine-receipt.json#L1-L22), [04-skin-receipt.json](specs/001-zuraffa-7-family-alignment/tdd/04-skin-receipt.json#L1-L17), [04-engine-receipt.json](specs/002-one-dependency-umbrella/tdd/04-engine-receipt.json#L1-L20), [04-skin-receipt.json](specs/002-one-dependency-umbrella/tdd/04-skin-receipt.json#L1-L17), [traceability.md](specs/002-one-dependency-umbrella/tdd/traceability.md#L5-L18)
 
 A subtle counting rule matters when reading receipts: the engine receipts show `green: 0` while also showing `verdict: green`, `result: complete`, and `done: 4` or `done: 2`. The `green` counter is not the verdict. The terminal state is carried by `done`, while `verdict` and `result` carry the lane outcome.
 

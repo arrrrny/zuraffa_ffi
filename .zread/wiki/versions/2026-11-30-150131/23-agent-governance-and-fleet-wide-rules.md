@@ -1,6 +1,6 @@
 Agent governance in this repository is not a prose preamble — it is a **layered artifact system** in which authority, precedence, and enforcement are each encoded in a file that tooling can parse. The rules that bind an agent working in `zuraffa_ffi` arrive from four distinct layers: an external fleet file that is the single source of truth, a repository `AGENTS.md` whose rules are wrapped in machine-addressable delimiter blocks, machine-readable configuration that the `zfa` toolchain consumes directly, and an enforcement layer (the forklift pool, the test orchestration script) that makes certain rules structural rather than advisory. Understanding the layering matters because the layers disagree in one observable place, and knowing which layer wins is the difference between following the rules and following the wrong copy of them.
 
-Sources: [AGENTS.md](AGENTS.md#L1-L16), [.zfa.json](.zfa.json#L1-L41), [tdd-profile.md](.specify/memory/tdd-profile.md#L1-L34)
+Sources: [AGENTS.md](AGENTS.md#L1-L16), [.zfa.json](.zfa.json#L1-L41), [tdd-profile.md](.specify/memory/tdd-profile.md#L1-L33)
 
 ## The Four-Layer Governance Stack
 
@@ -205,7 +205,7 @@ Sources: [AGENTS.md](AGENTS.md#L39-L59), [AGENTS.md](AGENTS.md#L91-L103), [AGENT
 
 One last observation completes the picture: this checkout contains **no `.github/` directory**, so the CI enforcement the fleet rule references lives outside the repository. Governance for `zuraffa_ffi` is therefore genuinely external at the top (fleet file, pool, CI) and genuinely local at the bottom (the `AGENTS.md` blocks, the `zfa` profile, the TDD template) — with the repository's own file acting as the adapter that translates fleet policy into commands the local toolchain will actually execute.
 
-Sources: [AGENTS.md](AGENTS.md#L169-L172), [AGENTS.md](AGENTS.md#L1-L16), [.zfa.json](.zfa.json#L13-L41), [specs/README.md](specs/README.md#L1-L5)
+Sources: [AGENTS.md](AGENTS.md#L169-L172), [AGENTS.md](AGENTS.md#L1-L16), [.zfa.json](.zfa.json#L13-L41), [specs/README.md](specs/README.md#L1-L4)
 
 ## Where to Go Next
 

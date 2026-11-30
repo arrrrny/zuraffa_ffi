@@ -1,6 +1,6 @@
 Every platform adapter in this monorepo — Android, iOS, and macOS — is built from the **same four-file template**: a *channel*, a *port*, a *typed exception*, and a *registration helper*. This page dissects that template role by role, explains why the "channel" is a pure injected function rather than a Flutter `MethodChannel`, and shows how the four pieces compose into a testable, transport-agnostic platform seam. The goal is architectural clarity: once you understand the template, adding a fourth platform becomes a mechanical exercise rather than a design problem.
 
-Sources: [zuraffa_ffi_android.dart](packages/zuraffa_ffi_android/lib/zuraffa_ffi_android.dart#L1-L9), [pubspec.yaml](packages/zuraffa_ffi_android/pubspec.yaml#L1-L14)
+Sources: [zuraffa_ffi_android.dart](packages/zuraffa_ffi_android/lib/zuraffa_ffi_android.dart#L1-L8), [pubspec.yaml](packages/zuraffa_ffi_android/pubspec.yaml#L1-L14)
 
 ## The Four-File Template
 
@@ -13,7 +13,7 @@ The adapter anatomy is not an accident of history — it is a deliberate separat
 | **Exception** | `android_ffi_exception.dart` | What is the concrete failure type this adapter throws? |
 | **Registration helper** | `register.dart` | How is the port wired into `GetIt`, and what happens when nothing is wired? |
 
-Sources: [android_ffi_channel.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_channel.dart#L1-L45), [android_ffi_port.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_port.dart#L1-L64), [android_ffi_exception.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_exception.dart#L1-L17), [register.dart](packages/zuraffa_ffi_android/lib/src/register.dart#L1-L36)
+Sources: [android_ffi_channel.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_channel.dart#L1-L44), [android_ffi_port.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_port.dart#L1-L63), [android_ffi_exception.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_exception.dart#L1-L16), [register.dart](packages/zuraffa_ffi_android/lib/src/register.dart#L1-L35)
 
 The dependency direction is strictly one-way and is the same in all three adapters: the **port** depends on the **channel**, the **channel** depends on the **exception** and on the shared `zuraffa_ffi_platform` envelope, and the **registration helper** depends on all three plus `GetIt`. Nothing depends back upward, which is what keeps the graph acyclic.
 
@@ -142,11 +142,11 @@ Sources: [README.md](packages/zuraffa_ffi_android/README.md#L8-L27)
 
 The exception file is the smallest role — seventeen lines — but it exists for a precise reason. Each adapter declares its **own** exception class (`AndroidFfiException`, `IosFfiException`, `MacosFfiException`) with the same three fields: `code`, `message`, and `recoverable`. The reason for a distinct type per adapter, rather than reusing the shared `FfiException`, is the envelope's `isTypedError` predicate: a type test only works if the type is adapter-specific, so a typed failure thrown inside a channel's `invoke` is recognized and passed through without being re-wrapped as a generic `channel_error`.
 
-Sources: [android_ffi_exception.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_exception.dart#L1-L17), [platform_ffi_envelope.dart](packages/zuraffa_ffi_platform/lib/src/platform_ffi_envelope.dart#L22-L25)
+Sources: [android_ffi_exception.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_exception.dart#L1-L16), [platform_ffi_envelope.dart](packages/zuraffa_ffi_platform/lib/src/platform_ffi_envelope.dart#L22-L25)
 
 The adapter exception is structurally identical to the shared `FfiException` — same fields, same `toString` shape — but nominally distinct. This is a classic case where **nominal typing carries semantic weight**: the type *is* the taxonomy boundary. The shared `FfiException` remains the failure type for the service layer, while each adapter's exception is the failure type for its own transport.
 
-Sources: [ffi_exception.dart](packages/zuraffa_ffi_platform/lib/src/ffi_exception.dart#L1-L17), [android_ffi_exception.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_exception.dart#L13-L15)
+Sources: [ffi_exception.dart](packages/zuraffa_ffi_platform/lib/src/ffi_exception.dart#L1-L16), [android_ffi_exception.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_exception.dart#L13-L15)
 
 ## Anatomy in Motion: A Call's Journey
 
@@ -209,7 +209,7 @@ Sources: [android_ffi_adapter_test.dart](packages/zuraffa_ffi_android/test/andro
 
 Because the anatomy is a template, **adding a new platform is a copy-and-rename exercise**, not a design task. You create four files, substitute the platform prefix, keep the `recoverableCodes` set and the three-branch registration expression identical, and re-export them from a barrel. The shared envelope, the `FfiPort` contract, and the `FfiValue` model require no changes. The step-by-step procedure, including the barrel export and the umbrella re-export, is laid out in [Adding a New Platform Adapter](25-adding-a-new-platform-adapter).
 
-Sources: [zuraffa_ffi_android.dart](packages/zuraffa_ffi_android/lib/zuraffa_ffi_android.dart#L1-L9), [zuraffa_ffi.dart](packages/zuraffa_ffi/lib/zuraffa_ffi.dart#L14-L27)
+Sources: [zuraffa_ffi_android.dart](packages/zuraffa_ffi_android/lib/zuraffa_ffi_android.dart#L1-L8), [zuraffa_ffi.dart](packages/zuraffa_ffi/lib/zuraffa_ffi.dart#L14-L27)
 
 The one place a new adapter *must* make a real decision is the `recoverableCodes` set — the taxonomy data. If the new platform's native layer can emit additional recoverable codes, that set is the single point of change; everything else is mechanical. This is the same extension seam described for the value model in [Extending the Value Model Without Breaking the Contract](26-extending-the-value-model-without-breaking-the-contract), applied here to the failure taxonomy.
 

@@ -113,7 +113,7 @@ Sources: [ffi_value.dart](packages/zuraffa_ffi_platform/lib/src/ffi_value.dart#L
 
 The codec contract is pinned by generated tests at two levels. The value-level test asserts the three canonical encodings (`i32`→int, `i64`→decimal string and back, `f64`→double), and the service-level `FfiValue` group asserts a full round-trip through `encode`/`decode` for `i32`, `i64`, and `f64`, plus the `malformed_value` rejection for a `List` payload. Notably, no test asserts an `FfiF32` round-trip — consistent with the asymmetry documented above. On the public surface, the umbrella package re-exports the scalars and the sealed base with an explicit `show` clause, so `FfiValue`, `FfiI32`, `FfiI64`, `FfiF32`, and `FfiF64` are all importable from `package:zuraffa_ffi/zuraffa_ffi.dart` even though the definitions live in the shared platform package.
 
-Sources: [ffi_value_test.dart](packages/zuraffa_ffi/test/ffi_value_test.dart#L5-L23), [ffi_service_test.dart](packages/zuraffa_ffi/test/ffi_service_test.dart#L134-L155), [zuraffa_ffi.dart](packages/zuraffa_ffi/lib/zuraffa_ffi.dart#L18-L28)
+Sources: [ffi_value_test.dart](packages/zuraffa_ffi/test/ffi_value_test.dart#L5-L23), [ffi_service_test.dart](packages/zuraffa_ffi/test/ffi_service_test.dart#L134-L155), [zuraffa_ffi.dart](packages/zuraffa_ffi/lib/zuraffa_ffi.dart#L18-L27)
 
 ## Where to Go Next
 

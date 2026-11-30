@@ -1,6 +1,6 @@
 This page is the honest, beginner-facing tour of what you can actually copy-paste today, where the real working examples live, and — just as importantly — which example files in the repository are stale or empty so you do not waste an afternoon chasing an API that does not exist. The scope is deliberately narrow: runnable snippets, the lifecycle in code, adapter wiring, and a candid ledger of documentation gaps with the exact files to fix.
 
-Sources: [example/README.md](example/README.md#L1-L22), [packages/zuraffa_ffi/test/ffi_service_test.dart](packages/zuraffa_ffi/test/ffi_service_test.dart#L1-L159)
+Sources: [example/README.md](example/README.md#L1-L22), [packages/zuraffa_ffi/test/ffi_service_test.dart](packages/zuraffa_ffi/test/ffi_service_test.dart#L1-L158)
 
 ## The One Example That Actually Runs
 
@@ -134,9 +134,9 @@ This is the part a beginner most needs, because the repository currently ships e
 | **Non-existent `ZuraffaFfi` API** | `ZuraffaFfi.open('libzuraffa_native.dylib')` then `lib.version()` | No such class exists; the entry point is `FfiService(port: ...)` | [example/README.md](example/README.md#L9-L18) |
 | **Version drift (root)** | `zuraffa_ffi: ^7.3.2` | All five members ship at `7.6.1` | [README.md](README.md#L28) |
 | **Version drift (package)** | `zuraffa_ffi: ^0.2.1` | Package version is `7.6.1` | [packages/zuraffa_ffi/README.md](packages/zuraffa_ffi/README.md#L15) |
-| **Empty example stubs** | `// zuraffa_ffi entrypoint` with no body | Real usage lives in the test harness | [packages/zuraffa_ffi/example/README.md](packages/zuraffa_ffi/example/README.md#L1-L14) |
-| **Empty platform example stub** | `// zuraffa_ffi_platform entrypoint` | No runnable snippet | [packages/zuraffa_ffi_platform/example/README.md](packages/zuraffa_ffi_platform/example/README.md#L1-L14) |
-| **Empty adapter example stubs** | `// zuraffa_ffi_<platform> entrypoint` | The accurate snippet is in each package's top-level README | [packages/zuraffa_ffi_android/example/README.md](packages/zuraffa_ffi_android/example/README.md#L1-L14) |
+| **Empty example stubs** | `// zuraffa_ffi entrypoint` with no body | Real usage lives in the test harness | [packages/zuraffa_ffi/example/README.md](packages/zuraffa_ffi/example/README.md#L1-L13) |
+| **Empty platform example stub** | `// zuraffa_ffi_platform entrypoint` | No runnable snippet | [packages/zuraffa_ffi_platform/example/README.md](packages/zuraffa_ffi_platform/example/README.md#L1-L13) |
+| **Empty adapter example stubs** | `// zuraffa_ffi_<platform> entrypoint` | The accurate snippet is in each package's top-level README | [packages/zuraffa_ffi_android/example/README.md](packages/zuraffa_ffi_android/example/README.md#L1-L13) |
 
 The most damaging of these is the first row. The root `example/README.md` shows a `ZuraffaFfi.open(...)` call and a `version()` method that appear nowhere in `lib/` — the real public surface is the `FfiService` facade plus the re-exported port, value, exception, and registration helpers. A beginner who copies that snippet will hit a compile error on line one. Until it is corrected, treat the test harness as the canonical example and the package READMEs as the canonical wiring reference.
 

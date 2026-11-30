@@ -92,11 +92,11 @@ zuraffa_ffi/                     # pub workspace root (publish_to: none)
 └── pubspec.yaml                 # workspace manifest + shared dev deps
 ```
 
-Each adapter is built from the same four files — `src/<platform>_ffi_channel.dart`, `src/<platform>_ffi_port.dart`, `src/<platform>_ffi_exception.dart`, `src/register.dart` — so learning one teaches all three. Sources: [pubspec.yaml](pubspec.yaml#L1-L25), [specs/README.md](specs/README.md#L1-L5)
+Each adapter is built from the same four files — `src/<platform>_ffi_channel.dart`, `src/<platform>_ffi_port.dart`, `src/<platform>_ffi_exception.dart`, `src/register.dart` — so learning one teaches all three. Sources: [pubspec.yaml](pubspec.yaml#L1-L25), [specs/README.md](specs/README.md#L1-L4)
 
 ## How This Code Is Built
 
-Every behavioural change in this repository is preceded by a **spec record** under `specs/NNNN-slug/spec.md` listing numbered acceptance scenarios, and the tests are generated from those scenarios rather than written ad hoc. Two records are visible today: family version alignment, and the "one dependency is enough" umbrella rule that justifies the re-export design described above. If you are about to change behaviour, read the relevant spec first — it is the contract the tests encode. Sources: [001 spec](specs/001-zuraffa-7-family-alignment/spec.md#L5-L15), [002 spec](specs/002-one-dependency-umbrella/spec.md#L5-L11)
+Every behavioural change in this repository is preceded by a **spec record** under `specs/NNNN-slug/spec.md` listing numbered acceptance scenarios, and the tests are generated from those scenarios rather than written ad hoc. Two records are visible today: family version alignment, and the "one dependency is enough" umbrella rule that justifies the re-export design described above. If you are about to change behaviour, read the relevant spec first — it is the contract the tests encode. Sources: [001 spec](specs/001-zuraffa-7-family-alignment/spec.md#L5-L14), [002 spec](specs/002-one-dependency-umbrella/spec.md#L5-L10)
 
 ## Where to Go Next
 

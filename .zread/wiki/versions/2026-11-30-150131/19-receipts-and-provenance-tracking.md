@@ -137,7 +137,7 @@ graph LR
 
 `artifacts.json` operates at the level of **runnable identity** rather than file identity: its `runnable_test_name` concatenates the test path, the behavior id, and the behavior text, so a test cannot be silently re-pointed at a different scenario without the fingerprint changing. `provenance-ledger.json` operates one level lower, recording each realized file with a `diffHash`, the `adapter` that wrote it (`gen`), and a timestamp. In feature 001 the A1 test and subject each appear **twice** with different diff hashes, which is the ledger doing its job as a history of file realization rather than a single snapshot.
 
-Sources: [spec.md](specs/001-zuraffa-7-family-alignment/spec.md#L5-L14), [traceability.md](specs/001-zuraffa-7-family-alignment/tdd/traceability.md#L5-L19), [artifacts.json](specs/001-zuraffa-7-family-alignment/tdd/artifacts.json#L1-L1), [provenance-ledger.json](specs/001-zuraffa-7-family-alignment/tdd/provenance-ledger.json#L1-L36), [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L62-L69)
+Sources: [spec.md](specs/001-zuraffa-7-family-alignment/spec.md#L5-L14), [traceability.md](specs/001-zuraffa-7-family-alignment/tdd/traceability.md#L5-L19), [artifacts.json](specs/001-zuraffa-7-family-alignment/tdd/artifacts.json#L1-L1), [provenance-ledger.json](specs/001-zuraffa-7-family-alignment/tdd/provenance-ledger.json#L1-L36), [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L62-L68)
 
 ## The Cycle Log Hash Chain
 
@@ -226,7 +226,7 @@ The report also carries the mutation-test outcome that gives the evidence its te
 | `spec_hash` | `c2a70ba1…` | Requirement text unchanged since planning |
 | `subject_hash` × 4 | `bbeb83f9…` etc. | Each subject matches its certified state |
 
-Sources: [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L1-L20), [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L35-L43), [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L57-L69)
+Sources: [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L1-L20), [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L35-L43), [verification.md](specs/001-zuraffa-7-family-alignment/tdd/verification.md#L57-L68)
 
 ## Next Steps
 

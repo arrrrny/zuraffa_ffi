@@ -4,7 +4,7 @@ The value model is the smallest surface in the family and the one with the least
 
 Before extending anything, it is worth being precise about which surface is frozen. The contract is not the set of classes; it is the pair of total functions plus the port signature that consumes them. `FfiValue` is a `sealed class` whose only members are a const constructor, an instance `encode()` returning `Object`, and a static `decode(Object?)` returning `FfiValue`. Nothing else is promised. Subtypes carry a single `final` field each and no behavior of their own, which is why the codec can be extended without touching any subtype body.
 
-Sources: [ffi_value.dart](packages/zuraffa_ffi_platform/lib/src/ffi_value.dart#L1-L61)
+Sources: [ffi_value.dart](packages/zuraffa_ffi_platform/lib/src/ffi_value.dart#L1-L60)
 
 The consuming side is equally narrow. `FfiPort.invoke` takes `List<FfiValue>` and returns `Future<List<FfiValue>>`, and `FfiService.call` forwards that signature verbatim without inspecting elements. Neither layer pattern-matches on variants, so neither layer needs to change when a variant is added — the only code that must change lives inside `ffi_value.dart` and the export list of the app-facing entry point.
 

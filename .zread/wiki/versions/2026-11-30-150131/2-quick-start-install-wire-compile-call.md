@@ -42,7 +42,7 @@ import 'package:zuraffa_ffi/zuraffa_ffi.dart';
 | `zuraffa_ffi_ios` | **iOS adapter** providing `IosFfiChannel`, `IosFfiPort`, and `registerIosFfiDependencies` | `7.6.1` |
 | `zuraffa_ffi_macos` | **macOS adapter** providing `MacosFfiChannel`, `MacosFfiPort`, and `registerMacosFfiDependencies` | `7.6.1` |
 
-Sources: [pubspec.yaml](packages/zuraffa_ffi/pubspec.yaml#L5-L20), [zuraffa_ffi.dart](packages/zuraffa_ffi/lib/zuraffa_ffi.dart#L1-L28)
+Sources: [pubspec.yaml](packages/zuraffa_ffi/pubspec.yaml#L5-L20), [zuraffa_ffi.dart](packages/zuraffa_ffi/lib/zuraffa_ffi.dart#L1-L27)
 
 ---
 
@@ -90,7 +90,7 @@ Future<void> bootstrapApp() async {
 
 If you skip Step 2 entirely—either by calling `registerFfiDependencies(getIt)` without registering a platform adapter first, or by calling `registerAndroidFfiDependencies(getIt)` without supplying a `channel`—the library does not crash with a null pointer error. Instead, it installs safe placeholder implementations that throw typed exceptions with codes **`port_not_wired`** (`FfiException`) or **`channel_not_wired`** (`AndroidFfiException` / `IosFfiException` / `MacosFfiException`) when invoked.
 
-Sources: [register.dart](packages/zuraffa_ffi_android/lib/src/register.dart#L12-L35), [android_ffi_channel.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_channel.dart#L8-L44), [ffi_service.dart](packages/zuraffa_ffi/lib/src/ffi_service.dart#L62-L110), [android_ffi_adapter_test.dart](packages/zuraffa_ffi_android/test/android_ffi_adapter_test.dart#L12-L36)
+Sources: [register.dart](packages/zuraffa_ffi_android/lib/src/register.dart#L12-L35), [android_ffi_channel.dart](packages/zuraffa_ffi_android/lib/src/android_ffi_channel.dart#L8-L44), [ffi_service.dart](packages/zuraffa_ffi/lib/src/ffi_service.dart#L62-L109), [android_ffi_adapter_test.dart](packages/zuraffa_ffi_android/test/android_ffi_adapter_test.dart#L12-L36)
 
 ---
 
@@ -108,7 +108,7 @@ Future<FfiModule> loadModule(FfiService service) async {
 
 `FfiService` enforces two **non-recoverable** lifecycle rules before forwarding to the platform port. If you attempt to compile a module with an `id` that is already present in `service.compiledModules`, `FfiService` immediately throws an **`FfiException`** with code **`already_compiled`**. Once compiled, the module remains active until explicitly unloaded via `service.unload(id: 'demo')`.
 
-Sources: [ffi_service.dart](packages/zuraffa_ffi/lib/src/ffi_service.dart#L15-L34), [ffi_module.dart](packages/zuraffa_ffi_platform/lib/src/ffi_module.dart#L1-L9)
+Sources: [ffi_service.dart](packages/zuraffa_ffi/lib/src/ffi_service.dart#L15-L34), [ffi_module.dart](packages/zuraffa_ffi_platform/lib/src/ffi_module.dart#L1-L8)
 
 ---
 

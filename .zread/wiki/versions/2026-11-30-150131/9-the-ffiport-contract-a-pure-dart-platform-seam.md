@@ -1,6 +1,6 @@
 Every federated plugin in the Zuraffa ecosystem needs a boundary where platform-specific reality (native WebAssembly engines, method channels, OS quirks) meets platform-neutral application logic. In `zuraffa_ffi`, that boundary is a single abstract class: **`FfiPort`**. It declares four operations — capability probing, compilation, invocation, and unloading — in pure Dart, with no transport, no Flutter dependency, and no native FFI. This page dissects that contract: its shape, its payload types, why its purity is load-bearing, and how three platform adapters conform to it without the contract ever learning their names.
 
-Sources: [ffi_port.dart](packages/zuraffa_ffi_platform/lib/src/ffi_port.dart#L1-L31), [zuraffa_ffi_platform.dart](packages/zuraffa_ffi_platform/lib/zuraffa_ffi_platform.dart#L1-L11)
+Sources: [ffi_port.dart](packages/zuraffa_ffi_platform/lib/src/ffi_port.dart#L1-L30), [zuraffa_ffi_platform.dart](packages/zuraffa_ffi_platform/lib/zuraffa_ffi_platform.dart#L1-L10)
 
 ## The Seam in One Diagram
 
@@ -62,7 +62,7 @@ A contract is only as strong as the types in its signatures, and `FfiPort` speak
 
 The `sealed` modifier on `FfiValue` is a deliberate contract-evolution lever: because the family is closed, the exhaustive `switch` in `encode()` will fail to compile the moment a new variant is introduced, forcing every extension to be explicit rather than silent. How to add reference types or vectors without breaking the contract is the subject of [Extending the Value Model Without Breaking the Contract](26-extending-the-value-model-without-breaking-the-contract); the scalar encoding itself is detailed in [FfiValue Scalar Model and Channel Encoding](13-ffivalue-scalar-model-and-channel-encoding).
 
-Sources: [ffi_module.dart](packages/zuraffa_ffi_platform/lib/src/ffi_module.dart#L1-L9), [ffi_value.dart](packages/zuraffa_ffi_platform/lib/src/ffi_value.dart#L7-L32), [ffi_exception.dart](packages/zuraffa_ffi_platform/lib/src/ffi_exception.dart#L1-L17)
+Sources: [ffi_module.dart](packages/zuraffa_ffi_platform/lib/src/ffi_module.dart#L1-L8), [ffi_value.dart](packages/zuraffa_ffi_platform/lib/src/ffi_value.dart#L7-L32), [ffi_exception.dart](packages/zuraffa_ffi_platform/lib/src/ffi_exception.dart#L1-L16)
 
 ## Why "Pure Dart" Is Load-Bearing
 

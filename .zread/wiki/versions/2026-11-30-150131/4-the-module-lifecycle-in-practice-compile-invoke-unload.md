@@ -116,7 +116,7 @@ Sources: [macos_ffi_port.dart](packages/zuraffa_ffi_macos/lib/src/macos_ffi_port
 
 The following function shows the full path with a host-supplied macOS channel. `channel` and `wasmBytes` come from the consuming application; the package itself does not embed a WebAssembly runtime.
 
-Sources: [README.md](packages/zuraffa_ffi/README.md#L31-L43), [zuraffa_ffi.dart](packages/zuraffa_ffi/lib/zuraffa_ffi.dart#L14-L27)
+Sources: [README.md](packages/zuraffa_ffi/README.md#L31-L40), [zuraffa_ffi.dart](packages/zuraffa_ffi/lib/zuraffa_ffi.dart#L14-L27)
 
 ```dart
 import 'dart:typed_data';
