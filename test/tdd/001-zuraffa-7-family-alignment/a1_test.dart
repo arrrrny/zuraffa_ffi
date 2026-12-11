@@ -3,7 +3,7 @@
 // behavior_id: A1
 // source_criterion: AC-1
 // kind: acceptance
-// description: every member declares the same `zuraffa` constraint, and that constraint admits zuraffa 7.2.0.
+// description: every member declares the same `zuraffa` constraint, and that constraint admits the family's own (mono) version.
 //
 // The red surface of the scenario: the paired subject at
 // `package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a1_subject.dart`
@@ -59,11 +59,14 @@ void main() {
     });
 
     test('A1 — a member that declares no `zuraffa` dependency at all is reported', () {
+      // Keep the fixture on the family's own mono version so the only
+      // violation under test is the missing member, not a stale constraint.
+      final familyConstraint = '^${declaredVersion(familyPackages.first)}';
       final violations = subject.subject_a1(constraints: {
-        'zuraffa_ffi': '^7.2.0',
-        'zuraffa_ffi_platform': '^7.2.0',
-        'zuraffa_ffi_android': '^7.2.0',
-        'zuraffa_ffi_ios': '^7.2.0',
+        'zuraffa_ffi': familyConstraint,
+        'zuraffa_ffi_platform': familyConstraint,
+        'zuraffa_ffi_android': familyConstraint,
+        'zuraffa_ffi_ios': familyConstraint,
       });
       expect(violations, hasLength(1));
       expect(violations.single, contains('zuraffa_ffi_macos'));

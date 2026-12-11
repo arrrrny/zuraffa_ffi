@@ -3,7 +3,8 @@
 import 'dart:async';
 
 import 'package:test/test.dart';
-import 'package:zuraffa/zuraffa.dart';
+// Workaround for arrrrny/zuraffa#2414: zuraffa 8 no longer re-exports get_it.
+import 'package:get_it/get_it.dart';
 import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
 import 'package:zuraffa_ffi_macos/zuraffa_ffi_macos.dart';
 

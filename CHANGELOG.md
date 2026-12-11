@@ -1,3 +1,8 @@
+## 8.0.0-dev.23 - 2026-12-11
+
+- Migrate the family to the zuraffa 8 pre-release line: every package and the workspace mono-align to 8.0.0-dev.23.
+- The `zuraffa` constraint moves to `^8.0.0-dev.23`; in-family constraints move to `^8.0.0-dev.23`.
+
 ## 7.6.1 - 2026-11-20
 
 7.6.1: pub.dev score improvements across the fleet — added a pana-recognized example/README.md to 12 packages (zuraffa_observability, session, storage, graphql, minio, tui, ffi, vendure, flutter, inappwebview, ocr, purchase); cleared all analyzer infos in zuraffa and zuraffa_flutter (deprecated flutter/material.dart -> material_ui, withOpacity -> withValues) for 50/50 static analysis.

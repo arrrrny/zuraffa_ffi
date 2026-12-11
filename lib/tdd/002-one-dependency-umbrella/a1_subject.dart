@@ -18,7 +18,8 @@ library;
 
 import 'dart:typed_data';
 
-import 'package:zuraffa/zuraffa.dart';
+// Workaround for arrrrny/zuraffa#2414: zuraffa 8 no longer re-exports get_it.
+import 'package:get_it/get_it.dart';
 import 'package:zuraffa_ffi/zuraffa_ffi.dart';
 
 /// A minimal port: the scenario only proves the contract is reachable, not
