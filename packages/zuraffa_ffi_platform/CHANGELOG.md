@@ -1,3 +1,7 @@
+## 8.0.0-dev.23 - 2026-12-11
+
+- Fleet alignment to the zuraffa 8 pre-release line (8.0.0-dev.23); `zuraffa` and in-family constraints now `^8.0.0-dev.23`.
+
 ## 7.6.1 - 2026-11-20
 
 - Fleet alignment to 7.6.1 and pub.dev 160/160 pana compliance.

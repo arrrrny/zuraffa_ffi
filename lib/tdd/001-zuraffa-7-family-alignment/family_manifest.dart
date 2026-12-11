@@ -84,8 +84,16 @@ bool constraintAdmits(String constraint, String version) {
   return versionParts[0] == floorParts[0];
 }
 
-List<int> _parts(String version) =>
-    version.split('.').map((part) => int.parse(part)).toList();
+// Pre-release and build metadata (`8.0.0-dev.23`, `8.0.0+1`) are not part
+// of the release triple the caret-admission check compares.
+List<int> _parts(String version) => version
+    .split('+')
+    .first
+    .split('-')
+    .first
+    .split('.')
+    .map((part) => int.parse(part))
+    .toList();
 
 int _compare(List<int> a, List<int> b) {
   for (var i = 0; i < 3; i++) {
