@@ -3,7 +3,7 @@
 // behavior_id: A1
 // source_criterion: AC-1
 // kind: acceptance
-// description: every member declares the same `zuraffa` constraint, and that constraint admits zuraffa 7.2.0.
+// description: every member declares the same `zuraffa` constraint, and that constraint admits the family's own (mono) version.
 //
 // The red surface of the scenario: the paired subject at
 // `package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a1_subject.dart`

@@ -25,6 +25,8 @@
   zorphy_annotation 3.3.9, and the family members from the workspace.
 - `dart analyze` — No issues found.
 - `dart test -j 2` — 22/22 tests passed.
+- `scripts/test_all.sh` — every member suite passed (this change also edits
+  member-package test suites, which only that family-wide gate runs).
 
 ## Deviations from Assessment
 

@@ -5,6 +5,8 @@ library;
 
 import 'dart:io';
 
+import 'package:pub_semver/pub_semver.dart';
+
 /// The five members of the `zuraffa_ffi` family, in publish order.
 const List<String> familyPackages = <String>[
   'zuraffa_ffi',
@@ -68,36 +70,14 @@ String declaredVersion(String packageName) {
   return match.group(1)!;
 }
 
-/// Whether a caret constraint (e.g. `^7.2.0`) admits [version].
+/// Whether a caret constraint (e.g. `^8.0.0-dev.23`) admits [version].
+///
+/// Admission follows pub's own resolver semantics, pre-release ordering
+/// included: `^8.0.0` does not admit `8.0.0-dev.23`, and `^8.0.0-dev.23` does
+/// not admit `8.0.0-dev.1`.
 bool constraintAdmits(String constraint, String version) {
   if (!constraint.startsWith('^')) {
     throw StateError('Unsupported constraint form: $constraint');
   }
-  final floor = constraint.substring(1);
-  final floorParts = _parts(floor);
-  final versionParts = _parts(version);
-  if (versionParts.length != 3 || floorParts.length != 3) {
-    throw StateError('Unsupported version form: $constraint / $version');
-  }
-  if (_compare(versionParts, floorParts) < 0) return false;
-  // A caret constraint never crosses the major version.
-  return versionParts[0] == floorParts[0];
-}
-
-// Pre-release and build metadata (`8.0.0-dev.23`, `8.0.0+1`) are not part
-// of the release triple the caret-admission check compares.
-List<int> _parts(String version) => version
-    .split('+')
-    .first
-    .split('-')
-    .first
-    .split('.')
-    .map((part) => int.parse(part))
-    .toList();
-
-int _compare(List<int> a, List<int> b) {
-  for (var i = 0; i < 3; i++) {
-    if (a[i] != b[i]) return a[i].compareTo(b[i]);
-  }
-  return 0;
+  return VersionConstraint.parse(constraint).allows(Version.parse(version));
 }
