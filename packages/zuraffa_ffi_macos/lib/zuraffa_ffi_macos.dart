@@ -1,8 +1,7 @@
 /// zuraffa_ffi_macos — the macOS adapter of the
-/// `zuraffa_ffi` federated plugin: register, channel, typed exception, port.
+/// `zuraffa_ffi` federated plugin: register, channel, port.
 library;
 
 export 'src/register.dart';
 export 'src/macos_ffi_channel.dart';
-export 'src/macos_ffi_exception.dart';
 export 'src/macos_ffi_port.dart';

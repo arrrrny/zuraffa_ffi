@@ -2,45 +2,51 @@
 import 'dart:typed_data';
 
 import 'package:test/test.dart';
-// Workaround for arrrrny/zuraffa#2414: zuraffa 8 no longer re-exports get_it.
-import 'package:get_it/get_it.dart';
 import 'package:zuraffa_ffi/zuraffa_ffi.dart';
 
 class _RecordingPort implements FfiPort {
   final List<String> calls = [];
 
   @override
-  Future<bool> isSupported() async {
+  Future<Result<bool, AppFailure>> isSupported(ZfaContext context) async {
     calls.add('isSupported');
-    return true;
+    return const Ok(true);
   }
 
   @override
-  Future<FfiModule> compile({
+  Future<Result<FfiModule, AppFailure>> compile({
     required String id,
     required Uint8List bytes,
+    required ZfaContext context,
   }) async {
     calls.add('compile:$id');
-    return FfiModule(id: id, byteLength: bytes.lengthInBytes);
+    return Ok(FfiModule(id: id, byteLength: bytes.lengthInBytes));
   }
 
   @override
-  Future<List<FfiValue>> invoke({
+  Future<Result<List<FfiValue>, AppFailure>> invoke({
     required String id,
     required String export,
     List<FfiValue> args = const [],
+    required ZfaContext context,
   }) async {
     calls.add('invoke:$id:$export');
-    return [const FfiI32(42)];
+    return const Ok(<FfiValue>[FfiI32(42)]);
   }
 
   @override
-  Future<void> unload({required String id}) async {
+  Future<Result<void, AppFailure>> unload({
+    required String id,
+    required ZfaContext context,
+  }) async {
     calls.add('unload:$id');
+    return const Ok<void, AppFailure>(null);
   }
 }
 
 void main() {
+  final context = ZfaContext.root();
+
   group('FfiService', () {
     late _RecordingPort port;
     late FfiService service;
@@ -50,85 +56,88 @@ void main() {
       service = FfiService(port: port);
     });
 
-    test('compile registers the module and call routes through the port',
-        () async {
-      final module = await service.compile(
-        id: 'demo',
-        bytes: Uint8List.fromList([1, 2, 3]),
-      );
+    test(
+      'compile registers the module and call routes through the port',
+      () async {
+        final module = await service.compile(
+          id: 'demo',
+          bytes: Uint8List.fromList([1, 2, 3]),
+          context: context,
+        );
 
-      expect(module.byteLength, 3);
-      expect(service.compiledModules, contains('demo'));
+        expect(module.valueOrNull!.byteLength, 3);
+        expect(service.compiledModules, contains('demo'));
 
-      final results = await service.call(
-        id: 'demo',
-        export: 'run',
-        args: const [FfiI32(1)],
-      );
+        final results = await service.call(
+          id: 'demo',
+          export: 'run',
+          args: const [FfiI32(1)],
+          context: context,
+        );
 
-      expect(port.calls, contains('invoke:demo:run'));
-      expect(results.single, isA<FfiI32>());
-      expect((results.single as FfiI32).value, 42);
-    });
+        expect(port.calls, contains('invoke:demo:run'));
+        final values = results.valueOrNull!;
+        expect(values.single, isA<FfiI32>());
+        expect((values.single as FfiI32).value, 42);
+      },
+    );
 
-    test('call before compile surfaces the typed not_compiled failure',
-        () async {
-      await expectLater(
-        service.call(id: 'missing', export: 'run'),
-        throwsA(
-          isA<FfiException>()
-              .having((e) => e.code, 'code', 'not_compiled')
-              .having((e) => e.recoverable, 'recoverable', isFalse),
-        ),
-      );
-    });
+    test(
+      'call before compile surfaces the typed not_compiled failure',
+      () async {
+        final result = await service.call(
+          id: 'missing',
+          export: 'run',
+          context: context,
+        );
+
+        expect(result.isErr, isTrue);
+        expect(result.errorOrNull!.code, 'not_compiled');
+      },
+    );
 
     test('double compile surfaces already_compiled', () async {
-      await service.compile(id: 'demo', bytes: Uint8List(0));
+      await service.compile(id: 'demo', bytes: Uint8List(0), context: context);
 
-      await expectLater(
-        service.compile(id: 'demo', bytes: Uint8List(0)),
-        throwsA(
-          isA<FfiException>()
-              .having((e) => e.code, 'code', 'already_compiled'),
-        ),
+      final result = await service.compile(
+        id: 'demo',
+        bytes: Uint8List(0),
+        context: context,
       );
+
+      expect(result.isErr, isTrue);
+      expect(result.errorOrNull!.code, 'already_compiled');
     });
 
-    test('unload releases the module and further calls fail typed',
-        () async {
-      await service.compile(id: 'demo', bytes: Uint8List(0));
-      await service.unload(id: 'demo');
+    test('unload releases the module and further calls fail typed', () async {
+      await service.compile(id: 'demo', bytes: Uint8List(0), context: context);
+      await service.unload(id: 'demo', context: context);
 
       expect(service.compiledModules, isNot(contains('demo')));
-      await expectLater(
-        service.call(id: 'demo', export: 'run'),
-        throwsA(isA<FfiException>()),
+      final result = await service.call(
+        id: 'demo',
+        export: 'run',
+        context: context,
       );
+      expect(result.isErr, isTrue);
     });
 
-    test('registration without a port surfaces typed port_not_wired',
-        () async {
-      final getIt = GetIt.instance;
-      await getIt.reset();
-      registerFfiDependencies(getIt);
+    test('registration without a port surfaces typed port_not_wired', () async {
+      final registry = FfiRegistry();
+      registerFfiDependencies(registry);
 
-      final service = getIt<FfiService>();
-      await expectLater(
-        service.supported(),
-        throwsA(
-          isA<FfiException>()
-              .having((e) => e.code, 'code', 'port_not_wired'),
-        ),
-      );
+      final service = registry.resolve<FfiService>();
+      final result = await service.supported(context);
+      expect(result.isErr, isTrue);
+      expect(result.errorOrNull!.code, 'port_not_wired');
     });
 
     test('registration with a port binds the service to it', () async {
-      final getIt = GetIt.instance;
-      await getIt.reset();
-      registerFfiDependencies(getIt, port: _RecordingPort());
+      final registry = FfiRegistry();
+      registerFfiDependencies(registry, port: _RecordingPort());
 
-      expect(await getIt<FfiService>().supported(), isTrue);
+      final result = await registry.resolve<FfiService>().supported(context);
+      expect(result.valueOrNull, isTrue);
     });
   });
 
@@ -150,8 +159,7 @@ void main() {
       expect(
         () => FfiValue.decode(const [1, 2, 3]),
         throwsA(
-          isA<FfiException>()
-              .having((e) => e.code, 'code', 'malformed_value'),
+          isA<FfiException>().having((e) => e.code, 'code', 'malformed_value'),
         ),
       );
     });

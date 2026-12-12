@@ -16,7 +16,8 @@
 Typed FFI support for the Zuraffa ecosystem: a pure-Dart port, module lifecycle, and typed failures behind an injected platform channel with federated adapters.
 
 Built on the [Zuraffa](https://pub.dev/packages/zuraffa) framework as part
-of the zuraffa-native package family (EPIC #214).
+of the zuraffa-native package family (EPIC #214) and targeting the v8 kernel
+(`zuraffa_core`).
 
 ## Installation
 
@@ -25,7 +26,7 @@ package and on the three platform adapters, and re-exports them:
 
 ```yaml
 dependencies:
-  zuraffa_ffi: ^7.3.2
+  zuraffa_ffi: ^8.0.0-dev.33
 ```
 
 ```dart
@@ -33,10 +34,27 @@ import 'package:zuraffa_ffi/zuraffa_ffi.dart';
 ```
 
 That one import gives you the port contract (`FfiPort`, `FfiModule`,
-`FfiValue`, `FfiException`), the `FfiService` facade, `registerFfiDependencies`,
-and the three platform registration helpers
-(`registerAndroidFfiDependencies`, `registerIosFfiDependencies`,
-`registerMacosFfiDependencies`).
+`FfiValue`, `FfiException`), the `FfiPluginModule` lifecycle unit, the
+`FfiService` facade, the kernel's `AppFailure`/`Result`/`ZfaContext`
+vocabulary, an explicit `FfiRegistry` with `registerFfiDependencies`, and the
+three platform registration helpers (`registerAndroidFfiDependencies`,
+`registerIosFfiDependencies`, `registerMacosFfiDependencies`).
+
+Every port method takes a trailing `ZfaContext` and returns a typed
+`Result<T, AppFailure>`, so a platform error crosses the boundary as a kernel
+failure instead of a raw exception:
+
+```dart
+final registry = FfiRegistry();
+registerFfiDependencies(registry, port: myPort);
+final service = registry.resolve<FfiService>();
+
+final result = await service.supported(ZfaContext.root());
+result.fold(
+  (supported) => print('wasm supported: $supported'),
+  (failure) => print('failed: ${failure.code} — ${failure.message}'),
+);
+```
 
 The family ships no native code: the adapters wrap a transport the host
 supplies, so no project-file change — no Podfile, no Gradle, no framework —

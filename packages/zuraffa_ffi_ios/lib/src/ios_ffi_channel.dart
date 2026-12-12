@@ -1,13 +1,12 @@
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
-
-import 'ios_ffi_exception.dart';
 
 /// The iOS channel: the shared
 /// [PlatformFfiEnvelope] machinery with the iOS
 /// taxonomy as a pure data set.
 class IosFfiChannel {
-  /// Native codes that map recoverable; everything else (including
-  /// unknown codes) is non-recoverable, preserved verbatim.
+  /// Native codes the platform may retry; everything else (including
+  /// unknown codes) is non-retryable, preserved verbatim.
   static const Set<String> recoverableCodes = {
     'user_cancelled',
     'api_unavailable',
@@ -23,22 +22,28 @@ class IosFfiChannel {
     this.timeout = const Duration(seconds: 30),
   });
 
-  Future<Map<String, Object?>?> call(
+  Future<Result<Map<String, Object?>?, AppFailure>> call(
     String method,
     Map<String, Object?> args,
-  ) =>
-      PlatformFfiEnvelope(
-        invoke: invoke,
-        timeout: timeout,
-        onTyped: IosFfiException.new,
-        mapNativeError: _mapNativeError,
-        isTypedError: (error) => error is IosFfiException,
-      ).call(method, args);
+  ) => PlatformFfiEnvelope(
+    invoke: invoke,
+    timeout: timeout,
+    mapNativeError: _mapNativeError,
+  ).call(method, args);
 
-  static Exception _mapNativeError(String code, String message) =>
-      IosFfiException(
-        code,
-        message,
-        recoverable: recoverableCodes.contains(code),
-      );
+  static AppFailure _mapNativeError(String code, String message) =>
+      switch (code) {
+        'timeout' => AppFailure.timeout(message: message, code: code),
+        'user_cancelled' => AppFailure.cancelled(message: message, code: code),
+        'not_supported' || 'api_unavailable' || 'permission_denied' =>
+          AppFailure.policyDenied(message: message, code: code),
+        'unauthenticated' || 'unauthorized' => AppFailure.unauthenticated(
+          message: message,
+          code: code,
+        ),
+        _ =>
+          recoverableCodes.contains(code)
+              ? AppFailure.network(message: message, code: code)
+              : AppFailure.unexpected(message: message, code: code),
+      };
 }
