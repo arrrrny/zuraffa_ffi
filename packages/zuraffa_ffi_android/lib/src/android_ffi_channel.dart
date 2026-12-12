@@ -5,15 +5,6 @@ import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
 /// [PlatformFfiEnvelope] machinery with the Android
 /// taxonomy as a pure data set.
 class AndroidFfiChannel {
-  /// Native codes the platform may retry; everything else (including
-  /// unknown codes) is non-retryable, preserved verbatim.
-  static const Set<String> recoverableCodes = {
-    'user_cancelled',
-    'api_unavailable',
-    'not_supported',
-    'timeout',
-  };
-
   final ChannelInvoke invoke;
   final Duration timeout;
 
@@ -28,22 +19,6 @@ class AndroidFfiChannel {
   ) => PlatformFfiEnvelope(
     invoke: invoke,
     timeout: timeout,
-    mapNativeError: _mapNativeError,
+    mapNativeError: PlatformFfiErrorTaxonomy.map,
   ).call(method, args);
-
-  static AppFailure _mapNativeError(String code, String message) =>
-      switch (code) {
-        'timeout' => AppFailure.timeout(message: message, code: code),
-        'user_cancelled' => AppFailure.cancelled(message: message, code: code),
-        'not_supported' || 'api_unavailable' || 'permission_denied' =>
-          AppFailure.policyDenied(message: message, code: code),
-        'unauthenticated' || 'unauthorized' => AppFailure.unauthenticated(
-          message: message,
-          code: code,
-        ),
-        _ =>
-          recoverableCodes.contains(code)
-              ? AppFailure.network(message: message, code: code)
-              : AppFailure.unexpected(message: message, code: code),
-      };
 }

@@ -14,6 +14,13 @@ import 'ffi_port.dart';
 /// release), so this class mirrors its shape instead of implementing it. Once
 /// the contract is published the `implements ZfaModule` clause can be added
 /// without changing any member below.
+///
+/// [registerDescriptors], [start] and [stop] are placeholders for that
+/// kernel-driven lifecycle: the platform-neutral [FfiPort] has no startup or
+/// shutdown operation to call, so they carry no behavior yet. The lifecycle
+/// contract they must keep is pinned by
+/// `test/ffi_plugin_module_test.dart`: a stable [id], the [dependsOn] edges,
+/// [start] succeeding, and [stop] being idempotent.
 class FfiPluginModule {
   final FfiPort port;
 

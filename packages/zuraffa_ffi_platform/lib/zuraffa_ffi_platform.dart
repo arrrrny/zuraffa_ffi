@@ -10,3 +10,4 @@ export 'src/ffi_port.dart';
 export 'src/ffi_registry.dart';
 export 'src/ffi_value.dart';
 export 'src/platform_ffi_envelope.dart';
+export 'src/platform_ffi_taxonomy.dart';

@@ -38,17 +38,52 @@ void main() {
       expect(values.single, isA<FfiI32>());
     });
 
-    test('native error payloads surface as typed failures', () async {
+    test('native error codes map to their typed failure', () async {
+      const cases = <String, Type>{
+        'timeout': TimeoutFailure,
+        'user_cancelled': CancelledFailure,
+        'not_supported': PolicyDeniedFailure,
+        'api_unavailable': PolicyDeniedFailure,
+        'permission_denied': PolicyDeniedFailure,
+        'unauthenticated': UnauthenticatedFailure,
+        'unauthorized': UnauthenticatedFailure,
+        'something_new': UnexpectedFailure,
+      };
+
+      for (final entry in cases.entries) {
+        final channel = AndroidFfiChannel(
+          invoke: (_, __) async => {
+            'error': {'code': entry.key, 'message': 'native'},
+          },
+        );
+
+        final result = await channel.call('isSupported', const {});
+
+        expect(
+          result.errorOrNull.runtimeType,
+          entry.value,
+          reason: entry.key,
+        );
+        expect(result.errorOrNull!.code, entry.key);
+      }
+    });
+
+    test('a malformed i64 payload is an Err, never a raw exception', () async {
       final channel = AndroidFfiChannel(
         invoke: (_, __) async => {
-          'error': {'code': 'not_supported', 'message': 'no wasm engine'},
+          'values': ['not-a-number'],
         },
       );
+      final port = AndroidFfiPort(channel: channel);
 
-      final result = await channel.call('isSupported', const {});
+      final result = await port.invoke(
+        id: 'demo',
+        export: 'run',
+        context: context,
+      );
 
       expect(result.isErr, isTrue);
-      expect(result.errorOrNull!.code, 'not_supported');
+      expect(result.errorOrNull!.code, 'malformed_value');
     });
 
     test('timeout surfaces as the typed timeout', () async {

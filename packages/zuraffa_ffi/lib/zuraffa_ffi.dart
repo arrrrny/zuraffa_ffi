@@ -11,8 +11,30 @@
 /// dependencies the consumer has to add by hand.
 library;
 
+// The whole failure vocabulary is re-exported so a consumer can match the
+// sealed `AppFailure` union without depending on `zuraffa_core` directly.
 export 'package:zuraffa_core/zuraffa_core.dart'
-    show AppFailure, Err, Ok, Result, ZfaContext;
+    show
+        AppFailure,
+        BoundaryViolationFailure,
+        CancelledFailure,
+        CompositeAbortFailure,
+        ConflictFailure,
+        Err,
+        InterruptedFailure,
+        NetworkFailure,
+        NotFoundFailure,
+        Ok,
+        PolicyDeniedFailure,
+        RateLimitFailure,
+        Result,
+        StorageFailure,
+        SyncCursorRejectedFailure,
+        TimeoutFailure,
+        UnauthenticatedFailure,
+        UnexpectedFailure,
+        ZfaContext,
+        ZfaTypeRegistry;
 
 export 'src/ffi_service.dart';
 
