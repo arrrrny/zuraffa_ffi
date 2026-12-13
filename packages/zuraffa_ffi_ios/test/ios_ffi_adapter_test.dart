@@ -3,12 +3,13 @@
 import 'dart:async';
 
 import 'package:test/test.dart';
-// Workaround for arrrrny/zuraffa#2414: zuraffa 8 no longer re-exports get_it.
-import 'package:get_it/get_it.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
 import 'package:zuraffa_ffi_ios/zuraffa_ffi_ios.dart';
 
 void main() {
+  final context = ZfaContext.root();
+
   group('IosFfiAdapter', () {
     test('isSupported decodes the native payload', () async {
       final channel = IosFfiChannel(
@@ -16,7 +17,7 @@ void main() {
       );
       final port = IosFfiPort(channel: channel);
 
-      expect(await port.isSupported(), isTrue);
+      expect((await port.isSupported(context)).valueOrNull, isTrue);
     });
 
     test('invoke success decodes values through the envelope', () async {
@@ -27,61 +28,84 @@ void main() {
       );
       final port = IosFfiPort(channel: channel);
 
-      final values = await port.invoke(
+      final values = (await port.invoke(
         id: 'demo',
         export: 'run',
         args: const [FfiI32(1)],
-      );
+        context: context,
+      )).valueOrNull!;
 
       expect(values.single, isA<FfiI32>());
     });
 
-    test('native error payloads surface as typed failures', () async {
-      final channel = IosFfiChannel(
-        invoke: (_, __) async => {
-          'error': {'code': 'not_supported', 'message': 'no wasm engine'},
-        },
-      );
+    test('native error codes map to their typed failure', () async {
+      const cases = <String, Type>{
+        'timeout': TimeoutFailure,
+        'user_cancelled': CancelledFailure,
+        'not_supported': PolicyDeniedFailure,
+        'api_unavailable': PolicyDeniedFailure,
+        'permission_denied': PolicyDeniedFailure,
+        'unauthenticated': UnauthenticatedFailure,
+        'unauthorized': UnauthenticatedFailure,
+        'something_new': UnexpectedFailure,
+      };
 
-      await expectLater(
-        channel.call('isSupported', const {}),
-        throwsA(
-          isA<IosFfiException>()
-              .having((e) => e.code, 'code', 'not_supported')
-              .having((e) => e.recoverable, 'recoverable', isTrue),
-        ),
-      );
+      for (final entry in cases.entries) {
+        final channel = IosFfiChannel(
+          invoke: (_, __) async => {
+            'error': {'code': entry.key, 'message': 'native'},
+          },
+        );
+
+        final result = await channel.call('isSupported', const {});
+
+        expect(
+          result.errorOrNull.runtimeType,
+          entry.value,
+          reason: entry.key,
+        );
+        expect(result.errorOrNull!.code, entry.key);
+      }
     });
 
-    test('timeout surfaces as the typed recoverable timeout', () async {
+    test('a malformed i64 payload is an Err, never a raw exception', () async {
+      final channel = IosFfiChannel(
+        invoke: (_, __) async => {
+          'values': ['not-a-number'],
+        },
+      );
+      final port = IosFfiPort(channel: channel);
+
+      final result = await port.invoke(
+        id: 'demo',
+        export: 'run',
+        context: context,
+      );
+
+      expect(result.isErr, isTrue);
+      expect(result.errorOrNull!.code, 'malformed_value');
+    });
+
+    test('timeout surfaces as the typed timeout', () async {
       final channel = IosFfiChannel(
         invoke: (_, __) => Completer<Map<String, Object?>>().future,
         timeout: const Duration(milliseconds: 20),
       );
 
-      await expectLater(
-        channel.call('isSupported', const {}),
-        throwsA(
-          isA<IosFfiException>()
-              .having((e) => e.code, 'code', 'timeout'),
-        ),
-      );
+      final result = await channel.call('isSupported', const {});
+
+      expect(result.errorOrNull, isA<TimeoutFailure>());
     });
 
-    test('without a wired channel registration stays safe and typed',
-        () async {
-      final getIt = GetIt.instance;
-      await getIt.reset();
-      registerIosFfiDependencies(getIt);
+    test('without a wired channel registration stays safe and typed', () async {
+      final registry = FfiRegistry();
+      registerIosFfiDependencies(registry);
 
-      final port = getIt<FfiPort>();
-      await expectLater(
-        port.isSupported(),
-        throwsA(
-          isA<IosFfiException>()
-              .having((e) => e.code, 'code', 'channel_not_wired'),
-        ),
-      );
+      final port = registry.resolve<FfiPort>();
+      final result = await port.isSupported(context);
+
+      expect(result.isErr, isTrue);
+      expect(result.errorOrNull!.code, 'channel_not_wired');
     });
   });
 }

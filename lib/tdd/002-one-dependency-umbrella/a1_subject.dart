@@ -18,33 +18,35 @@ library;
 
 import 'dart:typed_data';
 
-// Workaround for arrrrny/zuraffa#2414: zuraffa 8 no longer re-exports get_it.
-import 'package:get_it/get_it.dart';
 import 'package:zuraffa_ffi/zuraffa_ffi.dart';
 
 /// A minimal port: the scenario only proves the contract is reachable, not
 /// that a module compiles.
 class EchoFfiPort implements FfiPort {
   @override
-  Future<bool> isSupported() async => true;
+  Future<Result<bool, AppFailure>> isSupported(ZfaContext context) async =>
+      const Ok(true);
 
   @override
-  Future<FfiModule> compile({
+  Future<Result<FfiModule, AppFailure>> compile({
     required String id,
     required Uint8List bytes,
-  }) async =>
-      FfiModule(id: id, byteLength: bytes.length);
+    required ZfaContext context,
+  }) async => Ok(FfiModule(id: id, byteLength: bytes.length));
 
   @override
-  Future<List<FfiValue>> invoke({
+  Future<Result<List<FfiValue>, AppFailure>> invoke({
     required String id,
     required String export,
     List<FfiValue> args = const [],
-  }) async =>
-      const <FfiValue>[];
+    required ZfaContext context,
+  }) async => const Ok(<FfiValue>[]);
 
   @override
-  Future<void> unload({required String id}) async {}
+  Future<Result<void, AppFailure>> unload({
+    required String id,
+    required ZfaContext context,
+  }) async => const Ok<void, AppFailure>(null);
 }
 
 /// The parts the scenario proves reachable through the app-facing entry
@@ -113,7 +115,9 @@ Map<String, PartRunner> defaultUmbrellaRunners() {
     },
     'FfiException': () {
       final failure = FfiException('probe', 'probe', recoverable: false);
-      return failure.code == 'probe' ? null : 'the failure does not carry its code.';
+      return failure.code == 'probe'
+          ? null
+          : 'the failure does not carry its code.';
     },
     'FfiService': () {
       final service = FfiService(port: EchoFfiPort());
@@ -122,26 +126,32 @@ Map<String, PartRunner> defaultUmbrellaRunners() {
           : 'a fresh service already holds compiled modules.';
     },
     'registerFfiDependencies': () {
-      final getIt = GetIt.asNewInstance();
-      registerFfiDependencies(getIt, port: EchoFfiPort());
-      return getIt.isRegistered<FfiService>()
+      final registry = FfiRegistry();
+      registerFfiDependencies(registry, port: EchoFfiPort());
+      return registry.isRegistered<FfiService>()
           ? null
           : 'the service was not registered.';
     },
     'registerAndroidFfiDependencies': () {
-      final getIt = GetIt.asNewInstance();
-      registerAndroidFfiDependencies(getIt);
-      return getIt.isRegistered<FfiPort>() ? null : 'the port was not registered.';
+      final registry = FfiRegistry();
+      registerAndroidFfiDependencies(registry);
+      return registry.isRegistered<FfiPort>()
+          ? null
+          : 'the port was not registered.';
     },
     'registerIosFfiDependencies': () {
-      final getIt = GetIt.asNewInstance();
-      registerIosFfiDependencies(getIt);
-      return getIt.isRegistered<FfiPort>() ? null : 'the port was not registered.';
+      final registry = FfiRegistry();
+      registerIosFfiDependencies(registry);
+      return registry.isRegistered<FfiPort>()
+          ? null
+          : 'the port was not registered.';
     },
     'registerMacosFfiDependencies': () {
-      final getIt = GetIt.asNewInstance();
-      registerMacosFfiDependencies(getIt);
-      return getIt.isRegistered<FfiPort>() ? null : 'the port was not registered.';
+      final registry = FfiRegistry();
+      registerMacosFfiDependencies(registry);
+      return registry.isRegistered<FfiPort>()
+          ? null
+          : 'the port was not registered.';
     },
   };
 }

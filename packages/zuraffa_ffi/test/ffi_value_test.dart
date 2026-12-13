@@ -20,4 +20,13 @@ void main() {
   test('f64 encodes to a double', () {
     expect(FfiF64(0.5).encode(), 0.5);
   });
+
+  test('a non-decimal i64 string is a malformed_value codec failure', () {
+    expect(
+      () => FfiValue.decode('not-a-number'),
+      throwsA(
+        isA<FfiException>().having((e) => e.code, 'code', 'malformed_value'),
+      ),
+    );
+  });
 }

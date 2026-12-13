@@ -3,10 +3,10 @@ description: >-
   Monorepo workspace for the zuraffa_ffi federated plugin family (app-facing
   package, platform envelope core, and the android/ios/macos adapters).
 publish_to: none
-version: 8.0.0-dev.23
+version: 8.0.0-dev.33
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.13.0
 
 workspace:
   - packages/zuraffa_ffi
@@ -16,8 +16,6 @@ workspace:
   - packages/zuraffa_ffi_macos
 
 dev_dependencies:
-  # Workaround for arrrrny/zuraffa#2414: zuraffa 8 dropped its get_it dependency.
-  get_it: ^9.3.0
   lints: ^4.0.0
   pub_semver: ^2.2.1
   test: ^1.25.0
@@ -31,9 +29,9 @@ dependencies:
   # The family members are reachable from the workspace root, so the
   # scenarios can assert the family's public contract at runtime instead of
   # reading its source text.
-  zuraffa: ^8.0.0-dev.23
-  zuraffa_ffi: ^8.0.0-dev.23
-  zuraffa_ffi_platform: ^8.0.0-dev.23
+  zuraffa_core: ^8.0.0-dev.33
+  zuraffa_ffi: ^8.0.0-dev.33
+  zuraffa_ffi_platform: ^8.0.0-dev.33
 
 # Fleet-wide xml policy: pin the override to the latest xml so graphs that
 # still transitively pull the abandoned minio (xml 6.x) resolve cleanly.

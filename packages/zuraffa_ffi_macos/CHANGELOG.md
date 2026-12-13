@@ -1,3 +1,9 @@
+## 8.0.0-dev.33 - 2026-12-12
+
+- `zuraffa_core ^8.0.0-dev.33` replaces `zuraffa`; SDK floor `^3.13.0`.
+- `MacosFfiPort` returns `Result<T, AppFailure>` and takes a trailing `ZfaContext`; native codes map onto typed failures.
+- `registerMacosFfiDependencies` takes an explicit `FfiRegistry`; `get_it` is gone.
+
 ## 8.0.0-dev.23 - 2026-12-11
 
 - Fleet alignment to the zuraffa 8 pre-release line (8.0.0-dev.23); `zuraffa` and in-family constraints now `^8.0.0-dev.23`.

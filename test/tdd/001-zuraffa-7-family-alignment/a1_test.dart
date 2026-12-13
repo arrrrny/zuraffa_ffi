@@ -13,7 +13,8 @@
 library;
 
 import 'package:test/test.dart';
-import 'package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a1_subject.dart' as subject;
+import 'package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a1_subject.dart'
+    as subject;
 import 'package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/family_manifest.dart';
 
 void main() {
@@ -34,43 +35,52 @@ void main() {
       expect(subject.subject_a1(), isEmpty);
     });
 
-    test('A1 — a family that drifts to two different `zuraffa` constraints is reported', () {
-      final violations = subject.subject_a1(constraints: {
-        'zuraffa_ffi': '^7.2.0',
-        'zuraffa_ffi_platform': '^6.2.2',
-        'zuraffa_ffi_android': '^7.2.0',
-        'zuraffa_ffi_ios': '^7.2.0',
-        'zuraffa_ffi_macos': '^7.2.0',
-      });
+    test('A1 — a family that drifts to two different `zuraffa_core` constraints is reported', () {
+      final violations = subject.subject_a1(
+        constraints: {
+          'zuraffa_ffi': '^7.2.0',
+          'zuraffa_ffi_platform': '^6.2.2',
+          'zuraffa_ffi_android': '^7.2.0',
+          'zuraffa_ffi_ios': '^7.2.0',
+          'zuraffa_ffi_macos': '^7.2.0',
+        },
+      );
       expect(violations, hasLength(1));
-      expect(violations.single, contains('different `zuraffa` constraints'));
+      expect(
+        violations.single,
+        contains('different `zuraffa_core` constraints'),
+      );
     });
 
     test('A1 — a family constraint that does not admit the family version is reported', () {
-      final violations = subject.subject_a1(constraints: {
-        'zuraffa_ffi': '^6.2.2',
-        'zuraffa_ffi_platform': '^6.2.2',
-        'zuraffa_ffi_android': '^6.2.2',
-        'zuraffa_ffi_ios': '^6.2.2',
-        'zuraffa_ffi_macos': '^6.2.2',
-      });
+      final violations = subject.subject_a1(
+        constraints: {
+          'zuraffa_ffi': '^6.2.2',
+          'zuraffa_ffi_platform': '^6.2.2',
+          'zuraffa_ffi_android': '^6.2.2',
+          'zuraffa_ffi_ios': '^6.2.2',
+          'zuraffa_ffi_macos': '^6.2.2',
+        },
+      );
       expect(violations, hasLength(1));
-      expect(violations.single, contains('does not admit zuraffa '));
+      expect(violations.single, contains('does not admit zuraffa_core '));
     });
 
-    test('A1 — a member that declares no `zuraffa` dependency at all is reported', () {
+    test('A1 — a member that declares no `zuraffa_core` dependency at all is reported', () {
       // Keep the fixture on the family's own mono version so the only
       // violation under test is the missing member, not a stale constraint.
       final familyConstraint = '^${declaredVersion(familyPackages.first)}';
-      final violations = subject.subject_a1(constraints: {
-        'zuraffa_ffi': familyConstraint,
-        'zuraffa_ffi_platform': familyConstraint,
-        'zuraffa_ffi_android': familyConstraint,
-        'zuraffa_ffi_ios': familyConstraint,
-      });
+      final violations = subject.subject_a1(
+        constraints: {
+          'zuraffa_ffi': familyConstraint,
+          'zuraffa_ffi_platform': familyConstraint,
+          'zuraffa_ffi_android': familyConstraint,
+          'zuraffa_ffi_ios': familyConstraint,
+        },
+      );
       expect(violations, hasLength(1));
       expect(violations.single, contains('zuraffa_ffi_macos'));
-      expect(violations.single, contains('no `zuraffa` dependency'));
+      expect(violations.single, contains('no `zuraffa_core` dependency'));
     });
   });
 }

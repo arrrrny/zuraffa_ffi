@@ -1,3 +1,9 @@
+## 8.0.0-dev.33 - 2026-12-12
+
+- `zuraffa_core ^8.0.0-dev.33` replaces `zuraffa`; SDK floor `^3.13.0`.
+- `FfiPort` methods take a trailing `ZfaContext` and return `Result<T, AppFailure>`; `PlatformFfiEnvelope` yields typed `AppFailure`s.
+- Add `FfiPluginModule` (module lifecycle) and `FfiRegistry` (explicit service registry); remove the adapter exception classes.
+
 ## 8.0.0-dev.23 - 2026-12-11
 
 - Fleet alignment to the zuraffa 8 pre-release line (8.0.0-dev.23); `zuraffa` and in-family constraints now `^8.0.0-dev.23`.

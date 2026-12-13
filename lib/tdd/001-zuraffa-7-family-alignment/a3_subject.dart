@@ -18,33 +18,35 @@ library;
 
 import 'dart:typed_data';
 
-// Workaround for arrrrny/zuraffa#2414: zuraffa 8 no longer re-exports get_it.
-import 'package:get_it/get_it.dart';
 import 'package:zuraffa_ffi/zuraffa_ffi.dart';
 
 /// A minimal port: the scenario only proves the contract is reachable, not
 /// that a module compiles.
 class EchoFfiPort implements FfiPort {
   @override
-  Future<bool> isSupported() async => true;
+  Future<Result<bool, AppFailure>> isSupported(ZfaContext context) async =>
+      const Ok(true);
 
   @override
-  Future<FfiModule> compile({
+  Future<Result<FfiModule, AppFailure>> compile({
     required String id,
     required Uint8List bytes,
-  }) async =>
-      FfiModule(id: id, byteLength: bytes.length);
+    required ZfaContext context,
+  }) async => Ok(FfiModule(id: id, byteLength: bytes.length));
 
   @override
-  Future<List<FfiValue>> invoke({
+  Future<Result<List<FfiValue>, AppFailure>> invoke({
     required String id,
     required String export,
     List<FfiValue> args = const [],
-  }) async =>
-      const <FfiValue>[];
+    required ZfaContext context,
+  }) async => const Ok(<FfiValue>[]);
 
   @override
-  Future<void> unload({required String id}) async {}
+  Future<Result<void, AppFailure>> unload({
+    required String id,
+    required ZfaContext context,
+  }) async => const Ok<void, AppFailure>(null);
 }
 
 /// What the scenario observed about the family's public FFI contract.
@@ -119,9 +121,9 @@ typedef ExceptionBuilder = FfiException Function(
   required bool recoverable,
 });
 
-/// Registers the family's dependencies in the service locator.
+/// Registers the family's dependencies in the explicit registry.
 typedef DependencyRegistrar = void Function(
-  GetIt getIt, {
+  FfiRegistry registry, {
   FfiPort? port,
 });
 
@@ -157,8 +159,7 @@ FfiContractProbe probeFfiContract({
   }
 
   try {
-    final module =
-        (buildModule ?? FfiModule.new)(id: 'probe', byteLength: 7);
+    final module = (buildModule ?? FfiModule.new)(id: 'probe', byteLength: 7);
     moduleId = module.id;
     moduleByteLength = module.byteLength;
   } on Object catch (error) {
@@ -173,25 +174,21 @@ FfiContractProbe probeFfiContract({
   }
 
   try {
-    (buildException ?? FfiException.new)(
-      'probe',
-      'probe',
-      recoverable: false,
-    );
+    (buildException ?? FfiException.new)('probe', 'probe', recoverable: false);
   } on Object catch (error) {
     exceptionError = '$error';
   }
 
   try {
-    final getIt = GetIt.instance;
-    if (getIt.isRegistered<FfiService>()) {
-      getIt.unregister<FfiService>();
+    final registry = FfiRegistry();
+    if (registry.isRegistered<FfiService>()) {
+      registry.unregister<FfiService>();
     }
     (registerDependencies ?? registerFfiDependencies)(
-      getIt,
+      registry,
       port: EchoFfiPort(),
     );
-    serviceRegistered = getIt.isRegistered<FfiService>();
+    serviceRegistered = registry.isRegistered<FfiService>();
   } on Object catch (error) {
     registrationError = '$error';
   }
@@ -225,12 +222,10 @@ List<String> subject_a3({FfiContractProbe? probe}) {
       'FfiValue is not reachable: ${observed.valueError}',
     if (observed.valueType != 'FfiI32')
       'FfiValue.decode does not decode an int as FfiI32.',
-    if (observed.value != 1)
-      'FfiValue.decode does not decode an int as 1.',
+    if (observed.value != 1) 'FfiValue.decode does not decode an int as 1.',
     if (observed.moduleError != null)
       'FfiModule is not reachable: ${observed.moduleError}',
-    if (observed.moduleId != 'probe')
-      'FfiModule does not carry its id.',
+    if (observed.moduleId != 'probe') 'FfiModule does not carry its id.',
     if (observed.moduleByteLength != 7)
       'FfiModule does not carry its byte length.',
     if (observed.serviceError != null)

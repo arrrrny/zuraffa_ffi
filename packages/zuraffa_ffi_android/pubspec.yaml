@@ -2,18 +2,16 @@
 name: zuraffa_ffi_android
 description: >-
   Typed FFI support for the Zuraffa ecosystem: a pure-Dart port, module lifecycle, and typed failures behind an injected platform channel with federated adapters.
-version: 8.0.0-dev.23
+version: 8.0.0-dev.33
 homepage: https://zuraffa.com
 
 environment:
-  sdk: ^3.11.0
+  sdk: ^3.13.0
 
 
 dependencies:
-  zuraffa: ^8.0.0-dev.23
-  # Workaround for arrrrny/zuraffa#2414: zuraffa 8 dropped its get_it dependency.
-  get_it: ^9.3.0
-  zuraffa_ffi_platform: ^8.0.0-dev.23
+  zuraffa_core: ^8.0.0-dev.33
+  zuraffa_ffi_platform: ^8.0.0-dev.33
 
 dev_dependencies:
   lints: ^4.0.0

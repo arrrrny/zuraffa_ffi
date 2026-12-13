@@ -31,11 +31,11 @@ List<String> subject_a1({Map<String, String>? constraints}) {
   for (final package in familyPackages) {
     try {
       if (constraints == null) {
-        resolved[package] = declaredConstraint(package, 'zuraffa');
+        resolved[package] = declaredConstraint(package, 'zuraffa_core');
       } else {
         final declared = constraints[package];
         if (declared == null) {
-          throw StateError('$package declares no `zuraffa` dependency.');
+          throw StateError('$package declares no `zuraffa_core` dependency.');
         }
         resolved[package] = declared;
       }
@@ -47,7 +47,7 @@ List<String> subject_a1({Map<String, String>? constraints}) {
   final distinct = resolved.values.toSet();
   if (distinct.length > 1) {
     violations.add(
-      'The family declares ${distinct.length} different `zuraffa` '
+      'The family declares ${distinct.length} different `zuraffa_core` '
       'constraints: ${resolved.entries.map((e) => '${e.key}=${e.value}').join(', ')}.',
     );
     return violations;
@@ -62,7 +62,7 @@ List<String> subject_a1({Map<String, String>? constraints}) {
   final familyVersion = declaredVersion(familyPackages.first);
   if (!constraintAdmits(constraint, familyVersion)) {
     violations.add(
-      'The family constraint `$constraint` does not admit zuraffa '
+      'The family constraint `$constraint` does not admit zuraffa_core '
       '$familyVersion.',
     );
   }

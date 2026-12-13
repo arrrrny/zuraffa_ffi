@@ -2,41 +2,19 @@
 import 'dart:async';
 
 import 'package:test/test.dart';
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
 
-class _Typed implements Exception {
-  final String code;
-
-  const _Typed(this.code);
-}
-
-class _EnvelopeFailure implements Exception {
-  final String code;
-  final String message;
-  final bool recoverable;
-
-  const _EnvelopeFailure(this.code, this.message, {required this.recoverable});
-}
-
 void main() {
-  Exception typedFactory(
-    String code,
-    String message, {
-    required bool recoverable,
-  }) =>
-      _EnvelopeFailure(code, message, recoverable: recoverable);
-
   group('PlatformFfiEnvelope', () {
     test('decodes success payloads', () async {
       final envelope = PlatformFfiEnvelope(
         invoke: (_, __) async => {'supported': true},
-        onTyped: typedFactory,
       );
 
-      expect(
-        await envelope.call('isSupported', const {}),
-        {'supported': true},
-      );
+      final result = await envelope.call('isSupported', const {});
+
+      expect(result.valueOrNull, {'supported': true});
     });
 
     test('native error payloads surface through the taxonomy', () async {
@@ -44,80 +22,59 @@ void main() {
         invoke: (_, __) async => {
           'error': {'code': 'not_supported', 'message': 'no engine'},
         },
-        onTyped: typedFactory,
-        mapNativeError: (code, message) => _Typed(code),
+        mapNativeError: (code, message) =>
+            AppFailure.policyDenied(message: message, code: code),
       );
 
-      await expectLater(
-        envelope.call('isSupported', const {}),
-        throwsA(isA<_Typed>().having((e) => e.code, 'code', 'not_supported')),
-      );
+      final result = await envelope.call('isSupported', const {});
+
+      expect(result.errorOrNull, isA<PolicyDeniedFailure>());
+      expect(result.errorOrNull!.code, 'not_supported');
     });
 
-    test('unmapped native codes fall through to the adapter factory',
-        () async {
+    test('unmapped native codes fall through to the core default', () async {
       final envelope = PlatformFfiEnvelope(
         invoke: (_, __) async => {
           'error': {'code': 'weird', 'message': 'unexpected'},
         },
-        onTyped: typedFactory,
       );
 
-      await expectLater(
-        envelope.call('isSupported', const {}),
-        throwsA(
-          isA<_EnvelopeFailure>()
-              .having((e) => e.code, 'code', 'weird')
-              .having((e) => e.recoverable, 'recoverable', isFalse),
-        ),
-      );
+      final result = await envelope.call('isSupported', const {});
+
+      expect(result.errorOrNull, isA<UnexpectedFailure>());
+      expect(result.errorOrNull!.code, 'weird');
     });
 
-    test('a past-timeout call surfaces as the typed recoverable timeout',
-        () async {
+    test('a past-timeout call surfaces as the typed timeout', () async {
       final envelope = PlatformFfiEnvelope(
         invoke: (_, __) => Completer<Map<String, Object?>>().future,
-        onTyped: typedFactory,
         timeout: const Duration(milliseconds: 20),
       );
 
-      await expectLater(
-        envelope.call('isSupported', const {}),
-        throwsA(
-          isA<_EnvelopeFailure>()
-              .having((e) => e.code, 'code', 'timeout')
-              .having((e) => e.recoverable, 'recoverable', isTrue),
-        ),
-      );
+      final result = await envelope.call('isSupported', const {});
+
+      expect(result.errorOrNull, isA<TimeoutFailure>());
     });
 
     test('non-map payloads surface as malformed_response', () async {
-      final envelope = PlatformFfiEnvelope(
-        invoke: (_, __) async => [1, 2, 3],
-        onTyped: typedFactory,
-      );
+      final envelope = PlatformFfiEnvelope(invoke: (_, __) async => [1, 2, 3]);
 
-      await expectLater(
-        envelope.call('batch', const {}),
-        throwsA(
-          isA<_EnvelopeFailure>()
-              .having((e) => e.code, 'code', 'malformed_response'),
-        ),
-      );
+      final result = await envelope.call('batch', const {});
+
+      expect(result.errorOrNull!.code, 'malformed_response');
     });
 
-    test('adapter-typed failures thrown by the transport pass through',
-        () async {
+    test('typed failures thrown by the transport pass through', () async {
       final envelope = PlatformFfiEnvelope(
-        invoke: (_, __) => throw const _Typed('already_typed'),
-        onTyped: typedFactory,
-        isTypedError: (error) => error is _Typed,
+        invoke: (_, __) => throw AppFailure.unexpected(
+          message: 'already typed',
+          code: 'already_typed',
+        ),
       );
 
-      await expectLater(
-        envelope.call('isSupported', const {}),
-        throwsA(isA<_Typed>().having((e) => e.code, 'code', 'already_typed')),
-      );
+      final result = await envelope.call('isSupported', const {});
+
+      expect(result.errorOrNull!.code, 'already_typed');
     });
   });
 }

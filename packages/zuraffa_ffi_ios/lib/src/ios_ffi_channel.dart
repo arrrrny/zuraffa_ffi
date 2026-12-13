@@ -1,20 +1,10 @@
+import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
-
-import 'ios_ffi_exception.dart';
 
 /// The iOS channel: the shared
 /// [PlatformFfiEnvelope] machinery with the iOS
 /// taxonomy as a pure data set.
 class IosFfiChannel {
-  /// Native codes that map recoverable; everything else (including
-  /// unknown codes) is non-recoverable, preserved verbatim.
-  static const Set<String> recoverableCodes = {
-    'user_cancelled',
-    'api_unavailable',
-    'not_supported',
-    'timeout',
-  };
-
   final ChannelInvoke invoke;
   final Duration timeout;
 
@@ -23,22 +13,12 @@ class IosFfiChannel {
     this.timeout = const Duration(seconds: 30),
   });
 
-  Future<Map<String, Object?>?> call(
+  Future<Result<Map<String, Object?>?, AppFailure>> call(
     String method,
     Map<String, Object?> args,
-  ) =>
-      PlatformFfiEnvelope(
-        invoke: invoke,
-        timeout: timeout,
-        onTyped: IosFfiException.new,
-        mapNativeError: _mapNativeError,
-        isTypedError: (error) => error is IosFfiException,
-      ).call(method, args);
-
-  static Exception _mapNativeError(String code, String message) =>
-      IosFfiException(
-        code,
-        message,
-        recoverable: recoverableCodes.contains(code),
-      );
+  ) => PlatformFfiEnvelope(
+    invoke: invoke,
+    timeout: timeout,
+    mapNativeError: PlatformFfiErrorTaxonomy.map,
+  ).call(method, args);
 }

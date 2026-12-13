@@ -19,10 +19,25 @@ sealed class FfiValue {
 
   /// Decodes a channel payload into a [FfiValue]: ints decode as
   /// i32, doubles as f64, and decimal strings as i64.
+  ///
+  /// Every payload the codec cannot represent surfaces as a
+  /// [FfiException] with the `malformed_value` code — a non-decimal
+  /// string included, so a malformed i64 never escapes as a raw
+  /// [FormatException].
   static FfiValue decode(Object? raw) {
     if (raw is int) return FfiI32(raw);
     if (raw is double) return FfiF64(raw);
-    if (raw is String) return FfiI64(BigInt.parse(raw));
+    if (raw is String) {
+      final value = BigInt.tryParse(raw);
+      if (value == null) {
+        throw FfiException(
+          'malformed_value',
+          'Cannot decode "$raw" into an i64 FfiValue.',
+          recoverable: false,
+        );
+      }
+      return FfiI64(value);
+    }
     throw FfiException(
       'malformed_value',
       'Cannot decode "$raw" into a FfiValue.',

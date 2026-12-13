@@ -1,3 +1,9 @@
+## 8.0.0-dev.33 - 2026-12-12
+
+- Migrate the family to the Zuraffa v8 kernel: `zuraffa` is replaced by `zuraffa_core ^8.0.0-dev.33` across the workspace root and all five packages; the SDK floor moves to `^3.13.0`.
+- Drop `get_it` entirely. The adapter `register*FfiDependencies` helpers take an explicit `FfiRegistry`, and `FfiPluginModule` carries the module lifecycle over a constructor-injected port.
+- Ports take a trailing `ZfaContext` and return `Result<T, AppFailure>`; the shared envelope maps native codes onto the kernel's typed failure vocabulary (`TimeoutFailure`, `PolicyDeniedFailure`, `UnauthenticatedFailure`, `NetworkFailure`, `UnexpectedFailure`).
+
 ## 8.0.0-dev.23 - 2026-12-11
 
 - Migrate the family to the zuraffa 8 pre-release line: every package and the workspace mono-align to 8.0.0-dev.23.
