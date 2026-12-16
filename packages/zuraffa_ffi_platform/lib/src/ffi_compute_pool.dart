@@ -5,7 +5,7 @@ import 'package:zuraffa_core/zuraffa_core.dart';
 
 /// Off-main-isolate execution for work that would starve the caller's isolate.
 ///
-/// It is the kernel's [ZfaComputePool] (zuraffa_core#349): [run] takes the
+/// It is the family's [ZfaComputePool] (zuraffa_core#349): [run] takes the
 /// input and the pure function that consumes it, and the [ZfaContext] is
 /// honoured before the work starts and while it is in flight.
 ///
