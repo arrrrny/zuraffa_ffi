@@ -15,7 +15,7 @@ void registerAndroidFfiDependencies(
 }) {
   final wired = (channel == null)
       ? AndroidFfiChannel(
-          invoke: (_, __) => throw AppFailure.unexpected(
+          invoke: (_, _) => throw AppFailure.unexpected(
             message:
                 'No Android channel was injected — pass one to '
                 'registerAndroidFfiDependencies.',

@@ -13,7 +13,7 @@ void main() {
   group('IosFfiAdapter', () {
     test('isSupported decodes the native payload', () async {
       final channel = IosFfiChannel(
-        invoke: (_, __) async => {'supported': true},
+        invoke: (_, _) async => {'supported': true},
       );
       final port = IosFfiPort(channel: channel);
 
@@ -52,25 +52,21 @@ void main() {
 
       for (final entry in cases.entries) {
         final channel = IosFfiChannel(
-          invoke: (_, __) async => {
+          invoke: (_, _) async => {
             'error': {'code': entry.key, 'message': 'native'},
           },
         );
 
         final result = await channel.call('isSupported', const {});
 
-        expect(
-          result.errorOrNull.runtimeType,
-          entry.value,
-          reason: entry.key,
-        );
+        expect(result.errorOrNull.runtimeType, entry.value, reason: entry.key);
         expect(result.errorOrNull!.code, entry.key);
       }
     });
 
     test('a malformed i64 payload is an Err, never a raw exception', () async {
       final channel = IosFfiChannel(
-        invoke: (_, __) async => {
+        invoke: (_, _) async => {
           'values': ['not-a-number'],
         },
       );
@@ -88,7 +84,7 @@ void main() {
 
     test('timeout surfaces as the typed timeout', () async {
       final channel = IosFfiChannel(
-        invoke: (_, __) => Completer<Map<String, Object?>>().future,
+        invoke: (_, _) => Completer<Map<String, Object?>>().future,
         timeout: const Duration(milliseconds: 20),
       );
 
@@ -106,6 +102,41 @@ void main() {
 
       expect(result.isErr, isTrue);
       expect(result.errorOrNull!.code, 'channel_not_wired');
+    });
+
+    test('a cancelled context never reaches the channel', () async {
+      var invoked = false;
+      final channel = IosFfiChannel(
+        invoke: (_, _) async {
+          invoked = true;
+          return {'supported': true};
+        },
+      );
+      final port = IosFfiPort(channel: channel);
+      final cancellation = CancellationToken()..cancel('operator stopped it');
+
+      final result = await port.isSupported(
+        ZfaContext.root(cancellation: cancellation),
+      );
+
+      expect(invoked, isFalse);
+      expect(result.errorOrNull, isA<CancelledFailure>());
+    });
+
+    test('dispose releases the native side once and never throws', () async {
+      final calls = <String>[];
+      final channel = IosFfiChannel(
+        invoke: (method, _) async {
+          calls.add(method);
+          return <String, Object?>{};
+        },
+      );
+      final port = IosFfiPort(channel: channel);
+
+      await port.dispose();
+      await port.dispose();
+
+      expect(calls.where((call) => call == 'dispose'), hasLength(1));
     });
   });
 }

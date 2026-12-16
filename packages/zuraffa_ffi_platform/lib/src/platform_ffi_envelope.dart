@@ -24,6 +24,12 @@ class _EnvelopeTimeout implements Exception {
 /// [call] — success payloads decode to the returned map, native error
 /// payloads and thrown transport failures surface as typed [AppFailure]s,
 /// and a call past [timeout] surfaces as a retryable timeout.
+///
+/// The ambient [ZfaContext] is enforced at both edges: a context that is
+/// already done answers its typed abort before the transport runs, the
+/// deadline bounds the call even when it is shorter than [timeout], and a
+/// context that is done when the call returns is the answer, not the
+/// payload.
 class PlatformFfiEnvelope {
   final ChannelInvoke invoke;
   final Duration timeout;
@@ -37,12 +43,18 @@ class PlatformFfiEnvelope {
 
   Future<Result<Map<String, Object?>?, AppFailure>> call(
     String method,
-    Map<String, Object?> args,
-  ) async {
+    Map<String, Object?> args, {
+    ZfaContext? context,
+  }) async {
+    final abort = context?.abortFailure;
+    if (abort != null) return Err<Map<String, Object?>?, AppFailure>(abort);
+
     Object? raw;
     try {
-      raw = await Future.sync(() => invoke(method, args))
-          .timeout(timeout, onTimeout: () => throw const _EnvelopeTimeout());
+      raw = await Future.sync(() => invoke(method, args)).timeout(
+        _boundedTimeout(context),
+        onTimeout: () => throw const _EnvelopeTimeout(),
+      );
     } on _EnvelopeTimeout {
       return Err(
         AppFailure.timeout(
@@ -50,11 +62,17 @@ class PlatformFfiEnvelope {
           code: 'timeout',
         ),
       );
+    } on ZfaContextAbortedException catch (aborted) {
+      return Err(aborted.failure);
     } on AppFailure catch (failure) {
       return Err(failure);
     } catch (error, stackTrace) {
       return Err(AppFailure.from(error, stackTrace));
     }
+
+    final postAbort = context?.abortFailure;
+    if (postAbort != null) return Err(postAbort);
+
     if (raw == null) return const Ok<Map<String, Object?>?, AppFailure>(null);
     if (raw is! Map) {
       return Err(
@@ -78,5 +96,13 @@ class PlatformFfiEnvelope {
       );
     }
     return Ok<Map<String, Object?>?, AppFailure>(result);
+  }
+
+  /// The call's own timeout, never past the context's deadline.
+  Duration _boundedTimeout(ZfaContext? context) {
+    final deadline = context?.deadline;
+    if (deadline == null) return timeout;
+    final remaining = deadline.difference(context!.clock.now);
+    return remaining < timeout ? remaining : timeout;
   }
 }

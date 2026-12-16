@@ -1,6 +1,4 @@
-// Pins the module lifecycle shape the v8 kernel will drive.
-import 'dart:typed_data';
-
+// Pins the module lifecycle the v8 kernel drives.
 import 'package:test/test.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
@@ -15,11 +13,11 @@ class _StubPort implements FfiPort {
   }
 
   @override
-  Future<Result<FfiModule, AppFailure>> compile({
+  Future<Result<FfiModule, AppFailure>> load({
     required String id,
-    required Uint8List bytes,
+    String? libraryPath,
     required ZfaContext context,
-  }) async => Ok(FfiModule(id: id, byteLength: bytes.lengthInBytes));
+  }) async => Ok(FfiModule(id: id));
 
   @override
   Future<Result<List<FfiValue>, AppFailure>> invoke({
@@ -34,28 +32,63 @@ class _StubPort implements FfiPort {
     required String id,
     required ZfaContext context,
   }) async => const Ok<void, AppFailure>(null);
+
+  @override
+  Future<void> dispose() async {
+    calls.add('dispose');
+  }
 }
 
 void main() {
   final context = ZfaContext.root();
 
   group('FfiPluginModule', () {
-    test('exposes a stable id with no dependencies', () {
+    test('is the kernel ZfaModule the bootstrap drives', () {
       final module = FfiPluginModule(port: _StubPort());
 
+      expect(module, isA<ZfaModule>());
       expect(module.id, 'zuraffa_ffi');
       expect(module.dependsOn, isEmpty);
     });
 
-    test('start succeeds and stop is idempotent', () async {
+    test('start succeeds on a live context', () async {
       final module = FfiPluginModule(port: _StubPort());
 
       final started = await module.start(context);
+
       expect(started.isOk, isTrue);
       expect(started.errorOrNull, isNull);
+    });
+
+    test('start on a cancelled context answers the typed abort', () async {
+      final cancellation = CancellationToken()..cancel('stop');
+      final module = FfiPluginModule(port: _StubPort());
+
+      final started = await module.start(
+        ZfaContext.root(cancellation: cancellation),
+      );
+
+      expect(started.errorOrNull, isA<CancelledFailure>());
+    });
+
+    test('stop unloads the native libraries once and is idempotent', () async {
+      final port = _StubPort();
+      final module = FfiPluginModule(port: port);
+
+      await module.start(context);
+      await module.stop();
+      await module.stop();
+
+      expect(port.calls.where((call) => call == 'dispose'), hasLength(1));
+    });
+
+    test('stop after a partial start still releases the port', () async {
+      final port = _StubPort();
+      final module = FfiPluginModule(port: port);
 
       await module.stop();
-      await module.stop();
+
+      expect(port.calls, contains('dispose'));
     });
   });
 }

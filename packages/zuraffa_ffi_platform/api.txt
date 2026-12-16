@@ -1,0 +1,121 @@
+environment:
+  sdk: ^3.13.0
+package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart:
+  FfiComputePool (class extends Object, final):
+    new (const constructor: FfiComputePool Function())
+    run (method: Future<Result<O, AppFailure>> Function<I, O>(I, O Function(I), {ZfaContext? context}))
+  FfiException (class extends Object implements Exception):
+    new (const constructor: FfiException Function(String, String, {required bool recoverable}))
+    code (getter: String)
+    message (getter: String)
+    recoverable (getter: bool)
+    toFailure (method: AppFailure Function())
+    toString (method: String Function())
+  FfiF32 (class extends FfiValue):
+    new (const constructor: FfiF32 Function(double))
+    value (getter: double)
+  FfiF64 (class extends FfiValue):
+    new (const constructor: FfiF64 Function(double))
+    value (getter: double)
+  FfiI32 (class extends FfiValue):
+    new (const constructor: FfiI32 Function(int))
+    value (getter: int)
+  FfiI64 (class extends FfiValue):
+    new (const constructor: FfiI64 Function(BigInt))
+    value (getter: BigInt)
+  FfiLibrary (class extends Object, final):
+    executable (constructor: FfiLibrary Function(String))
+    open (constructor: FfiLibrary Function(String, String))
+    process (constructor: FfiLibrary Function(String))
+    id (getter: String)
+    isClosed (getter: bool)
+    close (method: void Function())
+    lookup (method: Pointer<T> Function<T extends NativeType>(String))
+  FfiModule (class extends Object):
+    new (const constructor: FfiModule Function({int byteLength = 0, required String id}))
+    byteLength (getter: int)
+    id (getter: String)
+  FfiNativeBuffer (class extends Object implements Finalizable, final):
+    allocate (constructor: FfiNativeBuffer Function(int))
+    isReleased (getter: bool)
+    lengthInBytes (getter: int)
+    pointer (getter: Pointer<Uint8>)
+    readBytes (method: List<int> Function(int))
+    readUtf8 (method: String Function())
+    release (method: void Function())
+    writeBytes (method: void Function(List<int>))
+    writeUtf8 (method: void Function(String))
+  FfiPluginModule (class extends ZfaModule):
+    new (constructor: FfiPluginModule Function({required FfiPort port}))
+    dependsOn (getter: Set<String>)
+    id (getter: String)
+    port (getter: FfiPort)
+    configure (method: void Function(ZfaBootstrapBuilder))
+    registerDescriptors (method: void Function(ZfaTypeRegistry))
+    start (method: Future<Result<void, AppFailure>> Function(ZfaContext))
+    stop (method: Future<void> Function())
+  FfiPort (class extends Object, abstract):
+    new (const constructor: FfiPort Function())
+    dispose (method: Future<void> Function())
+    invoke (method: Future<Result<List<FfiValue>, AppFailure>> Function({List<FfiValue> args = [], required ZfaContext context, required String export, required String id}))
+    isSupported (method: Future<Result<bool, AppFailure>> Function(ZfaContext))
+    load (method: Future<Result<FfiModule, AppFailure>> Function({required ZfaContext context, required String id, String? libraryPath}))
+    unload (method: Future<Result<void, AppFailure>> Function({required ZfaContext context, required String id}))
+  FfiRegistry (class extends Object, final):
+    new (constructor: FfiRegistry Function())
+    isRegistered (method: bool Function<T extends Object>())
+    register (method: void Function<T extends Object>(T))
+    reset (method: void Function())
+    resolve (method: T Function<T extends Object>())
+    unregister (method: void Function<T extends Object>())
+  FfiValue (class extends Object, sealed (immediate subtypes: FfiF32, FfiF64, FfiI32, FfiI64)):
+    decode (static method: FfiValue Function(Object?))
+    encode (method: Object Function())
+  NativeFfiPort (class extends Object implements FfiPort, final):
+    new (constructor: NativeFfiPort Function())
+    dispose (method: Future<void> Function())
+    invoke (method: Future<Result<List<FfiValue>, AppFailure>> Function({List<FfiValue> args = [], required ZfaContext context, required String export, required String id}))
+    isSupported (method: Future<Result<bool, AppFailure>> Function(ZfaContext))
+    load (method: Future<Result<FfiModule, AppFailure>> Function({required ZfaContext context, required String id, String? libraryPath}))
+    unload (method: Future<Result<void, AppFailure>> Function({required ZfaContext context, required String id}))
+  PlatformFfiEnvelope (class extends Object):
+    new (const constructor: PlatformFfiEnvelope Function({required FutureOr<Object?> Function(String, Map<String, Object?>) invoke, AppFailure? Function(String, String)? mapNativeError, Duration timeout = Duration(seconds: 30)}))
+    invoke (getter: FutureOr<Object?> Function(String, Map<String, Object?>))
+    mapNativeError (getter: AppFailure? Function(String, String)?)
+    timeout (getter: Duration)
+    call (method: Future<Result<Map<String, Object?>?, AppFailure>> Function(String, Map<String, Object?>, {ZfaContext? context}))
+  PlatformFfiErrorTaxonomy (class extends Object, abstract, final):
+    map (static method: AppFailure Function(String, String))
+  ChannelInvoke (type alias for FutureOr<Object?> Function(String, Map<String, Object?>))
+  PlatformErrorMapper (type alias for AppFailure? Function(String, String))
+dart:async:
+  Future (referenced)
+  FutureOr (referenced)
+dart:core:
+  BigInt (referenced)
+  Duration (referenced)
+  Exception (referenced)
+  List (referenced)
+  Map (referenced)
+  Object (referenced)
+  Set (referenced)
+  String (referenced)
+  bool (referenced)
+  double (referenced)
+  int (referenced)
+dart:ffi:
+  Finalizable (referenced)
+  NativeType (referenced)
+  Pointer (referenced)
+  Uint8 (referenced)
+package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.33):
+  ZfaBootstrapBuilder (referenced)
+  ZfaModule (referenced)
+package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.33):
+  ZfaTypeRegistry (referenced)
+package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.33):
+  ZfaContext (referenced)
+package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.33):
+  AppFailure (referenced)
+package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.33):
+  Result (referenced)

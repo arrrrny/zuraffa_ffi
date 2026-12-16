@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
 
@@ -10,26 +8,34 @@ import 'macos_ffi_channel.dart';
 class MacosFfiPort implements FfiPort {
   final MacosFfiChannel channel;
 
-  const MacosFfiPort({required this.channel});
+  MacosFfiPort({required this.channel});
+
+  bool _disposed = false;
 
   @override
   Future<Result<bool, AppFailure>> isSupported(ZfaContext context) async {
-    final result = await channel.call('isSupported', const {});
+    final result = await channel.call(
+      'isSupported',
+      const {},
+      context: context,
+    );
     return result.map((payload) => payload?['supported'] == true);
   }
 
   @override
-  Future<Result<FfiModule, AppFailure>> compile({
+  Future<Result<FfiModule, AppFailure>> load({
     required String id,
-    required Uint8List bytes,
+    String? libraryPath,
     required ZfaContext context,
   }) async {
-    final result = await channel.call('compile', {'id': id, 'bytes': bytes});
+    final result = await channel.call('load', {
+      'id': id,
+      'libraryPath': libraryPath,
+    }, context: context);
     return result.map(
       (payload) => FfiModule(
         id: id,
-        byteLength:
-            (payload?['byteLength'] as num?)?.toInt() ?? bytes.lengthInBytes,
+        byteLength: (payload?['byteLength'] as num?)?.toInt() ?? 0,
       ),
     );
   }
@@ -45,7 +51,7 @@ class MacosFfiPort implements FfiPort {
       'id': id,
       'export': export,
       'args': [for (final arg in args) arg.encode()],
-    });
+    }, context: context);
     return result.flatMap((payload) {
       final values = payload?['values'];
       if (values is! List) {
@@ -71,8 +77,20 @@ class MacosFfiPort implements FfiPort {
     required String id,
     required ZfaContext context,
   }) async {
-    final result = await channel.call('unload', {'id': id});
+    final result = await channel.call('unload', {'id': id}, context: context);
     if (result.isErr) return Err(result.errorOrNull!);
     return const Ok<void, AppFailure>(null);
+  }
+
+  /// Releases the native side exactly once; a teardown never throws.
+  @override
+  Future<void> dispose() async {
+    if (_disposed) return;
+    _disposed = true;
+    try {
+      await channel.call('dispose', const {});
+    } on Object {
+      // The platform is already gone; there is nothing left to release.
+    }
   }
 }

@@ -13,7 +13,8 @@
 library;
 
 import 'package:test/test.dart';
-import 'package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a3_subject.dart' as subject;
+import 'package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a3_subject.dart'
+    as subject;
 
 void main() {
   group('A3 (AC-3)', () {

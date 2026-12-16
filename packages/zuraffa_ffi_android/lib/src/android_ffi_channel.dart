@@ -15,10 +15,11 @@ class AndroidFfiChannel {
 
   Future<Result<Map<String, Object?>?, AppFailure>> call(
     String method,
-    Map<String, Object?> args,
-  ) => PlatformFfiEnvelope(
+    Map<String, Object?> args, {
+    ZfaContext? context,
+  }) => PlatformFfiEnvelope(
     invoke: invoke,
     timeout: timeout,
     mapNativeError: PlatformFfiErrorTaxonomy.map,
-  ).call(method, args);
+  ).call(method, args, context: context);
 }

@@ -34,10 +34,12 @@ import 'package:zuraffa_ffi/zuraffa_ffi.dart';
 ```
 
 That one import gives you the port contract (`FfiPort`, `FfiModule`,
-`FfiValue`, `FfiException`), the `FfiPluginModule` lifecycle unit, the
-`FfiService` facade, the kernel's `AppFailure`/`Result`/`ZfaContext`
-vocabulary, an explicit `FfiRegistry` with `registerFfiDependencies`, and the
-three platform registration helpers (`registerAndroidFfiDependencies`,
+`FfiValue`, `FfiException`), the real `dart:ffi` bindings (`FfiLibrary`,
+`FfiNativeBuffer`, `NativeFfiPort`), the off-main-isolate `FfiComputePool`,
+the `FfiPluginModule` lifecycle unit (a `ZfaModule`), the `FfiService`
+facade, the kernel's `AppFailure`/`Result`/`ZfaContext` vocabulary, an
+explicit `FfiRegistry` with `registerFfiDependencies`, and the three platform
+registration helpers (`registerAndroidFfiDependencies`,
 `registerIosFfiDependencies`, `registerMacosFfiDependencies`).
 
 Every port method takes a trailing `ZfaContext` and returns a typed
@@ -51,21 +53,26 @@ final service = registry.resolve<FfiService>();
 
 final result = await service.supported(ZfaContext.root());
 result.fold(
-  (supported) => print('wasm supported: $supported'),
+  (supported) => print('native ffi supported: $supported'),
   (failure) => print('failed: ${failure.code} — ${failure.message}'),
 );
 ```
 
-The family ships no native code: the adapters wrap a transport the host
-supplies, so no project-file change — no Podfile, no Gradle, no framework —
-is needed to add the library.
+The family ships no native code of its own: `NativeFfiPort` binds libraries
+the host already has through `dart:ffi` (`DynamicLibrary.open` / `process`),
+and the adapters wrap a transport the host supplies, so no project-file change
+— no Podfile, no Gradle, no framework — is needed to add the library.
+`FfiNativeBuffer` owns native memory behind a `NativeFinalizer`, and
+`FfiPluginModule.stop()` unloads every library the port holds.
+`FfiComputePool` moves heavy work off the main isolate and honours the
+`ZfaContext` cancellation/deadline it is handed.
 
 ## Packages
 
 | Package | Description |
 | --- | --- |
 | [`packages/zuraffa_ffi`](packages/zuraffa_ffi/) | App-facing package: the port contract, `FfiService`, typed failures, DI registration, and the three platform adapters |
-| [`packages/zuraffa_ffi_platform`](packages/zuraffa_ffi_platform/) | Shared core: the port contract and the channel-envelope machinery over an injected platform channel |
+| [`packages/zuraffa_ffi_platform`](packages/zuraffa_ffi_platform/) | Shared core: the port contract, real `dart:ffi` bindings, the isolate compute pool, and the channel-envelope machinery over an injected platform channel |
 | [`packages/zuraffa_ffi_android`](packages/zuraffa_ffi_android/) | Android adapter (typed taxonomy over the injected channel) |
 | [`packages/zuraffa_ffi_ios`](packages/zuraffa_ffi_ios/) | iOS adapter (typed taxonomy over the injected channel) |
 | [`packages/zuraffa_ffi_macos`](packages/zuraffa_ffi_macos/) | macOS adapter (typed taxonomy over the injected channel) |
@@ -75,5 +82,13 @@ siblings depend on each other via hosted dependencies — see
 [`PUBLISH.md`](PUBLISH.md) and `scripts/` for the publish pipeline.
 
 See [`specs/`](specs/) for the spec-driven development records.
+
+## CI
+
+`.github/workflows/ci.yml` is the launch gate: format, strict analyze
+(`--fatal-infos`), the ecosystem manifest check, the root and family test
+suites at concurrency 2, the `api.txt` goldens, and the diff-gated
+`zuraffa_mutation_gate` sweep (`mutation-scope.xml`). Run it locally with
+`./scripts/local_ci.sh`.
 
 Repository: https://github.com/arrrrny/zuraffa_ffi

@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
 
@@ -13,25 +11,29 @@ class FfiService {
   FfiService({required this.port});
 
   /// The compiled modules currently held by this service.
-  Set<String> get compiledModules => Set.unmodifiable(_modules.keys);
+  Set<String> get loadedModules => Set.unmodifiable(_modules.keys);
 
   Future<Result<bool, AppFailure>> supported(ZfaContext context) =>
       port.isSupported(context);
 
-  Future<Result<FfiModule, AppFailure>> compile({
+  Future<Result<FfiModule, AppFailure>> load({
     required String id,
-    required Uint8List bytes,
+    String? libraryPath,
     required ZfaContext context,
   }) async {
     if (_modules.containsKey(id)) {
       return Err(
         AppFailure.conflict(
           message: 'Module "$id" is already compiled — unload it first.',
-          code: 'already_compiled',
+          code: 'already_loaded',
         ),
       );
     }
-    final result = await port.compile(id: id, bytes: bytes, context: context);
+    final result = await port.load(
+      id: id,
+      libraryPath: libraryPath,
+      context: context,
+    );
     return result.map((module) {
       _modules[id] = module;
       return module;
@@ -67,7 +69,7 @@ class FfiService {
     if (_modules.containsKey(id)) return null;
     return AppFailure.notFound(
       message: 'Module "$id" is not compiled — call compile() first.',
-      code: 'not_compiled',
+      code: 'not_loaded',
     );
   }
 }
@@ -90,9 +92,9 @@ class _UnwiredFfiPort implements FfiPort {
       Err(_unwired());
 
   @override
-  Future<Result<FfiModule, AppFailure>> compile({
+  Future<Result<FfiModule, AppFailure>> load({
     required String id,
-    required Uint8List bytes,
+    String? libraryPath,
     required ZfaContext context,
   }) async => Err(_unwired());
 
@@ -109,6 +111,9 @@ class _UnwiredFfiPort implements FfiPort {
     required String id,
     required ZfaContext context,
   }) async => Err(_unwired());
+
+  @override
+  Future<void> dispose() async {}
 }
 
 /// Registers the zuraffa_ffi stack onto [registry]: the [FfiPort] is

@@ -16,20 +16,21 @@
 library;
 
 import 'package:test/test.dart';
-import 'package:zuraffa_ffi_workspace/tdd/002-one-dependency-umbrella/a2_subject.dart' as subject;
+import 'package:zuraffa_ffi_workspace/tdd/002-one-dependency-umbrella/a2_subject.dart'
+    as subject;
 
 Map<String, Set<String>> _healthyGraph() => <String, Set<String>>{
-      'zuraffa_ffi': <String>{
-        'zuraffa_ffi_platform',
-        'zuraffa_ffi_android',
-        'zuraffa_ffi_ios',
-        'zuraffa_ffi_macos',
-      },
-      'zuraffa_ffi_platform': <String>{},
-      'zuraffa_ffi_android': <String>{'zuraffa_ffi_platform'},
-      'zuraffa_ffi_ios': <String>{'zuraffa_ffi_platform'},
-      'zuraffa_ffi_macos': <String>{'zuraffa_ffi_platform'},
-    };
+  'zuraffa_ffi': <String>{
+    'zuraffa_ffi_platform',
+    'zuraffa_ffi_android',
+    'zuraffa_ffi_ios',
+    'zuraffa_ffi_macos',
+  },
+  'zuraffa_ffi_platform': <String>{},
+  'zuraffa_ffi_android': <String>{'zuraffa_ffi_platform'},
+  'zuraffa_ffi_ios': <String>{'zuraffa_ffi_platform'},
+  'zuraffa_ffi_macos': <String>{'zuraffa_ffi_platform'},
+};
 
 void main() {
   group('A2 (AC-2)', () {
@@ -63,17 +64,20 @@ void main() {
       ]);
     });
 
-    test('A2 — a member that depends back on the app-facing package is reported', () {
-      final graph = _healthyGraph();
-      graph['zuraffa_ffi_platform'] = <String>{'zuraffa_ffi'};
-      final violations = subject.subject_a2(graph: graph);
-      expect(violations, <String>[
-        'zuraffa_ffi_platform depends back on the app-facing package — '
-            'the graph would be cyclic.',
-        'The family dependency graph is cyclic: '
-            'zuraffa_ffi -> zuraffa_ffi_platform -> zuraffa_ffi.',
-      ]);
-    });
+    test(
+      'A2 — a member that depends back on the app-facing package is reported',
+      () {
+        final graph = _healthyGraph();
+        graph['zuraffa_ffi_platform'] = <String>{'zuraffa_ffi'};
+        final violations = subject.subject_a2(graph: graph);
+        expect(violations, <String>[
+          'zuraffa_ffi_platform depends back on the app-facing package — '
+              'the graph would be cyclic.',
+          'The family dependency graph is cyclic: '
+              'zuraffa_ffi -> zuraffa_ffi_platform -> zuraffa_ffi.',
+        ]);
+      },
+    );
 
     test('A2 — a cyclic graph is reported', () {
       final graph = _healthyGraph();

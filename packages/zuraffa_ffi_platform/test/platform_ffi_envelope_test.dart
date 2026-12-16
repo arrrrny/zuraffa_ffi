@@ -9,7 +9,7 @@ void main() {
   group('PlatformFfiEnvelope', () {
     test('decodes success payloads', () async {
       final envelope = PlatformFfiEnvelope(
-        invoke: (_, __) async => {'supported': true},
+        invoke: (_, _) async => {'supported': true},
       );
 
       final result = await envelope.call('isSupported', const {});
@@ -19,7 +19,7 @@ void main() {
 
     test('native error payloads surface through the taxonomy', () async {
       final envelope = PlatformFfiEnvelope(
-        invoke: (_, __) async => {
+        invoke: (_, _) async => {
           'error': {'code': 'not_supported', 'message': 'no engine'},
         },
         mapNativeError: (code, message) =>
@@ -34,7 +34,7 @@ void main() {
 
     test('unmapped native codes fall through to the core default', () async {
       final envelope = PlatformFfiEnvelope(
-        invoke: (_, __) async => {
+        invoke: (_, _) async => {
           'error': {'code': 'weird', 'message': 'unexpected'},
         },
       );
@@ -47,7 +47,7 @@ void main() {
 
     test('a past-timeout call surfaces as the typed timeout', () async {
       final envelope = PlatformFfiEnvelope(
-        invoke: (_, __) => Completer<Map<String, Object?>>().future,
+        invoke: (_, _) => Completer<Map<String, Object?>>().future,
         timeout: const Duration(milliseconds: 20),
       );
 
@@ -57,7 +57,7 @@ void main() {
     });
 
     test('non-map payloads surface as malformed_response', () async {
-      final envelope = PlatformFfiEnvelope(invoke: (_, __) async => [1, 2, 3]);
+      final envelope = PlatformFfiEnvelope(invoke: (_, _) async => [1, 2, 3]);
 
       final result = await envelope.call('batch', const {});
 
@@ -66,7 +66,7 @@ void main() {
 
     test('typed failures thrown by the transport pass through', () async {
       final envelope = PlatformFfiEnvelope(
-        invoke: (_, __) => throw AppFailure.unexpected(
+        invoke: (_, _) => throw AppFailure.unexpected(
           message: 'already typed',
           code: 'already_typed',
         ),
@@ -76,5 +76,71 @@ void main() {
 
       expect(result.errorOrNull!.code, 'already_typed');
     });
+
+    test('a cancelled context never reaches the transport', () async {
+      var invoked = false;
+      final envelope = PlatformFfiEnvelope(
+        invoke: (_, _) async {
+          invoked = true;
+          return <String, Object?>{'supported': true};
+        },
+      );
+      final cancellation = CancellationToken()..cancel('operator stopped it');
+
+      final result = await envelope.call(
+        'isSupported',
+        const {},
+        context: ZfaContext.root(cancellation: cancellation),
+      );
+
+      expect(invoked, isFalse);
+      expect(result.errorOrNull, isA<CancelledFailure>());
+    });
+
+    test('an expired context deadline answers the typed timeout', () async {
+      var invoked = false;
+      final envelope = PlatformFfiEnvelope(
+        invoke: (_, _) async {
+          invoked = true;
+          return <String, Object?>{};
+        },
+      );
+      final context = ZfaContext.root(
+        deadline: DateTime.now().subtract(const Duration(seconds: 1)),
+      );
+
+      final result = await envelope.call(
+        'isSupported',
+        const {},
+        context: context,
+      );
+
+      expect(invoked, isFalse);
+      expect(result.errorOrNull, isA<TimeoutFailure>());
+    });
+
+    test(
+      'a live context deadline bounds the call below the envelope timeout',
+      () async {
+        final envelope = PlatformFfiEnvelope(
+          invoke: (_, _) => Completer<Map<String, Object?>>().future,
+          timeout: const Duration(seconds: 30),
+        );
+        final context = ZfaContext.root(
+          deadline: DateTime.now().add(const Duration(milliseconds: 40)),
+        );
+        final watch = Stopwatch()..start();
+
+        final result = await envelope.call(
+          'isSupported',
+          const {},
+          context: context,
+        );
+        watch.stop();
+
+        expect(result.errorOrNull, isA<TimeoutFailure>());
+        expect(watch.elapsed, lessThan(const Duration(seconds: 5)));
+      },
+    );
   });
 }

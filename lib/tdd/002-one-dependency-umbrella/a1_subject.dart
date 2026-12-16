@@ -16,8 +16,6 @@
 // ignore_for_file: non_constant_identifier_names
 library;
 
-import 'dart:typed_data';
-
 import 'package:zuraffa_ffi/zuraffa_ffi.dart';
 
 /// A minimal port: the scenario only proves the contract is reachable, not
@@ -28,11 +26,11 @@ class EchoFfiPort implements FfiPort {
       const Ok(true);
 
   @override
-  Future<Result<FfiModule, AppFailure>> compile({
+  Future<Result<FfiModule, AppFailure>> load({
     required String id,
-    required Uint8List bytes,
+    String? libraryPath,
     required ZfaContext context,
-  }) async => Ok(FfiModule(id: id, byteLength: bytes.length));
+  }) async => Ok(FfiModule(id: id));
 
   @override
   Future<Result<List<FfiValue>, AppFailure>> invoke({
@@ -47,6 +45,9 @@ class EchoFfiPort implements FfiPort {
     required String id,
     required ZfaContext context,
   }) async => const Ok<void, AppFailure>(null);
+
+  @override
+  Future<void> dispose() async {}
 }
 
 /// The parts the scenario proves reachable through the app-facing entry
@@ -121,7 +122,7 @@ Map<String, PartRunner> defaultUmbrellaRunners() {
     },
     'FfiService': () {
       final service = FfiService(port: EchoFfiPort());
-      return service.compiledModules.isEmpty
+      return service.loadedModules.isEmpty
           ? null
           : 'a fresh service already holds compiled modules.';
     },

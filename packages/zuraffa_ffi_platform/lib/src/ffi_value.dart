@@ -11,11 +11,11 @@ sealed class FfiValue {
   /// the platform channel. i64 travels as a decimal string — channel
   /// payloads cannot carry a BigInt losslessly.
   Object encode() => switch (this) {
-        FfiI32(:final value) => value,
-        FfiI64(:final value) => value.toString(),
-        FfiF32(:final value) => value,
-        FfiF64(:final value) => value,
-      };
+    FfiI32(:final value) => value,
+    FfiI64(:final value) => value.toString(),
+    FfiF32(:final value) => value,
+    FfiF64(:final value) => value,
+  };
 
   /// Decodes a channel payload into a [FfiValue]: ints decode as
   /// i32, doubles as f64, and decimal strings as i64.
