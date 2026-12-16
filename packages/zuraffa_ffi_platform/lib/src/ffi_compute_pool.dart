@@ -5,17 +5,14 @@ import 'package:zuraffa_core/zuraffa_core.dart';
 
 /// Off-main-isolate execution for work that would starve the caller's isolate.
 ///
-/// This class mirrors the `ZfaComputePool` contract of
-/// [zuraffa_core#349](https://github.com/arrrrny/zuraffa_core/issues/349),
-/// which is merged but has no published release yet: [run] takes the input and
-/// the pure function that consumes it, and the [ZfaContext] is honoured before
-/// the work starts and while it is in flight. Once the contract is published
-/// the class adopts it without changing any member here.
+/// It is the family's [ZfaComputePool] (zuraffa_core#349): [run] takes the
+/// input and the pure function that consumes it, and the [ZfaContext] is
+/// honoured before the work starts and while it is in flight.
 ///
 /// [work] and [input] cross an isolate boundary, so both must be sendable:
 /// a top-level or static function, or a closure that captures only sendable
 /// values.
-final class FfiComputePool {
+final class FfiComputePool implements ZfaComputePool {
   const FfiComputePool();
 
   /// Runs [work] over [input] on another isolate and answers its typed
@@ -26,6 +23,7 @@ final class FfiComputePool {
   /// runs. A live context lets the caller observe cancellation and the
   /// deadline while the work runs: the answer is the abort, and the isolate
   /// keeps running to completion because native work is not preemptible.
+  @override
   Future<Result<O, AppFailure>> run<I, O>(
     I input,
     O Function(I) work, {

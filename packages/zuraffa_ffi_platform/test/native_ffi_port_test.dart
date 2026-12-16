@@ -6,6 +6,13 @@ void main() {
   final context = ZfaContext.root();
 
   group('NativeFfiPort', () {
+    test('adopts the upstream ZfaPlatformPort contract', () async {
+      final ZfaPlatformPort port = NativeFfiPort();
+
+      await port.dispose();
+      await port.dispose();
+    });
+
     test('isSupported answers true for a live context', () async {
       final port = NativeFfiPort();
       addTearDown(port.dispose);

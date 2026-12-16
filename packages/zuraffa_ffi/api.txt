@@ -197,7 +197,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     registerDescriptors (method: void Function(ZfaTypeRegistry))
     start (method: Future<Result<void, AppFailure>> Function(ZfaContext))
     stop (method: Future<void> Function())
-  FfiPort (class extends Object, abstract):
+  FfiPort (class extends Object implements ZfaPlatformPort, abstract):
     new (const constructor: FfiPort Function())
     dispose (method: Future<void> Function())
     invoke (method: Future<Result<List<FfiValue>, AppFailure>> Function({List<FfiValue> args = [], required ZfaContext context, required String export, required String id}))
@@ -508,8 +508,8 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toString (method: String Function())
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ZfaContext (class extends Object, immutable):
-    new (const constructor: ZfaContext Function({required CostBudget budget, required CancellationToken cancellation, ZfaClock clock = ZfaSystemClock(), ZfaCostLedger? costLedger, required DateTime? deadline, RandomIdService? ids, Map<String, Object> metadata = {}, required String spanId, required String traceId}))
-    root (constructor: ZfaContext Function({CostBudget? budget, CancellationToken? cancellation, ZfaClock? clock, ZfaCostLedger? costLedger, DateTime? deadline, RandomIdService? ids, Map<String, Object>? metadata, String? traceId}))
+    new (const constructor: ZfaContext Function({required CostBudget budget, required CancellationToken cancellation, ZfaClock clock = ZfaSystemClock(), ZfaCostLedger? costLedger, required DateTime? deadline, RandomIdService? ids, ZfaMarketContext? market, Map<String, Object> metadata = {}, ZfaPrincipal principal = ZfaPrincipal(), required String spanId, required String traceId}))
+    root (constructor: ZfaContext Function({CostBudget? budget, CancellationToken? cancellation, ZfaClock? clock, ZfaCostLedger? costLedger, DateTime? deadline, RandomIdService? ids, ZfaMarketContext? market, Map<String, Object>? metadata, ZfaPrincipal? principal, String? traceId}))
     abortFailure (getter: AppFailure?)
     budget (getter: CostBudget)
     cancellation (getter: CancellationToken)
@@ -520,11 +520,13 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     idSource (getter: RandomIdService)
     ids (getter: RandomIdService?)
     isDone (getter: bool)
+    market (getter: ZfaMarketContext?)
     metadata (getter: Map<String, Object>)
+    principal (getter: ZfaPrincipal)
     spanId (getter: String)
     traceId (getter: String)
     == (method: bool Function(Object))
-    child (method: ZfaContext Function({Map<String, Object>? metadata}))
+    child (method: ZfaContext Function({Map<String, Object>? metadata, ZfaPrincipal? principal}))
     isExpired (method: bool Function([DateTime?]))
     throwIfCancelled (method: void Function())
     toString (method: String Function())
@@ -584,6 +586,10 @@ package:zuraffa_core/src/runtime/context/zfa_clock.dart (^8.0.0-dev.33):
   ZfaClock (referenced)
 package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.33):
   ZfaContext (see above)
+package:zuraffa_core/src/runtime/context/zfa_market_context.dart (^8.0.0-dev.33):
+  ZfaMarketContext (referenced)
+package:zuraffa_core/src/runtime/context/zfa_principal.dart (^8.0.0-dev.33):
+  ZfaPrincipal (referenced)
 package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.33):
   AppFailure (see above)
   BoundaryViolationFailure (see above)
@@ -636,6 +642,8 @@ package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.33):
   Err (see above)
   Ok (see above)
   Result (see above)
+package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.33):
+  ZfaPlatformPort (referenced)
 package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.33):
   RandomIdService (referenced)
 package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.33):

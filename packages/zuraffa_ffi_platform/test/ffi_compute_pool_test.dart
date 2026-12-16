@@ -35,6 +35,14 @@ void main() {
       expect(result.valueOrNull, 42);
     });
 
+    test('adopts the upstream ZfaComputePool contract', () async {
+      const ZfaComputePool pool = FfiComputePool();
+
+      final result = await pool.run(21, _double);
+
+      expect(result.valueOrNull, 42);
+    });
+
     test('a throwing work callback is normalized to a typed failure', () async {
       final result = await const FfiComputePool().run(0, _throwOnZero);
 
