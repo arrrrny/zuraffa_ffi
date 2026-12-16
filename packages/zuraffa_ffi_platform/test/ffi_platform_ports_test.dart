@@ -44,6 +44,7 @@ void main() {
     });
 
     test('the process-wide registry caches one NativeFfiPort', () {
+      addTearDown(ffiPlatformPorts.resetForTesting);
       expect(ffiPlatformPorts.port, isA<NativeFfiPort>());
       expect(identical(ffiPlatformPorts.port, ffiPlatformPorts.port), isTrue);
     });
