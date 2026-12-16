@@ -4,3 +4,4 @@ coverage/
 pubspec.lock
 .DS_Store
 mutation-out/
+.zread/
