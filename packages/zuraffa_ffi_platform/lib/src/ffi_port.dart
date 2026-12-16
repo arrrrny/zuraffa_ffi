@@ -7,10 +7,14 @@ import 'ffi_value.dart';
 /// transport is injected behind the platform envelope, so tests run
 /// offline with fake channels.
 ///
+/// It is the kernel [ZfaPlatformPort] (zuraffa_core#362): the one lifecycle
+/// member is [dispose], and the typed [ZfaPlatformPortRegistry] owns the
+/// process-wide slot.
+///
 /// Every operation takes the ambient [ZfaContext] as its trailing argument
 /// and returns a typed [Result]: a platform failure crosses the boundary as
 /// an [AppFailure], never as a raw exception.
-abstract class FfiPort {
+abstract class FfiPort implements ZfaPlatformPort {
   const FfiPort();
 
   /// Whether the host platform can bind native code at all.
@@ -43,5 +47,6 @@ abstract class FfiPort {
   /// This is the platform-port lifecycle (`ZfaPlatformPort.dispose`,
   /// zuraffa_core#362): idempotent, and it never throws, so a module teardown
   /// can call it after a partial setup and more than once.
+  @override
   Future<void> dispose();
 }

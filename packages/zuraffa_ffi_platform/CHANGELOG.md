@@ -1,3 +1,9 @@
+## 8.0.0-dev.41 - 2026-12-16
+
+- `zuraffa_core ^8.0.0-dev.41`; mono-aligned to `8.0.0-dev.41`.
+- `FfiPort` implements the kernel `ZfaPlatformPort` and `FfiComputePool` implements `ZfaComputePool`.
+- Add `ffiPlatformPorts`, the typed `ZfaPlatformPortRegistry<FfiPort>` slot (lazy `NativeFfiPort`, resettable in tests).
+
 ## 8.0.0-dev.33 - 2026-12-12
 
 - `zuraffa_core ^8.0.0-dev.33` replaces `zuraffa`; SDK floor `^3.13.0`.

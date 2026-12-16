@@ -26,7 +26,7 @@ package and on the three platform adapters, and re-exports them:
 
 ```yaml
 dependencies:
-  zuraffa_ffi: ^8.0.0-dev.33
+  zuraffa_ffi: ^8.0.0-dev.41
 ```
 
 ```dart
