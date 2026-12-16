@@ -60,7 +60,7 @@ void main() {
     });
 
     test(
-      'compile registers the module and call routes through the port',
+      'load registers the module and call routes through the port',
       () async {
         final module = await service.load(id: 'demo', context: context);
 

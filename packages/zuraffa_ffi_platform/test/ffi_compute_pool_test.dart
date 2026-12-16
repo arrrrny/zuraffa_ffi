@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:test/test.dart';
@@ -97,6 +98,37 @@ void main() {
       final result = await pending;
 
       expect(result.errorOrNull, isA<CancelledFailure>());
+    });
+
+    test('the deadline watcher is cancelled once the work settles', () async {
+      final timers = <Timer>[];
+      await runZoned(
+        () async {
+          final context = ZfaContext.root(
+            deadline: DateTime.now().add(const Duration(seconds: 3)),
+          );
+
+          final result = await const FfiComputePool().run(
+            21,
+            _double,
+            context: context,
+          );
+
+          expect(result.valueOrNull, 42);
+        },
+        zoneSpecification: ZoneSpecification(
+          createTimer: (self, parent, zone, duration, callback) {
+            final timer = parent.createTimer(zone, duration, callback);
+            timers.add(timer);
+            return timer;
+          },
+        ),
+      );
+
+      // The deadline watcher must not outlive the answer: a pending timer
+      // keeps the Dart VM alive for the rest of the deadline.
+      expect(timers, isNotEmpty);
+      expect(timers.where((timer) => timer.isActive), isEmpty);
     });
   });
 }

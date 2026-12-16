@@ -6,6 +6,49 @@ void main() {
   final context = ZfaContext.root();
 
   group('NativeFfiPort', () {
+    test('isSupported answers true for a live context', () async {
+      final port = NativeFfiPort();
+      addTearDown(port.dispose);
+
+      final result = await port.isSupported(context);
+
+      expect(result.valueOrNull, isTrue);
+    });
+
+    test('isSupported surfaces the context abort', () async {
+      final port = NativeFfiPort();
+      addTearDown(port.dispose);
+      final cancellation = CancellationToken()..cancel('stop');
+
+      final result = await port.isSupported(
+        ZfaContext.root(cancellation: cancellation),
+      );
+
+      expect(result.errorOrNull, isA<CancelledFailure>());
+    });
+
+    test(
+      'loading the same id twice is a typed already_loaded failure',
+      () async {
+        final port = NativeFfiPort();
+        addTearDown(port.dispose);
+        await port.load(id: 'libc', context: context);
+
+        final result = await port.load(id: 'libc', context: context);
+
+        expect(result.errorOrNull!.code, 'already_loaded');
+      },
+    );
+
+    test('unloading an unknown id is a typed not_loaded failure', () async {
+      final port = NativeFfiPort();
+      addTearDown(port.dispose);
+
+      final result = await port.unload(id: 'missing', context: context);
+
+      expect(result.errorOrNull!.code, 'not_loaded');
+    });
+
     test('loads the process image and invokes a real libc function', () async {
       final port = NativeFfiPort();
       addTearDown(port.dispose);

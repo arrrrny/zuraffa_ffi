@@ -52,8 +52,14 @@ abstract final class _Libc {
 /// finalizer first and frees eagerly, so an explicit release and a collected
 /// one can never double-free.
 final class FfiNativeBuffer implements Finalizable {
-  FfiNativeBuffer.allocate(this.lengthInBytes)
-    : _pointer = _Libc.calloc(lengthInBytes, 1).cast() {
+  FfiNativeBuffer.allocate(this.lengthInBytes) {
+    if (lengthInBytes < 0) {
+      throw RangeError.range(lengthInBytes, 0, null, 'lengthInBytes');
+    }
+    _pointer = _Libc.calloc(lengthInBytes, 1).cast();
+    if (lengthInBytes > 0 && _pointer == nullptr) {
+      throw StateError('calloc($lengthInBytes) returned a null pointer.');
+    }
     if (lengthInBytes > 0) {
       _finalizer.attach(
         this,
@@ -66,7 +72,7 @@ final class FfiNativeBuffer implements Finalizable {
 
   static final NativeFinalizer _finalizer = NativeFinalizer(_Libc.freeAddress);
 
-  final Pointer<Uint8> _pointer;
+  late final Pointer<Uint8> _pointer;
   final int lengthInBytes;
   bool _released = false;
 
@@ -108,8 +114,11 @@ final class FfiNativeBuffer implements Finalizable {
   }
 
   /// Encodes [text] as NUL-terminated UTF-8 at offset zero.
+  ///
+  /// The buffer must hold the text plus its NUL terminator.
   void writeUtf8(String text) {
     final encoded = utf8.encode(text);
+    _checkRange(0, encoded.length + 1);
     writeBytes(encoded);
     _view()[encoded.length] = 0;
   }

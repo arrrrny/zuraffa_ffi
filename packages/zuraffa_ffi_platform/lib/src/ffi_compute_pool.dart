@@ -50,17 +50,31 @@ final class FfiComputePool {
       ),
     ];
     final deadline = context.deadline;
+    Timer? deadlineTimer;
     if (deadline != null) {
       final remaining = deadline.difference(context.clock.now);
-      aborts.add(
-        Future<void>.delayed(remaining).then(
-          (_) => Err<O, AppFailure>(
-            AppFailure.timeout(message: 'Deadline exceeded'),
-          ),
-        ),
-      );
+      final expired = Completer<Result<O, AppFailure>>();
+      deadlineTimer = Timer(remaining, () {
+        if (!expired.isCompleted) {
+          expired.complete(
+            Err<O, AppFailure>(
+              AppFailure.timeout(message: 'Deadline exceeded'),
+            ),
+          );
+        }
+      });
+      aborts.add(expired.future);
     }
-    return Future.any(<Future<Result<O, AppFailure>>>[workResult, ...aborts]);
+    try {
+      return await Future.any(<Future<Result<O, AppFailure>>>[
+        workResult,
+        ...aborts,
+      ]);
+    } finally {
+      // A pending timer would keep the VM (and a CLI embedding this pool)
+      // alive until the deadline even though the answer is already in.
+      deadlineTimer?.cancel();
+    }
   }
 
   Future<Result<O, AppFailure>> _runOnIsolate<I, O>(
