@@ -28,8 +28,8 @@ List<String> subject_a2({Directory? root}) {
   final violations = <String>[];
   final workspaceRoot = root ?? repositoryRoot();
 
-  final rootPubspec =
-      File('${workspaceRoot.path}/pubspec.yaml').readAsStringSync();
+  final rootPubspec = File('${workspaceRoot.path}/pubspec.yaml')
+      .readAsStringSync();
   final workspaceBlock = RegExp(r'^workspace:\s*$', multiLine: true);
   if (!workspaceBlock.hasMatch(rootPubspec)) {
     violations.add('The repository root declares no `workspace:` block.');

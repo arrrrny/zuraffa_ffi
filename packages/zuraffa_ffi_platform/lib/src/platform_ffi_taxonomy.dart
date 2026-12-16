@@ -16,10 +16,8 @@ abstract final class PlatformFfiErrorTaxonomy {
     'user_cancelled' => AppFailure.cancelled(message: message, code: code),
     'not_supported' || 'api_unavailable' || 'permission_denied' =>
       AppFailure.policyDenied(message: message, code: code),
-    'unauthenticated' || 'unauthorized' => AppFailure.unauthenticated(
-      message: message,
-      code: code,
-    ),
+    'unauthenticated' ||
+    'unauthorized' => AppFailure.unauthenticated(message: message, code: code),
     _ => AppFailure.unexpected(message: message, code: code),
   };
 }

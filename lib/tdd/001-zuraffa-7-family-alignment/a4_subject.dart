@@ -35,8 +35,7 @@ List<String> subject_a4({Directory? root}) {
   final violations = <String>[];
   final familyRoot = root ?? repositoryRoot();
 
-  final envelopeDeclaration =
-      RegExp(r'class\s+PlatformFfiEnvelope\b');
+  final envelopeDeclaration = RegExp(r'class\s+PlatformFfiEnvelope\b');
   final envelopeUsers = RegExp(r'PlatformFfiEnvelope\s*\(');
 
   final declaredIn = <String>[];
@@ -74,7 +73,9 @@ List<String> subject_a4({Directory? root}) {
       if (envelopeUsers.hasMatch(file.readAsStringSync())) uses = true;
     }
     if (!uses) {
-      violations.add('$package does not route its channel through the shared envelope.');
+      violations.add(
+        '$package does not route its channel through the shared envelope.',
+      );
     }
   }
 

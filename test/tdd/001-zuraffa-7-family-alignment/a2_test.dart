@@ -15,7 +15,8 @@ library;
 import 'dart:io';
 
 import 'package:test/test.dart';
-import 'package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a2_subject.dart' as subject;
+import 'package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a2_subject.dart'
+    as subject;
 
 void main() {
   group('A2 (AC-2)', () {

@@ -15,7 +15,7 @@ void registerIosFfiDependencies(
 }) {
   final wired = (channel == null)
       ? IosFfiChannel(
-          invoke: (_, __) => throw AppFailure.unexpected(
+          invoke: (_, _) => throw AppFailure.unexpected(
             message:
                 'No iOS channel was injected — pass one to '
                 'registerIosFfiDependencies.',

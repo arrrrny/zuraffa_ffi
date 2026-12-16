@@ -16,7 +16,8 @@
 library;
 
 import 'package:test/test.dart';
-import 'package:zuraffa_ffi_workspace/tdd/002-one-dependency-umbrella/a1_subject.dart' as subject;
+import 'package:zuraffa_ffi_workspace/tdd/002-one-dependency-umbrella/a1_subject.dart'
+    as subject;
 
 void main() {
   group('A1 (AC-1)', () {

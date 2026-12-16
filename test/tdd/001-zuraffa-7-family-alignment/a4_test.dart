@@ -15,7 +15,8 @@ library;
 import 'dart:io';
 
 import 'package:test/test.dart';
-import 'package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a4_subject.dart' as subject;
+import 'package:zuraffa_ffi_workspace/tdd/001-zuraffa-7-family-alignment/a4_subject.dart'
+    as subject;
 
 void main() {
   group('A4 (AC-4)', () {
@@ -84,24 +85,29 @@ void main() {
       );
     });
 
-    test('A4 — an envelope declared outside the platform package is reported', () {
-      final root = Directory.systemTemp.createTempSync('zuraffa_ffi_envelope');
-      addTearDown(() => root.deleteSync(recursive: true));
+    test(
+      'A4 — an envelope declared outside the platform package is reported',
+      () {
+        final root = Directory.systemTemp.createTempSync(
+          'zuraffa_ffi_envelope',
+        );
+        addTearDown(() => root.deleteSync(recursive: true));
 
-      final dir = Directory('${root.path}/packages/zuraffa_ffi_ios/lib')
-        ..createSync(recursive: true);
-      File('${dir.path}/envelope.dart').writeAsStringSync(
-        'class PlatformFfiEnvelope { const PlatformFfiEnvelope(); }\n',
-      );
+        final dir = Directory('${root.path}/packages/zuraffa_ffi_ios/lib')
+          ..createSync(recursive: true);
+        File('${dir.path}/envelope.dart').writeAsStringSync(
+          'class PlatformFfiEnvelope { const PlatformFfiEnvelope(); }\n',
+        );
 
-      final violations = subject.subject_a4(root: root);
-      expect(
-        violations,
-        contains(
-          'The envelope is declared in zuraffa_ffi_ios/envelope.dart — it '
-          'belongs to zuraffa_ffi_platform.',
-        ),
-      );
-    });
+        final violations = subject.subject_a4(root: root);
+        expect(
+          violations,
+          contains(
+            'The envelope is declared in zuraffa_ffi_ios/envelope.dart — it '
+            'belongs to zuraffa_ffi_platform.',
+          ),
+        );
+      },
+    );
   });
 }

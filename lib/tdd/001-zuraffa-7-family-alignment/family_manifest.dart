@@ -48,9 +48,7 @@ String declaredConstraint(String packageName, String dependency) {
   final pattern = RegExp('^\\s*$dependency:\\s*(\\S+)\\s*\$', multiLine: true);
   final match = pattern.firstMatch(memberPubspec(packageName));
   if (match == null) {
-    throw StateError(
-      '$packageName declares no `$dependency` dependency.',
-    );
+    throw StateError('$packageName declares no `$dependency` dependency.');
   }
   return match.group(1)!;
 }

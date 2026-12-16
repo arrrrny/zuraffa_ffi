@@ -15,7 +15,7 @@ void registerMacosFfiDependencies(
 }) {
   final wired = (channel == null)
       ? MacosFfiChannel(
-          invoke: (_, __) => throw AppFailure.unexpected(
+          invoke: (_, _) => throw AppFailure.unexpected(
             message:
                 'No macOS channel was injected — pass one to '
                 'registerMacosFfiDependencies.',

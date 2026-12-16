@@ -20,7 +20,7 @@ dependencies:
   zuraffa_ffi_macos: ^8.0.0-dev.33
 
 dev_dependencies:
-  lints: ^4.0.0
+  lints: ^6.1.0
   test: ^1.25.0
 
 repository: https://github.com/arrrrny/zuraffa_ffi
@@ -33,6 +33,3 @@ topics:
 
 
 resolution: workspace
-
-# Fleet-wide xml policy: pin the override to the latest xml so graphs that
-# still transitively pull the abandoned minio (xml 6.x) resolve cleanly.

@@ -1,10 +1,8 @@
-import 'dart:typed_data';
-
 import 'package:zuraffa_core/zuraffa_core.dart';
 import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
 
-/// Facade over the [FfiPort]: owns the compiled-module registry
-/// and turns lifecycle mistakes (double compile, call-before-compile)
+/// Facade over the [FfiPort]: owns the loaded-module registry
+/// and turns lifecycle mistakes (double load, call-before-load)
 /// into typed failures before they reach the platform.
 class FfiService {
   final FfiPort port;
@@ -12,26 +10,30 @@ class FfiService {
 
   FfiService({required this.port});
 
-  /// The compiled modules currently held by this service.
-  Set<String> get compiledModules => Set.unmodifiable(_modules.keys);
+  /// The loaded modules currently held by this service.
+  Set<String> get loadedModules => Set.unmodifiable(_modules.keys);
 
   Future<Result<bool, AppFailure>> supported(ZfaContext context) =>
       port.isSupported(context);
 
-  Future<Result<FfiModule, AppFailure>> compile({
+  Future<Result<FfiModule, AppFailure>> load({
     required String id,
-    required Uint8List bytes,
+    String? libraryPath,
     required ZfaContext context,
   }) async {
     if (_modules.containsKey(id)) {
       return Err(
         AppFailure.conflict(
-          message: 'Module "$id" is already compiled — unload it first.',
-          code: 'already_compiled',
+          message: 'Module "$id" is already loaded — unload it first.',
+          code: 'already_loaded',
         ),
       );
     }
-    final result = await port.compile(id: id, bytes: bytes, context: context);
+    final result = await port.load(
+      id: id,
+      libraryPath: libraryPath,
+      context: context,
+    );
     return result.map((module) {
       _modules[id] = module;
       return module;
@@ -44,7 +46,7 @@ class FfiService {
     List<FfiValue> args = const [],
     required ZfaContext context,
   }) {
-    final failure = _requireCompiled(id);
+    final failure = _requireLoaded(id);
     if (failure != null) {
       return Future<Result<List<FfiValue>, AppFailure>>.value(Err(failure));
     }
@@ -55,7 +57,7 @@ class FfiService {
     required String id,
     required ZfaContext context,
   }) async {
-    final failure = _requireCompiled(id);
+    final failure = _requireLoaded(id);
     if (failure != null) return Err(failure);
     final result = await port.unload(id: id, context: context);
     if (result.isErr) return Err(result.errorOrNull!);
@@ -63,11 +65,11 @@ class FfiService {
     return const Ok<void, AppFailure>(null);
   }
 
-  AppFailure? _requireCompiled(String id) {
+  AppFailure? _requireLoaded(String id) {
     if (_modules.containsKey(id)) return null;
     return AppFailure.notFound(
-      message: 'Module "$id" is not compiled — call compile() first.',
-      code: 'not_compiled',
+      message: 'Module "$id" is not loaded — call load() first.',
+      code: 'not_loaded',
     );
   }
 }
@@ -90,9 +92,9 @@ class _UnwiredFfiPort implements FfiPort {
       Err(_unwired());
 
   @override
-  Future<Result<FfiModule, AppFailure>> compile({
+  Future<Result<FfiModule, AppFailure>> load({
     required String id,
-    required Uint8List bytes,
+    String? libraryPath,
     required ZfaContext context,
   }) async => Err(_unwired());
 
@@ -109,6 +111,9 @@ class _UnwiredFfiPort implements FfiPort {
     required String id,
     required ZfaContext context,
   }) async => Err(_unwired());
+
+  @override
+  Future<void> dispose() async {}
 }
 
 /// Registers the zuraffa_ffi stack onto [registry]: the [FfiPort] is
