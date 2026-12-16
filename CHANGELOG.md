@@ -1,3 +1,8 @@
+## 8.0.0-dev.41 - 2026-12-16
+
+- Adopt the zuraffa_core platform contracts: `FfiComputePool implements ZfaComputePool` (off-main-isolate execution) and `FfiPort implements ZfaPlatformPort`, exposed through the typed, resettable `ffiPlatformPorts` (`ZfaPlatformPortRegistry<FfiPort>`).
+- Mono-align the family to `8.0.0-dev.41`: the `zuraffa_core` constraint is `^8.0.0-dev.41` in the workspace root and all five packages.
+
 ## 8.0.0-dev.33 - 2026-12-12
 
 - Migrate the family to the Zuraffa v8 kernel: `zuraffa` is replaced by `zuraffa_core ^8.0.0-dev.33` across the workspace root and all five packages; the SDK floor moves to `^3.13.0`.

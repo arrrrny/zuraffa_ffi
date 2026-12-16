@@ -21,6 +21,10 @@ int _sleep(int milliseconds) {
 
 void main() {
   group('FfiComputePool', () {
+    test('is the kernel ZfaComputePool', () {
+      expect(const FfiComputePool(), isA<ZfaComputePool>());
+    });
+
     test('runs the work on another isolate, not the caller', () async {
       _mainIsolateMarker = 7;
 

@@ -8,6 +8,7 @@ export 'src/ffi_exception.dart';
 export 'src/ffi_library.dart';
 export 'src/ffi_module.dart';
 export 'src/ffi_native_buffer.dart';
+export 'src/ffi_platform_ports.dart';
 export 'src/ffi_plugin_module.dart';
 export 'src/ffi_port.dart';
 export 'src/ffi_registry.dart';
