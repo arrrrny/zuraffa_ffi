@@ -52,4 +52,5 @@ export 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart'
         FfiPluginModule,
         FfiPort,
         FfiRegistry,
-        FfiValue;
+        FfiValue,
+        ffiPlatformPorts;

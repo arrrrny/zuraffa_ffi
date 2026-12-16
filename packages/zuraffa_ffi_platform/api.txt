@@ -1,7 +1,8 @@
 environment:
   sdk: ^3.13.0
 package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart:
-  FfiComputePool (class extends Object, final):
+  ffiPlatformPorts (static getter: ZfaPlatformPortRegistry<FfiPort>)
+  FfiComputePool (class extends Object implements ZfaComputePool, final):
     new (const constructor: FfiComputePool Function())
     run (method: Future<Result<O, AppFailure>> Function<I, O>(I, O Function(I), {ZfaContext? context}))
   FfiException (class extends Object implements Exception):
@@ -54,7 +55,7 @@ package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart:
     registerDescriptors (method: void Function(ZfaTypeRegistry))
     start (method: Future<Result<void, AppFailure>> Function(ZfaContext))
     stop (method: Future<void> Function())
-  FfiPort (class extends Object, abstract):
+  FfiPort (class extends Object implements ZfaPlatformPort, abstract):
     new (const constructor: FfiPort Function())
     dispose (method: Future<void> Function())
     invoke (method: Future<Result<List<FfiValue>, AppFailure>> Function({List<FfiValue> args = [], required ZfaContext context, required String export, required String id}))
@@ -108,14 +109,19 @@ dart:ffi:
   NativeType (referenced)
   Pointer (referenced)
   Uint8 (referenced)
-package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.33):
+package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.41):
   ZfaBootstrapBuilder (referenced)
   ZfaModule (referenced)
-package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.33):
+package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.41):
   ZfaTypeRegistry (referenced)
-package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.33):
+package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.41):
   ZfaContext (referenced)
-package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.33):
+package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.41):
   AppFailure (referenced)
-package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.33):
+package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.41):
   Result (referenced)
+package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.41):
+  ZfaPlatformPort (referenced)
+  ZfaPlatformPortRegistry (referenced)
+package:zuraffa_core/src/runtime/service/zfa_compute_pool.dart (^8.0.0-dev.41):
+  ZfaComputePool (referenced)
