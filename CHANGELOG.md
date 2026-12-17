@@ -1,3 +1,7 @@
+## 8.0.0-dev.45 - 2026-12-17
+
+Zuraffa 8.0.0-dev.45: zorphy ^3.9.5, zuraffa_core ^8.0.0-dev.45
+
 ## 8.0.0-dev.41 - 2026-12-16
 
 - Adopt the zuraffa_core platform contracts: `FfiComputePool implements ZfaComputePool` (off-main-isolate execution) and `FfiPort implements ZfaPlatformPort`, exposed through the typed, resettable `ffiPlatformPorts` (`ZfaPlatformPortRegistry<FfiPort>`).
