@@ -10,7 +10,7 @@ environment:
 
 
 dependencies:
-  zuraffa_core: ^8.0.0-dev.41
+  zuraffa_core: ^8.0.0-dev.45
   # The port contract and the three platform adapters are reachable
   # through this one dependency: a consumer adds `zuraffa_ffi` and gets
   # every platform implementation, with no second dependency to add.

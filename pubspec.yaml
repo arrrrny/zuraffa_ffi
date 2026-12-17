@@ -31,7 +31,7 @@ dependencies:
   # The family members are reachable from the workspace root, so the
   # scenarios can assert the family's public contract at runtime instead of
   # reading its source text.
-  zuraffa_core: ^8.0.0-dev.41
+  zuraffa_core: ^8.0.0-dev.45
   zuraffa_ffi: ^8.0.0-dev.45
   zuraffa_ffi_platform: ^8.0.0-dev.45
 

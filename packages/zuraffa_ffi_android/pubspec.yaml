@@ -10,7 +10,7 @@ environment:
 
 
 dependencies:
-  zuraffa_core: ^8.0.0-dev.41
+  zuraffa_core: ^8.0.0-dev.45
   zuraffa_ffi_platform: ^8.0.0-dev.45
 
 dev_dependencies:
