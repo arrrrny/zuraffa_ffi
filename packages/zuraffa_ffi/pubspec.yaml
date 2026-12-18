@@ -10,14 +10,14 @@ environment:
 
 
 dependencies:
-  zuraffa_core: ^8.0.0-dev.45
+  zuraffa_core: ^8.0.0-dev.51
   # The port contract and the three platform adapters are reachable
   # through this one dependency: a consumer adds `zuraffa_ffi` and gets
   # every platform implementation, with no second dependency to add.
-  zuraffa_ffi_platform: ^8.0.0-dev.49
-  zuraffa_ffi_android: ^8.0.0-dev.49
-  zuraffa_ffi_ios: ^8.0.0-dev.49
-  zuraffa_ffi_macos: ^8.0.0-dev.49
+  zuraffa_ffi_platform: ^8.0.0-dev.51
+  zuraffa_ffi_android: ^8.0.0-dev.51
+  zuraffa_ffi_ios: ^8.0.0-dev.51
+  zuraffa_ffi_macos: ^8.0.0-dev.51
 
 dev_dependencies:
   lints: ^6.1.0
