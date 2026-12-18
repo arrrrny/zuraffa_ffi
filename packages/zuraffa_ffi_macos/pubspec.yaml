@@ -11,7 +11,7 @@ environment:
 
 dependencies:
   zuraffa_core: ^8.0.0-dev.45
-  zuraffa_ffi_platform: ^8.0.0-dev.47
+  zuraffa_ffi_platform: ^8.0.0-dev.49
 
 dev_dependencies:
   lints: ^6.1.0

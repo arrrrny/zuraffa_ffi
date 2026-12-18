@@ -32,8 +32,8 @@ dependencies:
   # scenarios can assert the family's public contract at runtime instead of
   # reading its source text.
   zuraffa_core: ^8.0.0-dev.45
-  zuraffa_ffi: ^8.0.0-dev.47
-  zuraffa_ffi_platform: ^8.0.0-dev.47
+  zuraffa_ffi: ^8.0.0-dev.49
+  zuraffa_ffi_platform: ^8.0.0-dev.49
 
 # Fleet dev policy: xml pinned to the latest release; sibling fleet
 # checkouts resolve not-yet-published constraints locally.
