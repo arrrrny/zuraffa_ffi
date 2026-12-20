@@ -31,5 +31,18 @@ topics:
   - clean-architecture
   - zuraffa
 
+# Federated endorsement (zuraffa_ffi#14): the app-facing package names the
+# implementation each platform resolves to. The adapters are pure-Dart ports
+# over injected channels, so they carry no dartPluginClass registrant; the
+# endorsement is the manifest contract the federated-plugin gate proves.
+flutter:
+  plugin:
+    platforms:
+      android:
+        default_package: zuraffa_ffi_android
+      ios:
+        default_package: zuraffa_ffi_ios
+      macos:
+        default_package: zuraffa_ffi_macos
 
 resolution: workspace

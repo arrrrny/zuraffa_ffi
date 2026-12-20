@@ -214,10 +214,10 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     unregister (method: void Function<T extends Object>())
   FfiService (class extends Object):
     new (constructor: FfiService Function({required FfiPort port}))
-    loadedModules (getter: Set<String>)
     port (getter: FfiPort)
     call (method: Future<Result<List<FfiValue>, AppFailure>> Function({List<FfiValue> args = [], required ZfaContext context, required String export, required String id}))
     load (method: Future<Result<FfiModule, AppFailure>> Function({required ZfaContext context, required String id, String? libraryPath}))
+    loadedModules (method: Result<Set<String>, AppFailure> Function(ZfaContext))
     supported (method: Future<Result<bool, AppFailure>> Function(ZfaContext))
     unload (method: Future<Result<void, AppFailure>> Function({required ZfaContext context, required String id}))
   FfiValue (class extends Object, sealed (immediate subtypes: FfiF32, FfiF64, FfiI32, FfiI64)):

@@ -24,6 +24,10 @@ final class ZuraffaFfiModule extends ZfaModule {
   @override
   Future<void> stop() async {
     try {
+      final port = ffiPlatformPorts.port;
+      await port.dispose();
+      // Forget the disposed port so the slot stays bootable: the registry is
+      // open again on the next read instead of closed for the whole isolate.
       await ffiPlatformPorts.resetForTesting();
     } on StateError {
       // Another owner already closed the slot: nothing left to release.
