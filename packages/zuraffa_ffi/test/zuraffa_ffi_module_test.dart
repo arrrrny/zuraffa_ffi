@@ -3,7 +3,7 @@ import 'package:zuraffa_ffi/zuraffa_ffi.dart';
 
 void main() {
   test('ZuraffaFfiModule has a stable id', () {
-    expect(const ZuraffaFfiModule().id, 'zuraffa_ffi');
+    expect(const ZuraffaFfiModule().id, 'zuraffa_ffi_app');
   });
 
   test('start succeeds with a live context', () async {

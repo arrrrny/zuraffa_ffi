@@ -39,6 +39,7 @@ final class _FfiConformanceSubject implements ZfaPlatformConformanceSubject {
   @override
   ZfaPlatformPort? registerWith() {
     ffiPlatformPorts.register(port);
+    addTearDown(ffiPlatformPorts.resetForTesting);
     return port;
   }
 

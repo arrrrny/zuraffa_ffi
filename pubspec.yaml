@@ -28,7 +28,5 @@ dev_dependencies:
   zuraffa_mutation_gate: ^0.12.2
 
 dependencies:
-  # Read by the archived spec subjects under specs/**/tdd.
-  pub_semver: ^2.2.1
   zuraffa_core: ^8.0.0-dev.51
 
