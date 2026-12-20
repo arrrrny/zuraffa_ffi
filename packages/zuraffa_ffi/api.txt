@@ -225,6 +225,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     encode (method: Object Function())
   InterruptedFailure (class extends AppFailure implements ZorphyValueBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<InterruptedFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: InterruptedFailureLenses = InterruptedFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -539,6 +540,11 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     find (method: ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>? Function(String))
     register (method: void Function(ZorphyEntityDescriptor<ZorphyEntityBase<Object?>>))
     require (method: ZorphyEntityDescriptor<ZorphyEntityBase<Object?>> Function(String))
+  ZuraffaFfiModule (class extends ZfaModule, final):
+    new (const constructor: ZuraffaFfiModule Function())
+    id (getter: String)
+    start (method: Future<Result<void, AppFailure>> Function(ZfaContext))
+    stop (method: Future<void> Function())
 dart:async:
   Future (referenced)
   FutureOr (referenced)
@@ -570,28 +576,29 @@ package:zorphy_annotation/src/lens.dart:
   ZorphyLens (referenced)
 package:zorphy_annotation/src/zorphy_entity_descriptor.dart:
   ZorphyEntityDescriptor (referenced)
+  ZorphyValueDescriptor (referenced)
 package:zorphy_annotation/src/zorphy_wire_mode.dart:
   ZorphyWireMode (referenced)
-package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/durable/module/zfa_module.dart (^8.0.0-dev.51):
   ZfaBootstrapBuilder (referenced)
   ZfaModule (referenced)
-package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/durable/store/zfa_type_registry.dart (^8.0.0-dev.51):
   ZfaTypeRegistry (see above)
-package:zuraffa_core/src/runtime/context/cancellation_token.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/context/cancellation_token.dart (^8.0.0-dev.51):
   CancellationToken (referenced)
-package:zuraffa_core/src/runtime/context/cost_budget.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/context/cost_budget.dart (^8.0.0-dev.51):
   CostBudget (referenced)
-package:zuraffa_core/src/runtime/context/cost_ledger.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/context/cost_ledger.dart (^8.0.0-dev.51):
   ZfaCostLedger (referenced)
-package:zuraffa_core/src/runtime/context/zfa_clock.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/context/zfa_clock.dart (^8.0.0-dev.51):
   ZfaClock (referenced)
-package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/context/zfa_context.dart (^8.0.0-dev.51):
   ZfaContext (see above)
-package:zuraffa_core/src/runtime/context/zfa_market_context.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/context/zfa_market_context.dart (^8.0.0-dev.51):
   ZfaMarketContext (referenced)
-package:zuraffa_core/src/runtime/context/zfa_principal.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/context/zfa_principal.dart (^8.0.0-dev.51):
   ZfaPrincipal (referenced)
-package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.51):
   AppFailure (see above)
   BoundaryViolationFailure (see above)
   BoundaryViolationFailureCopyWith (referenced)
@@ -635,52 +642,52 @@ package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.41):
   UnexpectedFailure (see above)
   UnexpectedFailureCopyWith (referenced)
   UnexpectedFailureLenses (referenced)
-package:zuraffa_core/src/runtime/failure/failure_classifier.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/failure/failure_classifier.dart (^8.0.0-dev.51):
   ZfaFailureClassifier (referenced)
-package:zuraffa_core/src/runtime/failure/network_failure_reason.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/failure/network_failure_reason.dart (^8.0.0-dev.51):
   NetworkFailureReason (referenced)
-package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.51):
   Err (see above)
   Ok (see above)
   Result (see above)
-package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.51):
   ZfaPlatformPort (referenced)
   ZfaPlatformPortRegistry (referenced)
-package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.51):
   RandomIdService (referenced)
-package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.41):
+package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.51):
   AsyncSlice (referenced)
-package:zuraffa_ffi_android/src/android_ffi_channel.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_android/src/android_ffi_channel.dart (^8.0.0-dev.51):
   AndroidFfiChannel (see above)
-package:zuraffa_ffi_android/src/android_ffi_port.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_android/src/android_ffi_port.dart (^8.0.0-dev.51):
   AndroidFfiPort (see above)
-package:zuraffa_ffi_android/src/register.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_android/src/register.dart (^8.0.0-dev.51):
   registerAndroidFfiDependencies (see above)
-package:zuraffa_ffi_ios/src/ios_ffi_channel.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_ios/src/ios_ffi_channel.dart (^8.0.0-dev.51):
   IosFfiChannel (see above)
-package:zuraffa_ffi_ios/src/ios_ffi_port.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_ios/src/ios_ffi_port.dart (^8.0.0-dev.51):
   IosFfiPort (see above)
-package:zuraffa_ffi_ios/src/register.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_ios/src/register.dart (^8.0.0-dev.51):
   registerIosFfiDependencies (see above)
-package:zuraffa_ffi_macos/src/macos_ffi_channel.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_macos/src/macos_ffi_channel.dart (^8.0.0-dev.51):
   MacosFfiChannel (see above)
-package:zuraffa_ffi_macos/src/macos_ffi_port.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_macos/src/macos_ffi_port.dart (^8.0.0-dev.51):
   MacosFfiPort (see above)
-package:zuraffa_ffi_macos/src/register.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_macos/src/register.dart (^8.0.0-dev.51):
   registerMacosFfiDependencies (see above)
-package:zuraffa_ffi_platform/src/ffi_exception.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_platform_interface/src/ffi_exception.dart (^8.0.0-dev.51):
   FfiException (see above)
-package:zuraffa_ffi_platform/src/ffi_module.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_platform_interface/src/ffi_module.dart (^8.0.0-dev.51):
   FfiModule (see above)
-package:zuraffa_ffi_platform/src/ffi_platform_ports.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_platform_interface/src/ffi_platform_ports.dart (^8.0.0-dev.51):
   ffiPlatformPorts (see above)
-package:zuraffa_ffi_platform/src/ffi_plugin_module.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_platform_interface/src/ffi_plugin_module.dart (^8.0.0-dev.51):
   FfiPluginModule (see above)
-package:zuraffa_ffi_platform/src/ffi_port.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_platform_interface/src/ffi_port.dart (^8.0.0-dev.51):
   FfiPort (see above)
-package:zuraffa_ffi_platform/src/ffi_registry.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_platform_interface/src/ffi_registry.dart (^8.0.0-dev.51):
   FfiRegistry (see above)
-package:zuraffa_ffi_platform/src/ffi_value.dart (^8.0.0-dev.41):
+package:zuraffa_ffi_platform_interface/src/ffi_value.dart (^8.0.0-dev.51):
   FfiF32 (see above)
   FfiF64 (see above)
   FfiI32 (see above)

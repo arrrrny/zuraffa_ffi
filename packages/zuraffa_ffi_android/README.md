@@ -2,7 +2,7 @@
 
 Android adapter for the [zuraffa_ffi](https://github.com/arrrrny/zuraffa_ffi) federated monorepo:
 the Ffi port over an injected platform channel, with the shared
-envelope machinery from `zuraffa_ffi_platform` and a typed failure taxonomy
+envelope machinery from `zuraffa_ffi_platform_interface` and a typed failure taxonomy
 as pure data.
 
 The channel transport is injected — no Flutter plugin boilerplate, no

@@ -4,7 +4,7 @@ import 'dart:async';
 
 import 'package:test/test.dart';
 import 'package:zuraffa_core/zuraffa_core.dart';
-import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
+import 'package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart';
 import 'package:zuraffa_ffi_ios/zuraffa_ffi_ios.dart';
 
 void main() {

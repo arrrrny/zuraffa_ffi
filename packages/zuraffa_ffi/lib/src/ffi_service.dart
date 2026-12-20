@@ -1,5 +1,5 @@
 import 'package:zuraffa_core/zuraffa_core.dart';
-import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
+import 'package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart';
 
 /// Facade over the [FfiPort]: owns the loaded-module registry
 /// and turns lifecycle mistakes (double load, call-before-load)
