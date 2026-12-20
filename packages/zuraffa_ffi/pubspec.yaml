@@ -33,13 +33,3 @@ topics:
 
 
 resolution: workspace
-
-flutter:
-  plugin:
-    platforms:
-      android:
-        default_package: zuraffa_ffi_android
-      ios:
-        default_package: zuraffa_ffi_ios
-      macos:
-        default_package: zuraffa_ffi_macos

@@ -1,3 +1,7 @@
+## 8.0.0-dev.51 - 2026-12-20
+
+- **Breaking:** the package is renamed `zuraffa_ffi_platform` → `zuraffa_ffi_platform_interface`; every import moves to `package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart`. No public type changed.
+
 ## 8.0.0-dev.47 - 2026-12-17
 
 8.0.0-dev.47: zorphy 3.9.6 line alignment

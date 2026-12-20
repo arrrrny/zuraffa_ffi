@@ -1,4 +1,4 @@
-# zuraffa_ffi_platform
+# zuraffa_ffi_platform_interface
 
 Shared channel-envelope core for the zuraffa_ffi platform adapters: decode,
 typed-error plumbing, and timeout policy over an injected platform

@@ -5,8 +5,9 @@ import 'package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.da
 ///
 /// It owns the platform contract's process-wide [ffiPlatformPorts] slot: the
 /// kernel drives [start] after store hydration and [stop] on teardown, and
-/// [stop] disposes the slot so a native port never outlives the module that
-/// handed it out.
+/// [stop] releases the slot's port so a native handle never outlives the
+/// module that handed it out. The registry itself stays open, so a later boot
+/// in the same isolate starts into a live slot instead of one closed for good.
 final class ZuraffaFfiModule extends ZfaModule {
   const ZuraffaFfiModule();
 
@@ -22,6 +23,10 @@ final class ZuraffaFfiModule extends ZfaModule {
 
   @override
   Future<void> stop() async {
-    await ffiPlatformPorts.dispose();
+    try {
+      await ffiPlatformPorts.resetForTesting();
+    } on StateError {
+      // Another owner already closed the slot: nothing left to release.
+    }
   }
 }
