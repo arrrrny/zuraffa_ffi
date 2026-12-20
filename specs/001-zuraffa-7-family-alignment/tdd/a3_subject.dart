@@ -169,7 +169,10 @@ FfiContractProbe probeFfiContract({
 
   try {
     final service = (buildService ?? FfiService.new)(port: EchoFfiPort());
-    serviceModuleCount = service.loadedModules.length;
+    serviceModuleCount = service
+        .loadedModules(ZfaContext.root())
+        .valueOrNull
+        ?.length;
   } on Object catch (error) {
     serviceError = '$error';
   }

@@ -23,6 +23,17 @@ final class ZuraffaFfiModule extends ZfaModule {
 
   @override
   Future<void> stop() async {
+    await const _PlatformContractLifecycle().dispose();
+  }
+}
+
+/// Releases the platform contract's registered port without closing the
+/// process-wide registry: a later boot in the same isolate starts into a live
+/// slot instead of one closed for good.
+final class _PlatformContractLifecycle {
+  const _PlatformContractLifecycle();
+
+  Future<void> dispose() async {
     try {
       await ffiPlatformPorts.resetForTesting();
     } on StateError {

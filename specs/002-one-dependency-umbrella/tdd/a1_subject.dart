@@ -122,9 +122,10 @@ Map<String, PartRunner> defaultUmbrellaRunners() {
     },
     'FfiService': () {
       final service = FfiService(port: EchoFfiPort());
-      return service.loadedModules.isEmpty
-          ? null
-          : 'a fresh service already holds compiled modules.';
+      final empty =
+          service.loadedModules(ZfaContext.root()).valueOrNull?.isEmpty ??
+          false;
+      return empty ? null : 'a fresh service already holds compiled modules.';
     },
     'registerFfiDependencies': () {
       final registry = FfiRegistry();

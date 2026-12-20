@@ -11,7 +11,11 @@ class FfiService {
   FfiService({required this.port});
 
   /// The loaded modules currently held by this service.
-  Set<String> get loadedModules => Set.unmodifiable(_modules.keys);
+  Result<Set<String>, AppFailure> loadedModules(ZfaContext context) {
+    final abort = context.abortFailure;
+    if (abort != null) return Err(abort);
+    return Ok<Set<String>, AppFailure>(Set.unmodifiable(_modules.keys));
+  }
 
   Future<Result<bool, AppFailure>> supported(ZfaContext context) =>
       port.isSupported(context);
