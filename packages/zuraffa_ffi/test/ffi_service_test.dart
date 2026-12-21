@@ -92,6 +92,23 @@ void main() {
       expect(result.errorOrNull!.code, 'not_loaded');
     });
 
+    test('loadedModules reports the registry through a Result', () {
+      final result = service.loadedModules(context);
+
+      expect(result.isOk, isTrue);
+      expect(result.valueOrNull, isEmpty);
+    });
+
+    test('loadedModules surfaces an aborted context as a typed failure', () {
+      final expired = ZfaContext.root(
+        deadline: DateTime.now().subtract(const Duration(seconds: 1)),
+      );
+
+      final result = service.loadedModules(expired);
+
+      expect(result.isErr, isTrue);
+    });
+
     test('double load surfaces already_loaded', () async {
       await service.load(id: 'demo', context: context);
 

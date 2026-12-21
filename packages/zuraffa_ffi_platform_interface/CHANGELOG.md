@@ -1,3 +1,8 @@
+## 8.0.0-dev.58 - 2026-12-21
+
+### Changed
+- First publish under the renamed platform-contract package (was `zuraffa_ffi_platform`); mono-version aligned to 8.0.0-dev.58.
+
 ## 8.0.0-dev.51 - 2026-12-20
 
 - **Breaking:** the package is renamed `zuraffa_ffi_platform` → `zuraffa_ffi_platform_interface`; every import moves to `package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart`. No public type changed.

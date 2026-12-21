@@ -11,9 +11,13 @@ class FfiService {
   FfiService({required this.port});
 
   /// The loaded modules currently held by this service.
+  ///
+  /// A boundary read like every other member of this facade: it takes the
+  /// ambient [ZfaContext] last and answers a typed [Result], so an aborted
+  /// context surfaces as a failure instead of a silent value.
   Result<Set<String>, AppFailure> loadedModules(ZfaContext context) {
     final abort = context.abortFailure;
-    if (abort != null) return Err(abort);
+    if (abort != null) return Err<Set<String>, AppFailure>(abort);
     return Ok<Set<String>, AppFailure>(Set.unmodifiable(_modules.keys));
   }
 

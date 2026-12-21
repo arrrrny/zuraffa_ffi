@@ -2,15 +2,16 @@
 name: zuraffa_ffi
 description: >-
   Typed FFI support for the Zuraffa ecosystem: a pure-Dart port, module lifecycle, and typed failures behind an injected platform channel with federated adapters.
-version: 8.0.0-dev.51
+version: 8.0.0-dev.58
 homepage: https://zuraffa.com
 
 environment:
   sdk: ^3.13.0
+  flutter: ">=3.41.0"
 
 
 dependencies:
-  zuraffa_core: ^8.0.0-dev.51
+  zuraffa_core: ^8.0.0-dev.58
   # The port contract and the three platform adapters are reachable
   # through this one dependency: a consumer adds `zuraffa_ffi` and gets
   # every platform implementation, with no second dependency to add.
@@ -31,6 +32,10 @@ topics:
   - clean-architecture
   - zuraffa
 
+# Federated endorsement (zuraffa_ffi#14): the app-facing package names the
+# implementation each platform resolves to. The adapters are pure-Dart ports
+# over injected channels, so they carry no dartPluginClass registrant; the
+# endorsement is the manifest contract the federated-plugin gate proves.
 flutter:
   plugin:
     platforms:
@@ -40,6 +45,5 @@ flutter:
         default_package: zuraffa_ffi_ios
       macos:
         default_package: zuraffa_ffi_macos
-
 
 resolution: workspace
