@@ -10,7 +10,7 @@
 
   Run from the repository root:
 
-    dart run zuraffa_mutation_gate:zmutation_gate --run
+    dart run zuraffa_mutation_gate:zmutation_gate --run mutation-scope.xml
 
   or survey one file without grading:
 

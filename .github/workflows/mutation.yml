@@ -7,5 +7,13 @@ jobs:
     uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@7ee8a21633d8bd3e3d60712544f66ba1a48d5f5c
     with:
       mode: diff
-      auto-scope: true
-      auto-workspace: true
+      # auto-scope stays OFF for this workspace. Its generated root
+      # `<command>` is `dart test -j 2`, which runs only the root suite, so
+      # every workspace-member mutant survives (issue #18: 38/38 undetected
+      # on PR #17). The gate's own per-package routing
+      # (`--run <scope> --auto-workspace`) is the real fix, but the reusable
+      # workflow does not drive it and its zero-mutant guard rejects a member
+      # whose changed file yields no mutant
+      # (arrrrny/zuraffa_mutation_gate#75). Until that lands, sweep the
+      # committed kernel manifest, whose command covers its scope.
+      auto-scope: false
