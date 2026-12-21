@@ -24,9 +24,11 @@ final class ZuraffaFfiModule extends ZfaModule {
   @override
   Future<void> stop() async {
     try {
-      // Releases the cached port exactly once and forgets it, so the slot
-      // stays bootable: the registry is open again on the next read instead
-      // of closed for the whole isolate.
+      // Dispose the cached platform port (the contract handed out to
+      // adapters), then forget it: the registry stays open, so a later boot
+      // in the same isolate starts into a live slot instead of one closed
+      // for good. Both calls are idempotent.
+      await ffiPlatformPorts.port.dispose();
       await ffiPlatformPorts.resetForTesting();
     } on StateError {
       // Another owner already closed the slot: nothing left to release.
