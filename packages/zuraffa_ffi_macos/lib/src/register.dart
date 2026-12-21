@@ -1,5 +1,5 @@
 import 'package:zuraffa_core/zuraffa_core.dart';
-import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
+import 'package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart';
 
 import 'macos_ffi_channel.dart';
 import 'macos_ffi_port.dart';

@@ -6,7 +6,7 @@ set -e
 
 GREEN='\033[0;32m'; BLUE='\033[0;34m'; YELLOW='\033[1;33m'; RED='\033[0;31m'; NC='\033[0m'
 
-PACKAGES_IN_ORDER=("zuraffa_ffi_platform" "zuraffa_ffi_android" "zuraffa_ffi_ios" "zuraffa_ffi_macos" "zuraffa_ffi")
+PACKAGES_IN_ORDER=("zuraffa_ffi_platform_interface" "zuraffa_ffi_android" "zuraffa_ffi_ios" "zuraffa_ffi_macos" "zuraffa_ffi")
 ROOT_DIR="$(cd "$(dirname "$0")/.." >/dev/null 2>&1; pwd -P)"
 
 for pkg in "${PACKAGES_IN_ORDER[@]}"; do

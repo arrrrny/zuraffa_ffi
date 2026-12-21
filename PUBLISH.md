@@ -7,7 +7,7 @@
 - **Type**: `pub.dev`
 - **Packages** (in publish order — the shared core first; the adapters and
   the app-facing umbrella declare their in-family dependencies hosted):
-1. `zuraffa_ffi_platform`
+1. `zuraffa_ffi_platform_interface`
 2. `zuraffa_ffi_android`
 3. `zuraffa_ffi_ios`
 4. `zuraffa_ffi_macos`

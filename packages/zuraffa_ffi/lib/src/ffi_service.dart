@@ -1,5 +1,5 @@
 import 'package:zuraffa_core/zuraffa_core.dart';
-import 'package:zuraffa_ffi_platform/zuraffa_ffi_platform.dart';
+import 'package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart';
 
 /// Facade over the [FfiPort]: owns the loaded-module registry
 /// and turns lifecycle mistakes (double load, call-before-load)
@@ -11,7 +11,15 @@ class FfiService {
   FfiService({required this.port});
 
   /// The loaded modules currently held by this service.
-  Set<String> get loadedModules => Set.unmodifiable(_modules.keys);
+  ///
+  /// A boundary read like every other member of this facade: it takes the
+  /// ambient [ZfaContext] last and answers a typed [Result], so an aborted
+  /// context surfaces as a failure instead of a silent value.
+  Result<Set<String>, AppFailure> loadedModules(ZfaContext context) {
+    final abort = context.abortFailure;
+    if (abort != null) return Err<Set<String>, AppFailure>(abort);
+    return Ok<Set<String>, AppFailure>(Set.unmodifiable(_modules.keys));
+  }
 
   Future<Result<bool, AppFailure>> supported(ZfaContext context) =>
       port.isSupported(context);

@@ -3,6 +3,12 @@
 include: package:lints/recommended.yaml
 
 analyzer:
+  # specs/**/tdd holds the spec red-repro artifacts (subjects and their
+  # generated tests). They are design records that reference the family's
+  # package names, not code the shipped package compiles, so the strict
+  # workspace lints do not apply to them.
+  exclude:
+    - specs/**
   language:
     strict-casts: true
     strict-inference: true

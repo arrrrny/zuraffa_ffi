@@ -72,7 +72,7 @@ and the adapters wrap a transport the host supplies, so no project-file change
 | Package | Description |
 | --- | --- |
 | [`packages/zuraffa_ffi`](packages/zuraffa_ffi/) | App-facing package: the port contract, `FfiService`, typed failures, DI registration, and the three platform adapters |
-| [`packages/zuraffa_ffi_platform`](packages/zuraffa_ffi_platform/) | Shared core: the port contract, real `dart:ffi` bindings, the isolate compute pool, and the channel-envelope machinery over an injected platform channel |
+| [`packages/zuraffa_ffi_platform_interface`](packages/zuraffa_ffi_platform_interface/) | Shared core: the port contract, real `dart:ffi` bindings, the isolate compute pool, and the channel-envelope machinery over an injected platform channel |
 | [`packages/zuraffa_ffi_android`](packages/zuraffa_ffi_android/) | Android adapter (typed taxonomy over the injected channel) |
 | [`packages/zuraffa_ffi_ios`](packages/zuraffa_ffi_ios/) | iOS adapter (typed taxonomy over the injected channel) |
 | [`packages/zuraffa_ffi_macos`](packages/zuraffa_ffi_macos/) | macOS adapter (typed taxonomy over the injected channel) |

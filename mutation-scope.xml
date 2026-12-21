@@ -2,7 +2,7 @@
 <!--
   mutation-scope.xml — the 100% mutation gate's sweep config.
 
-  The scope is the hand-written kernel of `packages/zuraffa_ffi_platform`:
+  The scope is the hand-written kernel of `packages/zuraffa_ffi_platform_interface`:
   the FFI primitives (dynamic library, native memory, compute pool, native
   port) and the platform-neutral envelope/taxonomy/value contract. Every
   file here is covered by the package's own suite, which is the command
@@ -19,20 +19,20 @@
 -->
 <mutations version="1.2">
   <files>
-    <file>packages/zuraffa_ffi_platform/lib/src/ffi_compute_pool.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/ffi_exception.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/ffi_library.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/ffi_module.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/ffi_native_buffer.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/ffi_plugin_module.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/ffi_port.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/ffi_registry.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/ffi_value.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/native_ffi_port.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/platform_ffi_envelope.dart</file>
-    <file>packages/zuraffa_ffi_platform/lib/src/platform_ffi_taxonomy.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/ffi_compute_pool.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/ffi_exception.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/ffi_library.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/ffi_module.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/ffi_native_buffer.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/ffi_plugin_module.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/ffi_port.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/ffi_registry.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/ffi_value.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/native_ffi_port.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/platform_ffi_envelope.dart</file>
+    <file>packages/zuraffa_ffi_platform_interface/lib/src/platform_ffi_taxonomy.dart</file>
   </files>
   <commands>
-    <command group="test" expected-return="0" working-directory="." timeout="900">dart test -j 2 packages/zuraffa_ffi_platform</command>
+    <command group="test" expected-return="0" working-directory="." timeout="900">dart test -j 2 packages/zuraffa_ffi_platform_interface</command>
   </commands>
 </mutations>
