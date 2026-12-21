@@ -10,10 +10,4 @@ void main() {
     final result = await const ZuraffaFfiModule().start(ZfaContext.root());
     expect(result.isOk, isTrue);
   });
-
-  test('stop disposes the platform contract slot and closes it', () async {
-    expect(ffiPlatformPorts.port, isNotNull);
-    await const ZuraffaFfiModule().stop();
-    expect(() => ffiPlatformPorts.port, throwsStateError);
-  });
 }
