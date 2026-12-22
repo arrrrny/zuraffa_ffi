@@ -676,19 +676,19 @@ package:zuraffa_ffi_macos/src/macos_ffi_port.dart (^8.0.0-dev.59):
   MacosFfiPort (see above)
 package:zuraffa_ffi_macos/src/register.dart (^8.0.0-dev.59):
   registerMacosFfiDependencies (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_exception.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_platform_interface/src/ffi_exception.dart (^8.0.0-dev.59):
   FfiException (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_module.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_platform_interface/src/ffi_module.dart (^8.0.0-dev.59):
   FfiModule (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_platform_ports.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_platform_interface/src/ffi_platform_ports.dart (^8.0.0-dev.59):
   ffiPlatformPorts (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_plugin_module.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_platform_interface/src/ffi_plugin_module.dart (^8.0.0-dev.59):
   FfiPluginModule (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_port.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_platform_interface/src/ffi_port.dart (^8.0.0-dev.59):
   FfiPort (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_registry.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_platform_interface/src/ffi_registry.dart (^8.0.0-dev.59):
   FfiRegistry (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_value.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_platform_interface/src/ffi_value.dart (^8.0.0-dev.59):
   FfiF32 (see above)
   FfiF64 (see above)
   FfiI32 (see above)
