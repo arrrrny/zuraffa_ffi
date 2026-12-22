@@ -658,23 +658,23 @@ package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.58):
   RandomIdService (referenced)
 package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.58):
   AsyncSlice (referenced)
-package:zuraffa_ffi_android/src/android_ffi_channel.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_android/src/android_ffi_channel.dart (^8.0.0-dev.59):
   AndroidFfiChannel (see above)
-package:zuraffa_ffi_android/src/android_ffi_port.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_android/src/android_ffi_port.dart (^8.0.0-dev.59):
   AndroidFfiPort (see above)
-package:zuraffa_ffi_android/src/register.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_android/src/register.dart (^8.0.0-dev.59):
   registerAndroidFfiDependencies (see above)
-package:zuraffa_ffi_ios/src/ios_ffi_channel.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_ios/src/ios_ffi_channel.dart (^8.0.0-dev.59):
   IosFfiChannel (see above)
-package:zuraffa_ffi_ios/src/ios_ffi_port.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_ios/src/ios_ffi_port.dart (^8.0.0-dev.59):
   IosFfiPort (see above)
-package:zuraffa_ffi_ios/src/register.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_ios/src/register.dart (^8.0.0-dev.59):
   registerIosFfiDependencies (see above)
-package:zuraffa_ffi_macos/src/macos_ffi_channel.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_macos/src/macos_ffi_channel.dart (^8.0.0-dev.59):
   MacosFfiChannel (see above)
-package:zuraffa_ffi_macos/src/macos_ffi_port.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_macos/src/macos_ffi_port.dart (^8.0.0-dev.59):
   MacosFfiPort (see above)
-package:zuraffa_ffi_macos/src/register.dart (^8.0.0-dev.51):
+package:zuraffa_ffi_macos/src/register.dart (^8.0.0-dev.59):
   registerMacosFfiDependencies (see above)
 package:zuraffa_ffi_platform_interface/src/ffi_exception.dart (^8.0.0-dev.51):
   FfiException (see above)
