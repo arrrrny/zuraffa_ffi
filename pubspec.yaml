@@ -3,7 +3,7 @@ description: >-
   Monorepo workspace for the zuraffa_ffi federated plugin family (app-facing
   package, platform envelope core, and the android/ios/macos adapters).
 publish_to: none
-version: 8.0.0-dev.59
+version: 8.0.0-dev.60
 
 environment:
   sdk: ^3.13.0
@@ -24,8 +24,8 @@ dev_dependencies:
   json_serializable: ^6.7.0
   coverage: ^1.16.2
   mutation_test: ^1.8.1
-  zuraffa_ci: ^1.5.2
-  zuraffa_mutation_gate: ^0.18.2
+  zuraffa_ci: ^1.5.4
+  zuraffa_mutation_gate: ^0.18.5
 
 dependencies:
   zuraffa_core: ^8.0.0-dev.58
@@ -34,4 +34,4 @@ dependencies:
 # checkouts resolve not-yet-published constraints locally.
 # dependency_overrides are stripped on publish.
 dependency_overrides:
-  xml: 7.1.0
+  xml: 7.2.0

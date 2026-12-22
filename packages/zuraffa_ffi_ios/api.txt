@@ -31,11 +31,11 @@ package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.58):
   AppFailure (referenced)
 package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.58):
   Result (referenced)
-package:zuraffa_ffi_platform_interface/src/ffi_module.dart (^8.0.0-dev.59):
+package:zuraffa_ffi_platform_interface/src/ffi_module.dart (^8.0.0-dev.60):
   FfiModule (referenced)
-package:zuraffa_ffi_platform_interface/src/ffi_port.dart (^8.0.0-dev.59):
+package:zuraffa_ffi_platform_interface/src/ffi_port.dart (^8.0.0-dev.60):
   FfiPort (referenced)
-package:zuraffa_ffi_platform_interface/src/ffi_registry.dart (^8.0.0-dev.59):
+package:zuraffa_ffi_platform_interface/src/ffi_registry.dart (^8.0.0-dev.60):
   FfiRegistry (referenced)
-package:zuraffa_ffi_platform_interface/src/ffi_value.dart (^8.0.0-dev.59):
+package:zuraffa_ffi_platform_interface/src/ffi_value.dart (^8.0.0-dev.60):
   FfiValue (referenced)
