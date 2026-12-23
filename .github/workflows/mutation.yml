@@ -4,6 +4,16 @@ permissions:
   contents: read
 jobs:
   mutation:
+    # The reusable workflow's `aggregate` job requests `statuses: write`
+    # unconditionally, and a called workflow can never widen what its caller
+    # granted: without this grant GitHub rejects the whole call at startup
+    # ("The nested job 'aggregate' is requesting 'statuses: write', but is
+    # only allowed 'statuses: none'") and NO job runs. This diff slice does
+    # not certify (certify is false); the grant is only what the callee's
+    # static permission declaration requires.
+    permissions:
+      contents: read
+      statuses: write
     # v0.18.6: carries the federated fix (2b4e038, PR #76) that makes the
     # emitted changed scope run every owning package's tests, not just the
     # workspace root's `dart test -j 2`.
