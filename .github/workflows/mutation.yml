@@ -4,16 +4,16 @@ permissions:
   contents: read
 jobs:
   mutation:
-    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@7ee8a21633d8bd3e3d60712544f66ba1a48d5f5c
+    # v0.18.6: carries the federated fix (2b4e038, PR #76) that makes the
+    # emitted changed scope run every owning package's tests, not just the
+    # workspace root's `dart test -j 2`.
+    uses: arrrrny/zuraffa_mutation_gate/.github/workflows/reusable-mutation.yml@0a85bef9d41edf92c3102b32324e021ce103e410
     with:
       mode: diff
-      # auto-scope stays OFF for this workspace. Its generated root
-      # `<command>` is `dart test -j 2`, which runs only the root suite, so
-      # every workspace-member mutant survives (issue #18: 38/38 undetected
-      # on PR #17). The gate's own per-package routing
-      # (`--run <scope> --auto-workspace`) is the real fix, but the reusable
-      # workflow does not drive it and its zero-mutant guard rejects a member
-      # whose changed file yields no mutant
-      # (arrrrny/zuraffa_mutation_gate#75). Until that lands, sweep the
-      # committed kernel manifest, whose command covers its scope.
-      auto-scope: false
+      # Auto-scope discovers every hand-written source (root and each
+      # workspace member under packages/) and routes each changed file to its
+      # nearest enclosing package command. Re-enabled once
+      # arrrrny/zuraffa_mutation_gate#75 (the zero-mutant member guard) was
+      # fixed by PR #76 and released in 0.18.3+.
+      auto-scope: true
+      auto-workspace: true
