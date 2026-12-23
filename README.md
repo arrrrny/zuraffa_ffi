@@ -88,7 +88,9 @@ See [`specs/`](specs/) for the spec-driven development records.
 `.github/workflows/ci.yml` is the launch gate: format, strict analyze
 (`--fatal-infos`), the ecosystem manifest check, the root and family test
 suites at concurrency 2, the `api.txt` goldens, and the diff-gated
-`zuraffa_mutation_gate` sweep (`mutation-scope.xml`). Run it locally with
+`zuraffa_mutation_gate` sweep (auto-scoped across the workspace;
+`mutation-scope.xml` stays the committed kernel scope for local and full
+sweeps). Run it locally with
 `./scripts/local_ci.sh`.
 
 Repository: https://github.com/arrrrny/zuraffa_ffi

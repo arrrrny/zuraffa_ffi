@@ -93,6 +93,12 @@ void main() {
       expect(result.errorOrNull, isA<TimeoutFailure>());
     });
 
+    test('defaults to a 30 second timeout', () {
+      final channel = MacosFfiChannel(invoke: (_, _) async => const {});
+
+      expect(channel.timeout, const Duration(seconds: 30));
+    });
+
     test('without a wired channel registration stays safe and typed', () async {
       final registry = FfiRegistry();
       registerMacosFfiDependencies(registry);
