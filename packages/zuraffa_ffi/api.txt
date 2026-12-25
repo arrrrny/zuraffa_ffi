@@ -662,37 +662,37 @@ package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.58):
   RandomIdService (referenced)
 package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.58):
   AsyncSlice (referenced)
-package:zuraffa_ffi_android/src/android_ffi_channel.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_android/src/android_ffi_channel.dart (^8.0.0-dev.66):
   AndroidFfiChannel (see above)
-package:zuraffa_ffi_android/src/android_ffi_port.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_android/src/android_ffi_port.dart (^8.0.0-dev.66):
   AndroidFfiPort (see above)
-package:zuraffa_ffi_android/src/register.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_android/src/register.dart (^8.0.0-dev.66):
   registerAndroidFfiDependencies (see above)
-package:zuraffa_ffi_ios/src/ios_ffi_channel.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_ios/src/ios_ffi_channel.dart (^8.0.0-dev.66):
   IosFfiChannel (see above)
-package:zuraffa_ffi_ios/src/ios_ffi_port.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_ios/src/ios_ffi_port.dart (^8.0.0-dev.66):
   IosFfiPort (see above)
-package:zuraffa_ffi_ios/src/register.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_ios/src/register.dart (^8.0.0-dev.66):
   registerIosFfiDependencies (see above)
-package:zuraffa_ffi_macos/src/macos_ffi_channel.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_macos/src/macos_ffi_channel.dart (^8.0.0-dev.66):
   MacosFfiChannel (see above)
-package:zuraffa_ffi_macos/src/macos_ffi_port.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_macos/src/macos_ffi_port.dart (^8.0.0-dev.66):
   MacosFfiPort (see above)
-package:zuraffa_ffi_macos/src/register.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_macos/src/register.dart (^8.0.0-dev.66):
   registerMacosFfiDependencies (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_exception.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_platform_interface/src/ffi_exception.dart (^8.0.0-dev.66):
   FfiException (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_module.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_platform_interface/src/ffi_module.dart (^8.0.0-dev.66):
   FfiModule (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_platform_ports.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_platform_interface/src/ffi_platform_ports.dart (^8.0.0-dev.66):
   ffiPlatformPorts (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_plugin_module.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_platform_interface/src/ffi_plugin_module.dart (^8.0.0-dev.66):
   FfiPluginModule (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_port.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_platform_interface/src/ffi_port.dart (^8.0.0-dev.66):
   FfiPort (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_registry.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_platform_interface/src/ffi_registry.dart (^8.0.0-dev.66):
   FfiRegistry (see above)
-package:zuraffa_ffi_platform_interface/src/ffi_value.dart (^8.0.0-dev.63):
+package:zuraffa_ffi_platform_interface/src/ffi_value.dart (^8.0.0-dev.66):
   FfiF32 (see above)
   FfiF64 (see above)
   FfiI32 (see above)

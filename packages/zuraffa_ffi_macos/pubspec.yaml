@@ -2,7 +2,7 @@
 name: zuraffa_ffi_macos
 description: >-
   Typed FFI support for the Zuraffa ecosystem: a pure-Dart port, module lifecycle, and typed failures behind an injected platform channel with federated adapters.
-version: 8.0.0-dev.63
+version: 8.0.0-dev.66
 homepage: https://zuraffa.com
 
 environment:
@@ -11,7 +11,7 @@ environment:
 
 dependencies:
   zuraffa_core: ^8.0.0-dev.58
-  zuraffa_ffi_platform_interface: ^8.0.0-dev.63
+  zuraffa_ffi_platform_interface: ^8.0.0-dev.66
 
 dev_dependencies:
   lints: ^6.1.0
