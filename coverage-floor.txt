@@ -1,0 +1,23 @@
+# coverage-floor.txt — ratchet-only line-coverage floor for the zuraffa_ffi
+# workspace lib/ (issue #22, chore(ci)).
+#
+# Enforced fail-closed by scripts/check_coverage.sh (wired in
+# .github/workflows/coverage.yml): on every pull request the aggregate
+# covered/total line count over every workspace package's lib/ is measured
+# with `zci coverage` and must be >= the number below. The number is
+# truncated (never rounded) to 2 decimals, per the issue.
+#
+# Measured: commit 3d913ddfdf919e41dad4023b2b3a81a6a7efdcb1, linux-x64,
+# 2026-12-26, with the repo's own toolchain (Dart 3.14.0 stable / Flutter
+# as pinned per package) via `zci coverage` (zuraffa_ci 1.5.8) per package,
+# aggregated. The ubuntu-latest CI job re-measures from a clean checkout and
+# enforces this floor, so it is a lower bound CI cannot go under.
+#
+# Per package (covered/total lines):
+#   zuraffa_ffi:                        41/50  (82.00%)
+#   zuraffa_ffi_android:                28/39  (71.79%)
+#   zuraffa_ffi_ios:                    28/39  (71.79%)
+#   zuraffa_ffi_macos:                  28/39  (71.79%)
+#   zuraffa_ffi_platform_interface:    229/271  (84.50%)
+# Aggregate: 354/438 = 80.82%
+80.82
