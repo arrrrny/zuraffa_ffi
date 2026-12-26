@@ -41,7 +41,7 @@ FLOOR="$(grep -vE '^[[:space:]]*(#|$)' "$FLOOR_FILE" | tail -n 1 | tr -d '[:spac
   || fail "coverage-floor.txt has no numeric floor (last non-comment line: '$FLOOR')"
 
 [ -f "$REPO_ROOT/.dart_tool/package_config.json" ] \
-  || ( cd "$REPO_ROOT" && "$DART" pub get ) >/dev/null || fail "dart pub get failed"
+  || ( cd "$REPO_ROOT" && "$DART" pub get ) >/dev/null || { echo "FAIL: dart pub get failed" >&2; exit 2; }
 
 # Workspace members, from the root pubspec's workspace: block.
 mapfile -t PACKAGES < <(awk '
@@ -66,7 +66,8 @@ for pkg in "${PACKAGES[@]}"; do
   rc=$?
   if [ "$rc" -ne 0 ]; then
     tail -n 20 "$WORK/$name.log" >&2
-    fail "zci coverage failed for $pkg (exit $rc) — suite red or measurement error; log: $WORK/$name.log"
+    echo "FAIL: zci coverage failed for $pkg (exit $rc) — suite red or measurement error; log: $WORK/$name.log" >&2
+    exit 3
   fi
   [ -s "$info" ] || fail "zci coverage produced no lcov for $pkg"
 
