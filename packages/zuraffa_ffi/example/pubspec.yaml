@@ -1,0 +1,31 @@
+name: zuraffa_ffi_example
+description: Runnable offline example verifying zuraffa_ffi and all federated siblings.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  zuraffa_ffi:
+    path: ../
+  zuraffa_ffi_platform_interface:
+    path: ../../zuraffa_ffi_platform_interface
+  zuraffa_ffi_android:
+    path: ../../zuraffa_ffi_android
+  zuraffa_ffi_ios:
+    path: ../../zuraffa_ffi_ios
+  zuraffa_ffi_macos:
+    path: ../../zuraffa_ffi_macos
+
+dependency_overrides:
+  zuraffa_ffi_platform_interface:
+    path: ../../zuraffa_ffi_platform_interface
+  zuraffa_ffi_android:
+    path: ../../zuraffa_ffi_android
+  zuraffa_ffi_ios:
+    path: ../../zuraffa_ffi_ios
+  zuraffa_ffi_macos:
+    path: ../../zuraffa_ffi_macos
+
+dev_dependencies:
+  lints: ^6.1.0

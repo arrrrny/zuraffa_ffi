@@ -1,0 +1,20 @@
+name: zuraffa_ffi_android_example
+description: Runnable offline example verifying zuraffa_ffi_android with a fake ChannelInvoke.
+publish_to: none
+
+environment:
+  sdk: ^3.13.0
+
+dependencies:
+  zuraffa_core: ^8.0.0-dev.58
+  zuraffa_ffi_platform_interface:
+    path: ../../zuraffa_ffi_platform_interface
+  zuraffa_ffi_android:
+    path: ../
+
+dependency_overrides:
+  zuraffa_ffi_platform_interface:
+    path: ../../zuraffa_ffi_platform_interface
+
+dev_dependencies:
+  lints: ^6.1.0
