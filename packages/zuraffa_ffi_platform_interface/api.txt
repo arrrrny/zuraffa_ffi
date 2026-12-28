@@ -15,15 +15,19 @@ package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart:
   FfiF32 (class extends FfiValue):
     new (const constructor: FfiF32 Function(double))
     value (getter: double)
+    encode (method: Object Function())
   FfiF64 (class extends FfiValue):
     new (const constructor: FfiF64 Function(double))
     value (getter: double)
+    encode (method: Object Function())
   FfiI32 (class extends FfiValue):
     new (const constructor: FfiI32 Function(int))
     value (getter: int)
+    encode (method: Object Function())
   FfiI64 (class extends FfiValue):
     new (const constructor: FfiI64 Function(BigInt))
     value (getter: BigInt)
+    encode (method: Object Function())
   FfiLibrary (class extends Object, final):
     executable (constructor: FfiLibrary Function(String))
     open (constructor: FfiLibrary Function(String, String))
