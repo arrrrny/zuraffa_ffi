@@ -177,19 +177,15 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
   FfiF32 (class extends FfiValue):
     new (const constructor: FfiF32 Function(double))
     value (getter: double)
-    encode (method: Object Function())
   FfiF64 (class extends FfiValue):
     new (const constructor: FfiF64 Function(double))
     value (getter: double)
-    encode (method: Object Function())
   FfiI32 (class extends FfiValue):
     new (const constructor: FfiI32 Function(int))
     value (getter: int)
-    encode (method: Object Function())
   FfiI64 (class extends FfiValue):
     new (const constructor: FfiI64 Function(BigInt))
     value (getter: BigInt)
-    encode (method: Object Function())
   FfiModule (class extends Object):
     new (const constructor: FfiModule Function({int byteLength = 0, required String id}))
     byteLength (getter: int)
@@ -547,10 +543,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     require (method: ZorphyEntityDescriptor<ZorphyEntityBase<Object?>> Function(String))
   ZuraffaFfiModule (class extends ZfaModule, final):
     new (const constructor: ZuraffaFfiModule Function())
-    dependsOn (getter: Set<String>)
     id (getter: String)
-    configure (method: void Function(ZfaBootstrapBuilder))
-    registerDescriptors (method: void Function(ZfaTypeRegistry))
     start (method: Future<Result<void, AppFailure>> Function(ZfaContext))
     stop (method: Future<void> Function())
 dart:async:
