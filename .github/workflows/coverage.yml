@@ -14,14 +14,18 @@ on:
 permissions:
   contents: read
 
+# The workspace contains the Flutter member packages/zuraffa_ffi (flutter
+# SDK constraint), so the job needs the Flutter SDK and resolves with
+# `flutter pub get` — plain `dart pub get` fails version solving with
+# "requires the Flutter SDK" before any coverage measurement runs.
 jobs:
   coverage-floor:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: dart-lang/setup-dart@2286a0c042b44434fe26d292bbce8d34f7ec662b # v1.8.2
+      - uses: subosito/flutter-action@v2
         with:
-          sdk: stable
-      - run: dart pub get
+          channel: stable
+      - run: flutter pub get
       - run: ./scripts/check_coverage.sh
