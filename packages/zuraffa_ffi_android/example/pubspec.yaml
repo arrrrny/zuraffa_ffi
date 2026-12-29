@@ -12,9 +12,7 @@ dependencies:
   zuraffa_ffi_android:
     path: ../
 
-dependency_overrides:
-  zuraffa_ffi_platform_interface:
-    path: ../../zuraffa_ffi_platform_interface
-
 dev_dependencies:
   lints: ^6.1.0
+
+resolution: workspace

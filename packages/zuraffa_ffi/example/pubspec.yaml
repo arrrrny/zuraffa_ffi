@@ -17,15 +17,7 @@ dependencies:
   zuraffa_ffi_macos:
     path: ../../zuraffa_ffi_macos
 
-dependency_overrides:
-  zuraffa_ffi_platform_interface:
-    path: ../../zuraffa_ffi_platform_interface
-  zuraffa_ffi_android:
-    path: ../../zuraffa_ffi_android
-  zuraffa_ffi_ios:
-    path: ../../zuraffa_ffi_ios
-  zuraffa_ffi_macos:
-    path: ../../zuraffa_ffi_macos
-
 dev_dependencies:
   lints: ^6.1.0
+
+resolution: workspace
