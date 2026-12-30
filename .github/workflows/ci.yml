@@ -3,10 +3,16 @@
 name: CI
 on:
   pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   ci:
+    if: github.event.action != 'closed'
     uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@5f934294b1b84426e102887a5ddad921f7cb7c99
     with:
       test-concurrency: 2
