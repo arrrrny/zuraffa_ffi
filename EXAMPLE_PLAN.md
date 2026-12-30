@@ -106,15 +106,15 @@ done
 
 | ID | Package / Barrel | Feature Area | Public Surface | Core Assertions | Status |
 | -- | ---------------- | ------------ | -------------- | --------------- | ------ |
-| REQ-01 | `zuraffa_ffi` / `zuraffa_ffi.dart` | App-Facing Facade & DI | `FfiService`, `registerFfiDependencies`, `ZuraffaFfiModule` | DI registration, module start/stop, `FfiService` delegates + re-export probe | PENDING |
-| REQ-02 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | Core Port, Registry & Lifecycle | `FfiPort`, `FfiModule`, `FfiPluginModule`, `FfiRegistry`, `ffiPlatformPorts`, `FfiException` | Port registry swap/reset, `FfiPluginModule` unloads on `stop()`, typed `FfiException` | PENDING |
-| REQ-03 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | Primitive `FfiValue` Union | `FfiValue`, `FfiI32`, `FfiI64`, `FfiF32`, `FfiF64` | Exhaustive pattern match, equality, boundary values | PENDING |
-| REQ-04 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | `dart:ffi` Bindings & Memory | `FfiLibrary`, `FfiNativeBuffer`, `NativeFfiPort` | Buffer allocate/read/write/dispose safety, missing-library typed failure | PENDING |
-| REQ-05 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | Off-Main-Isolate Compute Pool | `FfiComputePool` | Compute execution off isolate, cancellation & deadline return `Err(AppFailure)` | PENDING |
-| REQ-06 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | Channel Envelope & Error Taxonomy | `ChannelInvoke`, `PlatformErrorMapper`, `PlatformFfiEnvelope`, `PlatformFfiErrorTaxonomy` | Envelope encode/decode, error taxonomy mapping via fake `ChannelInvoke` | PENDING |
-| REQ-07 | `zuraffa_ffi_android` / `zuraffa_ffi_android.dart` | Android Adapter Offline | `registerAndroidFfiDependencies`, `AndroidFfiChannel`, `AndroidFfiPort` | Registration, channel method calls, error mapping via fake `ChannelInvoke` | PENDING |
-| REQ-08 | `zuraffa_ffi_ios` / `zuraffa_ffi_ios.dart` | iOS Adapter Offline | `registerIosFfiDependencies`, `IosFfiChannel`, `IosFfiPort` | Registration, channel method calls, error mapping via fake `ChannelInvoke` | PENDING |
-| REQ-09 | `zuraffa_ffi_macos` / `zuraffa_ffi_macos.dart` | macOS Adapter Offline | `registerMacosFfiDependencies`, `MacosFfiChannel`, `MacosFfiPort` | Registration, channel method calls, error mapping via fake `ChannelInvoke` | PENDING |
+| REQ-01 | `zuraffa_ffi` / `zuraffa_ffi.dart` | App-Facing Facade & DI | `FfiService`, `registerFfiDependencies`, `ZuraffaFfiModule` | DI registration, module start/stop, `FfiService` delegates + re-export probe | WORKAROUND(#28) |
+| REQ-02 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | Core Port, Registry & Lifecycle | `FfiPort`, `FfiModule`, `FfiPluginModule`, `FfiRegistry`, `ffiPlatformPorts`, `FfiException` | Port registry swap/reset, `FfiPluginModule` unloads on `stop()`, typed `FfiException` | PASS |
+| REQ-03 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | Primitive `FfiValue` Union | `FfiValue`, `FfiI32`, `FfiI64`, `FfiF32`, `FfiF64` | Exhaustive pattern match, equality, boundary values | WORKAROUND(#29) |
+| REQ-04 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | `dart:ffi` Bindings & Memory | `FfiLibrary`, `FfiNativeBuffer`, `NativeFfiPort` | Buffer allocate/read/write/dispose safety, missing-library typed failure | PASS |
+| REQ-05 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | Off-Main-Isolate Compute Pool | `FfiComputePool` | Compute execution off isolate, cancellation & deadline return `Err(AppFailure)` | PASS |
+| REQ-06 | `zuraffa_ffi_platform_interface` / `zuraffa_ffi_platform_interface.dart` | Channel Envelope & Error Taxonomy | `ChannelInvoke`, `PlatformErrorMapper`, `PlatformFfiEnvelope`, `PlatformFfiErrorTaxonomy` | Envelope encode/decode, error taxonomy mapping via fake `ChannelInvoke` | PASS |
+| REQ-07 | `zuraffa_ffi_android` / `zuraffa_ffi_android.dart` | Android Adapter Offline | `registerAndroidFfiDependencies`, `AndroidFfiChannel`, `AndroidFfiPort` | Registration, channel method calls, error mapping via fake `ChannelInvoke` | PASS |
+| REQ-08 | `zuraffa_ffi_ios` / `zuraffa_ffi_ios.dart` | iOS Adapter Offline | `registerIosFfiDependencies`, `IosFfiChannel`, `IosFfiPort` | Registration, channel method calls, error mapping via fake `ChannelInvoke` | PASS |
+| REQ-09 | `zuraffa_ffi_macos` / `zuraffa_ffi_macos.dart` | macOS Adapter Offline | `registerMacosFfiDependencies`, `MacosFfiChannel`, `MacosFfiPort` | Registration, channel method calls, error mapping via fake `ChannelInvoke` | PASS |
 
 ### REQ-01: App-Facing `FfiService`, `registerFfiDependencies` & `ZuraffaFfiModule`
 
@@ -254,3 +254,5 @@ Appended in real time by `package-example-build` whenever a real package or ecos
 
 | Req ID | Owning Repo | Misfire Summary | Issue (`/oracle-create-issue`) | Workaround / Status |
 | ------ | ----------- | --------------- | ------------------------------ | ------------------- |
+| REQ-01 | `arrrrny/zuraffa_ffi` | `packages/zuraffa_ffi/lib/zuraffa_ffi.dart` omits 8 of 19 `zuraffa_ffi_platform_interface` symbols (`FfiLibrary`, `FfiNativeBuffer`, `NativeFfiPort`, `FfiComputePool` promised by `README.md`, plus `ChannelInvoke`, `PlatformErrorMapper`, `PlatformFfiEnvelope`, `PlatformFfiErrorTaxonomy`); root `README.md` also pins stale `^8.0.0-dev.41` | https://github.com/arrrrny/zuraffa_ffi/issues/28 | `WORKAROUND` — direct `zuraffa_ffi_platform_interface` import in `packages/zuraffa_ffi/example/bin/zuraffa_ffi_example.dart` (`.workarounds/missing-ffi-barrel-reexports/workaround.md`) |
+| REQ-03 | `arrrrny/zuraffa_ffi` | `FfiI32`, `FfiI64`, `FfiF32`, and `FfiF64` do not override `operator ==` or `hashCode`, so equal non-const instances compare `false` | https://github.com/arrrrny/zuraffa_ffi/issues/29 | `WORKAROUND` — local `_ffiValuesEqual` structural helper in `packages/zuraffa_ffi_platform_interface/example/bin/zuraffa_ffi_platform_interface_example.dart` (`.workarounds/ffi-value-equality/workaround.md`) |
