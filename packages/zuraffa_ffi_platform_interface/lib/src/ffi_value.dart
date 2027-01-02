@@ -1,6 +1,6 @@
 import 'ffi_exception.dart';
 
-/// A WebAssembly scalar value crossing the platform boundary.
+/// A primitive scalar value crossing the platform boundary.
 ///
 /// The scaffold ships the four numeric types; the migration extends the
 /// family (reference types, vectors) without breaking the contract.
@@ -51,6 +51,15 @@ class FfiI32 extends FfiValue {
   final int value;
 
   const FfiI32(this.value);
+
+  @override
+  bool operator ==(Object other) =>
+      other is FfiI32 &&
+      other.runtimeType == runtimeType &&
+      other.value == value;
+
+  @override
+  int get hashCode => Object.hash(runtimeType, value);
 }
 
 /// A 64-bit integer value (transported as a decimal string).
@@ -58,6 +67,15 @@ class FfiI64 extends FfiValue {
   final BigInt value;
 
   const FfiI64(this.value);
+
+  @override
+  bool operator ==(Object other) =>
+      other is FfiI64 &&
+      other.runtimeType == runtimeType &&
+      other.value == value;
+
+  @override
+  int get hashCode => Object.hash(runtimeType, value);
 }
 
 /// A 32-bit float value.
@@ -65,6 +83,15 @@ class FfiF32 extends FfiValue {
   final double value;
 
   const FfiF32(this.value);
+
+  @override
+  bool operator ==(Object other) =>
+      other is FfiF32 &&
+      other.runtimeType == runtimeType &&
+      other.value == value;
+
+  @override
+  int get hashCode => Object.hash(runtimeType, value);
 }
 
 /// A 64-bit float value.
@@ -72,4 +99,13 @@ class FfiF64 extends FfiValue {
   final double value;
 
   const FfiF64(this.value);
+
+  @override
+  bool operator ==(Object other) =>
+      other is FfiF64 &&
+      other.runtimeType == runtimeType &&
+      other.value == value;
+
+  @override
+  int get hashCode => Object.hash(runtimeType, value);
 }

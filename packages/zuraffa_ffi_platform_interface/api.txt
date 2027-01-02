@@ -14,20 +14,24 @@ package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart:
     toString (method: String Function())
   FfiF32 (class extends FfiValue):
     new (const constructor: FfiF32 Function(double))
+    hashCode (getter: int)
     value (getter: double)
-    encode (method: Object Function())
+    == (method: bool Function(Object))
   FfiF64 (class extends FfiValue):
     new (const constructor: FfiF64 Function(double))
+    hashCode (getter: int)
     value (getter: double)
-    encode (method: Object Function())
+    == (method: bool Function(Object))
   FfiI32 (class extends FfiValue):
     new (const constructor: FfiI32 Function(int))
+    hashCode (getter: int)
     value (getter: int)
-    encode (method: Object Function())
+    == (method: bool Function(Object))
   FfiI64 (class extends FfiValue):
     new (const constructor: FfiI64 Function(BigInt))
+    hashCode (getter: int)
     value (getter: BigInt)
-    encode (method: Object Function())
+    == (method: bool Function(Object))
   FfiLibrary (class extends Object, final):
     executable (constructor: FfiLibrary Function(String))
     open (constructor: FfiLibrary Function(String, String))
