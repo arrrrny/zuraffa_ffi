@@ -1,21 +1,6 @@
 import 'dart:io';
 
 import 'package:zuraffa_ffi/zuraffa_ffi.dart';
-// WORKAROUND(missing-ffi-barrel-reexports): https://github.com/arrrrny/zuraffa_ffi/issues/28 — .workarounds/missing-ffi-barrel-reexports/workaround.md
-// README.md promises FfiLibrary, FfiNativeBuffer, NativeFfiPort, and
-// FfiComputePool from zuraffa_ffi.dart, but the barrel's show(...) list omits
-// them. Import them directly from zuraffa_ffi_platform_interface to verify
-// their types remain reachable in the federated workspace.
-import 'package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart'
-    show
-        ChannelInvoke,
-        FfiComputePool,
-        FfiLibrary,
-        FfiNativeBuffer,
-        NativeFfiPort,
-        PlatformErrorMapper,
-        PlatformFfiEnvelope,
-        PlatformFfiErrorTaxonomy;
 
 void _expect(bool condition, String message) {
   if (!condition) {
@@ -235,8 +220,8 @@ Future<void> main() async {
     'AppFailure union re-exported',
   );
 
-  // Confirm platform_interface symbols not re-exported by zuraffa_ffi.dart
-  // remain reachable directly from zuraffa_ffi_platform_interface.
+  // Confirm the platform_interface vocabulary is re-exported through the
+  // barrel (issue #28, resolved) and stays reachable from the single import.
   final directSymbols = <Object>[
     FfiLibrary,
     FfiNativeBuffer,
@@ -276,10 +261,5 @@ Future<void> main() async {
   );
   await appModule.stop(); // idempotent second stop
 
-  stdout.writeln(
-    '[WORKAROUND arrrrny/zuraffa_ffi#28] REQ-01: App-Facing FfiService, '
-    'registerFfiDependencies & ZuraffaFfiModule (direct import used for 8 '
-    'platform_interface symbols omitted from zuraffa_ffi.dart)',
-  );
   stdout.writeln('ALL CHECKS PASSED');
 }
