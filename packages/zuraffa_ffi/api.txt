@@ -23,6 +23,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
   AppFailure (class extends Object implements ZorphyUnionBase, ZorphyBoundedWireEncodable, sealed (immediate subtypes: BoundaryViolationFailure, CancelledFailure, CompositeAbortFailure, ConflictFailure, InterruptedFailure, NetworkFailure, NotFoundFailure, PolicyDeniedFailure, RateLimitFailure, StorageFailure, SyncCursorRejectedFailure, TimeoutFailure, UnauthenticatedFailure, UnexpectedFailure)):
     attemptedCompensationsPointer (static const getter: String = '/attemptedCompensations')
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<AppFailure>)
     failuresPointer (static const getter: String = '/failures')
     isRetryablePointer (static const getter: String = '/isRetryable')
     messagePointer (static const getter: String = '/message')
@@ -64,6 +65,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   BoundaryViolationFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<BoundaryViolationFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: BoundaryViolationFailureLenses = BoundaryViolationFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -87,6 +89,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   CancelledFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<CancelledFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: CancelledFailureLenses = CancelledFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -109,6 +112,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
   CompositeAbortFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     attemptedCompensationsPointer (static const getter: String = '/attemptedCompensations')
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<CompositeAbortFailure>)
     failuresPointer (static const getter: String = '/failures')
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: CompositeAbortFailureLenses = CompositeAbortFailureLenses())
@@ -133,6 +137,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   ConflictFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<ConflictFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: ConflictFailureLenses = ConflictFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -176,20 +181,24 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toString (method: String Function())
   FfiF32 (class extends FfiValue):
     new (const constructor: FfiF32 Function(double))
+    hashCode (getter: int)
     value (getter: double)
-    encode (method: Object Function())
+    == (method: bool Function(Object))
   FfiF64 (class extends FfiValue):
     new (const constructor: FfiF64 Function(double))
+    hashCode (getter: int)
     value (getter: double)
-    encode (method: Object Function())
+    == (method: bool Function(Object))
   FfiI32 (class extends FfiValue):
     new (const constructor: FfiI32 Function(int))
+    hashCode (getter: int)
     value (getter: int)
-    encode (method: Object Function())
+    == (method: bool Function(Object))
   FfiI64 (class extends FfiValue):
     new (const constructor: FfiI64 Function(BigInt))
+    hashCode (getter: int)
     value (getter: BigInt)
-    encode (method: Object Function())
+    == (method: bool Function(Object))
   FfiModule (class extends Object):
     new (const constructor: FfiModule Function({int byteLength = 0, required String id}))
     byteLength (getter: int)
@@ -282,6 +291,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     unload (method: Future<Result<void, AppFailure>> Function({required ZfaContext context, required String id}))
   NetworkFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<NetworkFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: NetworkFailureLenses = NetworkFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -313,6 +323,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   NotFoundFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<NotFoundFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: NotFoundFailureLenses = NotFoundFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -349,6 +360,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toString (method: String Function())
   PolicyDeniedFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<PolicyDeniedFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: PolicyDeniedFailureLenses = PolicyDeniedFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -370,6 +382,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   RateLimitFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<RateLimitFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: RateLimitFailureLenses = RateLimitFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -407,6 +420,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toAsyncSlice (method: AsyncSlice<T> Function())
   StorageFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<StorageFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: StorageFailureLenses = StorageFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -428,6 +442,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   SyncCursorRejectedFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<SyncCursorRejectedFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: SyncCursorRejectedFailureLenses = SyncCursorRejectedFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -449,6 +464,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   TimeoutFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<TimeoutFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: TimeoutFailureLenses = TimeoutFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -470,6 +486,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   UnauthenticatedFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<UnauthenticatedFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: UnauthenticatedFailureLenses = UnauthenticatedFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -495,6 +512,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     toWire (method: Map<String, Object?> Function({int depth = 0, int maxDepth = 64}))
   UnexpectedFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
+    descriptor (static const getter: ZorphyValueDescriptor<UnexpectedFailure>)
     isRetryablePointer (static const getter: String = '/isRetryable')
     lenses (static const getter: UnexpectedFailureLenses = UnexpectedFailureLenses())
     messagePointer (static const getter: String = '/message')
@@ -549,10 +567,7 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     requireType (method: ZorphyTypeDescriptor<ZorphyPolymorphicBase> Function(String))
   ZuraffaFfiModule (class extends ZfaModule, final):
     new (const constructor: ZuraffaFfiModule Function())
-    dependsOn (getter: Set<String>)
     id (getter: String)
-    configure (method: void Function(ZfaBootstrapBuilder))
-    registerDescriptors (method: void Function(ZfaTypeRegistry))
     start (method: Future<Result<void, AppFailure>> Function(ZfaContext))
     stop (method: Future<void> Function())
 dart:async:
@@ -654,7 +669,6 @@ package:zuraffa_core/src/runtime/failure/app_failure.dart (^8.0.0-dev.72):
   UnexpectedFailure (see above)
   UnexpectedFailureCopyWith (referenced)
   UnexpectedFailureLenses (referenced)
-package:zuraffa_core/src/runtime/failure/failure_classifier.dart (^8.0.0-dev.72):
   ZfaFailureClassifier (referenced)
 package:zuraffa_core/src/runtime/failure/network_failure_reason.dart (^8.0.0-dev.72):
   NetworkFailureReason (referenced)
