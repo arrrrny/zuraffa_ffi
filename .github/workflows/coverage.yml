@@ -25,8 +25,11 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      # zuraffa_ffi is a Flutter workspace member (`flutter: ">=3.41.0"`),
+      # so plain `dart pub get` cannot resolve the root; provision Flutter
+      # (it ships Dart too) and resolve with `flutter pub get`.
       - uses: subosito/flutter-action@1508160852fb97248640997f7cfb38da241df0ba # v2.9.1
         with:
           channel: stable
-      - run: dart pub get
+      - run: flutter pub get
       - run: ./scripts/check_coverage.sh

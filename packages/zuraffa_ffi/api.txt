@@ -172,6 +172,9 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     map (method: Result<R, F> Function<R>(R Function(T)))
     toAsyncSlice (method: AsyncSlice<T> Function())
     toString (method: String Function())
+  FfiComputePool (class extends Object implements ZfaComputePool, final):
+    new (const constructor: FfiComputePool Function())
+    run (method: Future<Result<O, AppFailure>> Function<I, O>(I, O Function(I), {ZfaContext? context}))
   FfiException (class extends Object implements Exception):
     new (const constructor: FfiException Function(String, String, {required bool recoverable}))
     code (getter: String)
@@ -199,10 +202,28 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     hashCode (getter: int)
     value (getter: BigInt)
     == (method: bool Function(Object))
+  FfiLibrary (class extends Object, final):
+    executable (constructor: FfiLibrary Function(String))
+    open (constructor: FfiLibrary Function(String, String))
+    process (constructor: FfiLibrary Function(String))
+    id (getter: String)
+    isClosed (getter: bool)
+    close (method: void Function())
+    lookup (method: Pointer<T> Function<T extends NativeType>(String))
   FfiModule (class extends Object):
     new (const constructor: FfiModule Function({int byteLength = 0, required String id}))
     byteLength (getter: int)
     id (getter: String)
+  FfiNativeBuffer (class extends Object implements Finalizable, final):
+    allocate (constructor: FfiNativeBuffer Function(int))
+    isReleased (getter: bool)
+    lengthInBytes (getter: int)
+    pointer (getter: Pointer<Uint8>)
+    readBytes (method: List<int> Function(int))
+    readUtf8 (method: String Function())
+    release (method: void Function())
+    writeBytes (method: void Function(List<int>))
+    writeUtf8 (method: void Function(String))
   FfiPluginModule (class extends ZfaModule):
     new (constructor: FfiPluginModule Function({required FfiPort port}))
     dependsOn (getter: Set<String>)
@@ -289,6 +310,13 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     isSupported (method: Future<Result<bool, AppFailure>> Function(ZfaContext))
     load (method: Future<Result<FfiModule, AppFailure>> Function({required ZfaContext context, required String id, String? libraryPath}))
     unload (method: Future<Result<void, AppFailure>> Function({required ZfaContext context, required String id}))
+  NativeFfiPort (class extends Object implements FfiPort, final):
+    new (constructor: NativeFfiPort Function())
+    dispose (method: Future<void> Function())
+    invoke (method: Future<Result<List<FfiValue>, AppFailure>> Function({List<FfiValue> args = [], required ZfaContext context, required String export, required String id}))
+    isSupported (method: Future<Result<bool, AppFailure>> Function(ZfaContext))
+    load (method: Future<Result<FfiModule, AppFailure>> Function({required ZfaContext context, required String id, String? libraryPath}))
+    unload (method: Future<Result<void, AppFailure>> Function({required ZfaContext context, required String id}))
   NetworkFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
     descriptor (static const getter: ZorphyValueDescriptor<NetworkFailure>)
@@ -358,6 +386,14 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     map (method: Result<R, F> Function<R>(R Function(T)))
     toAsyncSlice (method: AsyncSlice<T> Function())
     toString (method: String Function())
+  PlatformFfiEnvelope (class extends Object):
+    new (const constructor: PlatformFfiEnvelope Function({required FutureOr<Object?> Function(String, Map<String, Object?>) invoke, AppFailure? Function(String, String)? mapNativeError, Duration timeout = Duration(seconds: 30)}))
+    invoke (getter: FutureOr<Object?> Function(String, Map<String, Object?>))
+    mapNativeError (getter: AppFailure? Function(String, String)?)
+    timeout (getter: Duration)
+    call (method: Future<Result<Map<String, Object?>?, AppFailure>> Function(String, Map<String, Object?>, {ZfaContext? context}))
+  PlatformFfiErrorTaxonomy (class extends Object, abstract, final):
+    map (static method: AppFailure Function(String, String))
   PolicyDeniedFailure (class extends AppFailure implements ZorphyUnionBase, ZorphyBoundedWireEncodable, final):
     codePointer (static const getter: String = '/code')
     descriptor (static const getter: ZorphyValueDescriptor<PolicyDeniedFailure>)
@@ -570,6 +606,8 @@ package:zuraffa_ffi/zuraffa_ffi.dart:
     id (getter: String)
     start (method: Future<Result<void, AppFailure>> Function(ZfaContext))
     stop (method: Future<void> Function())
+  ChannelInvoke (type alias for FutureOr<Object?> Function(String, Map<String, Object?>))
+  PlatformErrorMapper (type alias for AppFailure? Function(String, String))
 dart:async:
   Future (referenced)
   FutureOr (referenced)
@@ -589,6 +627,11 @@ dart:core:
   bool (referenced)
   double (referenced)
   int (referenced)
+dart:ffi:
+  Finalizable (referenced)
+  NativeType (referenced)
+  Pointer (referenced)
+  Uint8 (referenced)
 package:zorphy_annotation/src/archetype_bases.dart:
   ZorphyBoundedWireEncodable (referenced)
   ZorphyEntityBase (referenced)
@@ -679,6 +722,8 @@ package:zuraffa_core/src/runtime/failure/result.dart (^8.0.0-dev.72):
 package:zuraffa_core/src/runtime/platform/zfa_platform_port.dart (^8.0.0-dev.72):
   ZfaPlatformPort (referenced)
   ZfaPlatformPortRegistry (referenced)
+package:zuraffa_core/src/runtime/service/zfa_compute_pool.dart (^8.0.0-dev.72):
+  ZfaComputePool (referenced)
 package:zuraffa_core/src/runtime/service/zfa_services.dart (^8.0.0-dev.72):
   RandomIdService (referenced)
 package:zuraffa_core/src/runtime/state/async_slice.dart (^8.0.0-dev.72):
@@ -701,10 +746,16 @@ package:zuraffa_ffi_macos/src/macos_ffi_port.dart (^8.0.0-dev.72):
   MacosFfiPort (see above)
 package:zuraffa_ffi_macos/src/register.dart (^8.0.0-dev.72):
   registerMacosFfiDependencies (see above)
+package:zuraffa_ffi_platform_interface/src/ffi_compute_pool.dart (^8.0.0-dev.72):
+  FfiComputePool (see above)
 package:zuraffa_ffi_platform_interface/src/ffi_exception.dart (^8.0.0-dev.72):
   FfiException (see above)
+package:zuraffa_ffi_platform_interface/src/ffi_library.dart (^8.0.0-dev.72):
+  FfiLibrary (see above)
 package:zuraffa_ffi_platform_interface/src/ffi_module.dart (^8.0.0-dev.72):
   FfiModule (see above)
+package:zuraffa_ffi_platform_interface/src/ffi_native_buffer.dart (^8.0.0-dev.72):
+  FfiNativeBuffer (see above)
 package:zuraffa_ffi_platform_interface/src/ffi_platform_ports.dart (^8.0.0-dev.72):
   ffiPlatformPorts (see above)
 package:zuraffa_ffi_platform_interface/src/ffi_plugin_module.dart (^8.0.0-dev.72):
@@ -719,3 +770,11 @@ package:zuraffa_ffi_platform_interface/src/ffi_value.dart (^8.0.0-dev.72):
   FfiI32 (see above)
   FfiI64 (see above)
   FfiValue (see above)
+package:zuraffa_ffi_platform_interface/src/native_ffi_port.dart (^8.0.0-dev.72):
+  NativeFfiPort (see above)
+package:zuraffa_ffi_platform_interface/src/platform_ffi_envelope.dart (^8.0.0-dev.72):
+  PlatformFfiEnvelope (see above)
+  ChannelInvoke (see above)
+  PlatformErrorMapper (see above)
+package:zuraffa_ffi_platform_interface/src/platform_ffi_taxonomy.dart (^8.0.0-dev.72):
+  PlatformFfiErrorTaxonomy (see above)
