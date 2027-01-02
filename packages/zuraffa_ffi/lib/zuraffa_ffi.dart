@@ -44,14 +44,22 @@ export 'package:zuraffa_ffi_ios/zuraffa_ffi_ios.dart';
 export 'package:zuraffa_ffi_macos/zuraffa_ffi_macos.dart';
 export 'package:zuraffa_ffi_platform_interface/zuraffa_ffi_platform_interface.dart'
     show
+        ChannelInvoke,
+        FfiComputePool,
         FfiException,
         FfiF32,
         FfiF64,
         FfiI32,
         FfiI64,
+        FfiLibrary,
         FfiModule,
+        FfiNativeBuffer,
         FfiPluginModule,
         FfiPort,
         FfiRegistry,
         FfiValue,
+        NativeFfiPort,
+        PlatformErrorMapper,
+        PlatformFfiEnvelope,
+        PlatformFfiErrorTaxonomy,
         ffiPlatformPorts;
