@@ -13,6 +13,6 @@ permissions:
 jobs:
   ci:
     if: github.event.action != 'closed'
-    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@5f934294b1b84426e102887a5ddad921f7cb7c99
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@87cb3550371cf4a9d024547ab0758878c99d04cd
     with:
       test-concurrency: 2
