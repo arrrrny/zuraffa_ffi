@@ -3,15 +3,16 @@
 name: CI
 on:
   pull_request:
+    types: [opened, synchronize, reopened, closed]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 jobs:
   ci:
-    # Pinned to a zuraffa_ci sha whose federated-plugin gate sets the Flutter
-    # SDK up before `dart pub get` (zuraffa_ci#147). The workspace contains
-    # the Flutter member packages/zuraffa_ffi, so the pre-#147 pin's plain
-    # `dart pub get` failed version solving with "requires the Flutter SDK"
-    # before manifest-check ran.
-    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@38a59cf360fe0707c11de4d428e3c3a7c0cc2168
+    if: github.event.action != 'closed'
+    uses: arrrrny/zuraffa_ci/.github/workflows/reusable-federated-plugin.yml@87cb3550371cf4a9d024547ab0758878c99d04cd
     with:
       test-concurrency: 2

@@ -10,21 +10,25 @@ name: Coverage Gate
 
 on:
   pull_request:
+    types: [opened, synchronize, reopened, closed]
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
-# The workspace contains the Flutter member packages/zuraffa_ffi (flutter
-# SDK constraint), so the job needs the Flutter SDK and resolves with
-# `flutter pub get` — plain `dart pub get` fails version solving with
-# "requires the Flutter SDK" before any coverage measurement runs.
 jobs:
   coverage-floor:
+    if: github.event.action != 'closed'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-      - uses: subosito/flutter-action@v2
+      # zuraffa_ffi is a Flutter workspace member (`flutter: ">=3.41.0"`),
+      # so plain `dart pub get` cannot resolve the root; provision Flutter
+      # (it ships Dart too) and resolve with `flutter pub get`.
+      - uses: subosito/flutter-action@1508160852fb97248640997f7cfb38da241df0ba # v2.9.1
         with:
           channel: stable
       - run: flutter pub get
