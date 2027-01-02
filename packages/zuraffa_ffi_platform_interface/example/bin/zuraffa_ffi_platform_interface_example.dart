@@ -32,18 +32,6 @@ void _expectThrows<T extends Object>(void Function() action, String message) {
   throw StateError('Expected $T: $message');
 }
 
-// WORKAROUND(ffi-value-equality): https://github.com/arrrrny/zuraffa_ffi/issues/29 — .workarounds/ffi-value-equality/workaround.md
-// FfiI32, FfiI64, FfiF32, and FfiF64 currently inherit Object identity
-// equality instead of overriding operator == and hashCode. Compare by variant
-// and scalar payload until issue #29 lands.
-bool _ffiValuesEqual(FfiValue a, FfiValue b) => switch ((a, b)) {
-  (FfiI32(value: final x), FfiI32(value: final y)) => x == y,
-  (FfiI64(value: final x), FfiI64(value: final y)) => x == y,
-  (FfiF32(value: final x), FfiF32(value: final y)) => x == y,
-  (FfiF64(value: final x), FfiF64(value: final y)) => x == y,
-  _ => false,
-};
-
 String _describeFfiValue(FfiValue value) => switch (value) {
   FfiI32(:final value) => 'i32:$value',
   FfiI64(:final value) => 'i64:$value',
@@ -208,16 +196,16 @@ void _verifyReq03() {
 
   // Round-trip encode / decode contract.
   _expect(
-    _ffiValuesEqual(FfiValue.decode(const FfiI32(42).encode()), FfiI32(42)),
+    FfiValue.decode(const FfiI32(42).encode()) == FfiI32(42),
     'FfiI32 round-trip',
   );
   final big = BigInt.parse('9007199254740993');
   _expect(
-    _ffiValuesEqual(FfiValue.decode(FfiI64(big).encode()), FfiI64(big)),
+    FfiValue.decode(FfiI64(big).encode()) == FfiI64(big),
     'FfiI64 round-trip via decimal string',
   );
   _expect(
-    _ffiValuesEqual(FfiValue.decode(const FfiF64(0.5).encode()), FfiF64(0.5)),
+    FfiValue.decode(const FfiF64(0.5).encode()) == FfiF64(0.5),
     'FfiF64 round-trip',
   );
   // Note: channel transport carries a single double representation, so FfiF32
@@ -227,7 +215,7 @@ void _verifyReq03() {
     'FfiF32 decodes as FfiF64 over untyped channel double',
   );
   _expect(
-    !_ffiValuesEqual(FfiI32(1), FfiI64(BigInt.one)),
+    FfiI32(1) != FfiI64(BigInt.one),
     'cross-variant values compare unequal',
   );
 
@@ -245,8 +233,8 @@ void _verifyReq03() {
   }
 
   stdout.writeln(
-    '[WORKAROUND arrrrny/zuraffa_ffi#29] REQ-03: Primitive FfiValue Union '
-    '(non-const == and hashCode checked structurally via _ffiValuesEqual)',
+    '[PASS] REQ-03: Primitive FfiValue Union '
+    '(non-const == and hashCode asserted directly)',
   );
 }
 
